@@ -67,6 +67,14 @@ def ollama_status() -> tuple[str, list[str]]:
 
 
 def run_setup(ask=input, ask_secret=getpass.getpass, say=print, pull=None) -> dict | None:
+    try:
+        return _setup(ask, ask_secret, say, pull)
+    except (EOFError, KeyboardInterrupt):  # Ctrl+D / Ctrl+C, or no keyboard at all
+        say("\nSetup cancelled; nothing changed. Run `./forge setup` any time.")
+        return None
+
+
+def _setup(ask, ask_secret, say, pull) -> dict | None:
     say("\nForgeAI setup: where should the AI models run?\n"
         "  1  Local (recommended): on this computer. Private, no limits, works offline.\n"
         "     Needs Ollama, about 10 GB of disk and 16 GB of RAM.\n"

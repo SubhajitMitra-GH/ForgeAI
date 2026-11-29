@@ -77,3 +77,14 @@ def test_real_environment_variables_win_over_the_saved_file():
     os.environ["FORGE_BACKEND"] = "ollama"  # the fixture cleans this up
     F.load()
     assert os.environ["FORGE_BACKEND"] == "ollama"
+
+
+def test_ctrl_d_or_no_keyboard_cancels_cleanly(monkeypatch):
+    monkeypatch.setattr(F, "ollama_status", lambda: ("running", []))
+
+    def eof(_prompt=""):
+        raise EOFError
+
+    said = []
+    assert F.run_setup(ask=eof, say=said.append) is None
+    assert any("cancelled" in s for s in said) and not F.CONFIG.exists()
