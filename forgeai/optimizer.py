@@ -18,6 +18,7 @@ import os
 import re
 from pathlib import Path
 
+from .budget import Budget, round_cost
 from .critic import Diagnosis, diagnose, pick_target
 from .evaluate import evaluate
 from .generator import load_definition, save_definition
@@ -160,6 +161,8 @@ def run_loop(run: Path, req: Requirements, evals: EvalSet, *, max_iterations: in
     judge_llm = LLM(log_path=run / "rounds" / "optimizer_calls.jsonl")
     changes: list[Change] = []
     tried: set[tuple[str, str]] = set()  # fixes that were reverted or blocked: do not repeat
+    budget = Budget.load(run)  # None: no budget (a stage run on its own, or an older run)
+    last_round, no_gain = base, 0
 
     for i in range(1, max_iterations + 1):
         all_diags = diagnose(best.cases)
@@ -170,6 +173,13 @@ def run_loop(run: Path, req: Requirements, evals: EvalSet, *, max_iterations: in
         if not diags:
             say(f"Iteration {i}: every remaining failure was already tried without success; stopping.")
             break
+        if budget:
+            need_t, need_m = round_cost(last_round)
+            reason = budget.check(run, need_t, need_m, f"Fix round {i}")
+            if reason:
+                budget.stopped = reason
+                say(f"Iteration {i}: {reason}; stopping.")
+                break
         category, target, addressed = pick_target(diags)
         tried.add((category, target))
         say(f"Iteration {i}: {len(diags)} failures; fixing {category} -> {target} "
@@ -208,6 +218,7 @@ def run_loop(run: Path, req: Requirements, evals: EvalSet, *, max_iterations: in
         card, results = evaluate(path, evals, label=f"round{i}", log_path=out / "llm_calls.jsonl",
                                  audit=False, say=lambda m: None)
         _write_round(out, card, results)
+        last_round = out
         before_pass = {s.id for s in best.cases if s.passed}
         after_pass = {s.id for s in card.cases if s.passed}
         change.score_after = card.passed
@@ -226,14 +237,24 @@ def run_loop(run: Path, req: Requirements, evals: EvalSet, *, max_iterations: in
                 # that only held the score is kept but not retried (MARPOL: three rounds of
                 # near-identical style rules, none of which fixed anything).
                 tried.discard((category, target))
+        # early stopping: a fix round costs a full test round; stop when they stop paying
+        no_gain = 0 if card.passed > best_before else no_gain + 1
+        if budget and budget.patience and no_gain >= budget.patience and i < max_iterations:
+            budget.stopped = (f"{no_gain} fix rounds in a row gained no passed case, so the "
+                              "next one was not run")
+            say(f"  {budget.stopped}; stopping.")
+            break
 
+    if budget:
+        budget.save(run)
     (run / "iterations.json").write_text(
         json.dumps([c.model_dump() for c in changes], indent=2), encoding="utf-8")
-    (run / "iterations.md").write_text(iterations_markdown(changes, best), encoding="utf-8")
+    (run / "iterations.md").write_text(
+        iterations_markdown(changes, best, budget.stopped if budget else ""), encoding="utf-8")
     return changes
 
 
-def iterations_markdown(changes: list[Change], final: Scorecard) -> str:
+def iterations_markdown(changes: list[Change], final: Scorecard, stopped: str = "") -> str:
     out = ["# Iteration log", ""]
     if not changes:
         out += ["No changes were made: every case passed in round 0, so the loop stopped "
@@ -251,5 +272,7 @@ def iterations_markdown(changes: list[Change], final: Scorecard) -> str:
         if c.note:
             out.append(f"- **Note:** {c.note}")
         out += ["", "**Before:**", "```", c.before, "```", "**After:**", "```", c.after, "```", ""]
+    if stopped:
+        out.append(f"Stopped early (budget): {stopped}.")
     out.append(f"Final: {final.passed}/{final.total} ({final.label}).")
     return "\n".join(out) + "\n"

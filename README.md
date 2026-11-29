@@ -101,6 +101,8 @@ Links must point directly to a PDF, CSV, TSV, TXT, MD or DOCX file; web pages ar
 | `--auto` | Unattended: the clarifying questions are answered with the model's best guess, marked "assumed" in the requirements and the report. Leave it out to answer them yourself in the terminal (press Enter to accept a suggestion), then approve or edit the requirements before the agent is built. |
 | `--quick` | 20 questions, 1 fix round, no judge audit. About 20-25 minutes instead of 35-50. |
 | `--fresh` | After tuning, also writes a new exam the loop never saw and scores the final agent on it. |
+| `--budget-tokens N` / `--budget-minutes M` | Budget for the whole run (default 800,000 tokens and 150 minutes; 0 = no limit). Before each fix round and the fresh exam, the cost is estimated from the last test round; a step that would go over is skipped. **PDF stretch goal.** |
+| `--patience N` | Early stopping: stop after N fix rounds in a row that gained no passed case (default 2; 0 = off). Limits, use and why it stopped are in `budget.json` and the report. |
 | `--out DIR` | Output folder (default `runs/<name>`). An existing run is never overwritten unless you add `--overwrite`. |
 
 **Time on an Apple M4, 16 GB:** about 35-50 minutes for a full run, +15-20 with `--fresh`.

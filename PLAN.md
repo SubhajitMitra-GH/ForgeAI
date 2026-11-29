@@ -310,3 +310,16 @@ come after the nine core requirements work).
   keyword search); real `setup` run against the local Ollama. NOT verified: a real Groq call
   (needs the owner's key); model ids are from Groq's rate-limit page today.
 - Settings now read the environment when used, not at import (so a saved choice applies).
+
+### Stretch: budget enforcement (2026-11-29)
+
+- `forgeai/budget.py`: a token + time budget per run (default 800K tokens, 150 min; the two
+  full demo runs used 405K-567K tokens and 64-79 min), saved in `budget.json` at run start.
+- Before each fix round and before the fresh exam, the cost is estimated from the last test
+  round's call log; a step that would go over is skipped and the reason recorded.
+- Early stopping: after `--patience` (default 2) fix rounds in a row with no gain, the loop stops.
+  Patience 1 was rejected: on the final port-call run it would have stopped after round 1 and
+  missed round 3's +1.
+- Report: a Budget section (limits, tokens and minutes used, why it stopped, what was skipped).
+- Verified on a copy of the real port-call run with a nearly spent budget: fix round 1 and the
+  fresh exam were skipped with the reasons in the report. 6 new tests (146 total).

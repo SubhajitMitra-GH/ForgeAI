@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .budget import Budget
+from .budget import markdown as budget_markdown
 from .critic import classify
 from .generator import load_definition
 from .schemas import Change, EvalSet, Requirements, Scorecard
@@ -91,6 +93,10 @@ def build_report(run: Path) -> str:
         out += ["The loop made no change: every case passed in round 0. A perfect score is a "
                 "reason for suspicion, not celebration: it may mean the generated exam is too easy "
                 "for this agent. The fresh-exam check below is the counter-test.", ""]
+
+    budget = Budget.load(run)
+    if budget:
+        out += budget_markdown(budget)
 
     # ---- what still fails
     out += ["## 4. What still fails, and why", ""]

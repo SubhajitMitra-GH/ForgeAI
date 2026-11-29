@@ -1,7 +1,7 @@
 """`python -m forgeai run`: the whole factory, unattended, in one command.
 
 intake -> generate (+lint) -> evalgen -> evaluate round 0 -> optimize (max 3) -> [fresh exam]
--> report, then run_manifest.json (owner-approved extra): code version, model versions,
+-> report, within a token/time budget (budget.json), then run_manifest.json (owner-approved extra): code version, model versions,
 seeds, time and model calls per stage, results. A failing stage is recorded, never hidden;
 the run stops only when later stages cannot work without it (no requirements, no agent).
 """
@@ -20,6 +20,7 @@ from pathlib import Path
 
 import ollama
 
+from .budget import DEFAULT_MINUTES, DEFAULT_PATIENCE, DEFAULT_TOKENS, Budget
 from .llm import Settings
 
 CRITICAL = {"intake", "generate"}  # later stages need their output
@@ -98,6 +99,10 @@ def cmd_run(args: argparse.Namespace) -> int:
                              f"(the old run is kept as {out}.prev-<time>).")
         out.rename(out.with_name(f"{out.name}.prev-{datetime.now():%Y%m%d-%H%M%S}"))
     out.mkdir(parents=True, exist_ok=True)
+    budget = Budget(max_tokens=getattr(args, "budget_tokens", DEFAULT_TOKENS) or None,
+                    max_minutes=getattr(args, "budget_minutes", DEFAULT_MINUTES) or None,
+                    patience=getattr(args, "patience", DEFAULT_PATIENCE) or None)
+    budget.save(out)  # the fix loop and the fresh exam check it (PDF stretch goal)
 
     if not 0 <= args.max_iterations <= 3:
         raise ValueError("--max-iterations must be 0-3 (the PDF's maximum is 3)")
@@ -111,7 +116,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         "code": _git(), "python": platform.python_version(), "models": _models(Settings()),
         "settings": {"mode": "auto" if args.auto else "interactive", "quick": quick,
                      "max_iterations": max_iter, "eval_seed": args.seed,
-                     "fresh_exam": args.fresh, "fresh_seed": args.fresh_seed if args.fresh else None},
+                     "fresh_exam": args.fresh, "fresh_seed": args.fresh_seed if args.fresh else None,
+                     "budget": {"tokens": budget.max_tokens, "minutes": budget.max_minutes,
+                                "patience": budget.patience}},
         "inputs": {"brief": str(brief), "docs": str(docs)}, "stages": []}
 
     ns = argparse.Namespace

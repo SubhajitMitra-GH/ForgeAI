@@ -21,6 +21,8 @@ import time
 from pathlib import Path
 
 from .agent import Agent
+from .budget import (DEFAULT_MINUTES, DEFAULT_PATIENCE, DEFAULT_TOKENS, Budget,
+                     round_cost)
 from .chat import chat_loop, format_result
 from .docs import load_folder
 from .evalgen import EvalGenerator, evals_markdown
@@ -147,8 +149,18 @@ def cmd_optimize(args: argparse.Namespace) -> int:
         args_eval = argparse.Namespace(run=args.run, label="round0", no_audit=False, rejudge=False)
         cmd_evaluate(args_eval)
     run_loop(run, req, evals, max_iterations=args.max_iterations)
+    budget = Budget.load(run)
     if args.fresh:
-        fresh_exam(run, Path(args.docs), seed=args.fresh_seed)
+        # the fresh exam = writing a new exam (~40% of a test round) + one test round
+        need_t, need_m = round_cost(run / "rounds" / "round0")
+        reason = budget.check(run, int(need_t * 1.4), need_m * 1.6, "Fresh exam") if budget else ""
+        if reason:
+            budget.skipped.append(reason)
+            print(f"{reason}.")
+        else:
+            fresh_exam(run, Path(args.docs), seed=args.fresh_seed)
+    if budget:
+        budget.save(run)
     (run / "report.md").write_text(build_report(run), encoding="utf-8")
     print(f"Wrote {run / 'iterations.md'} and {run / 'report.md'}")
     return 0
@@ -285,6 +297,13 @@ def main(argv: list[str] | None = None) -> int:
     pf.add_argument("--seed", type=int, default=7, help="exam seed")
     pf.add_argument("--fresh-seed", type=int, default=1001)
     pf.add_argument("--overwrite", action="store_true", help="replace an existing run (old one kept)")
+    pf.add_argument("--budget-tokens", type=int, default=DEFAULT_TOKENS,
+                    help=f"token budget for the whole run (default {DEFAULT_TOKENS:,}; 0 = no limit)")
+    pf.add_argument("--budget-minutes", type=float, default=DEFAULT_MINUTES,
+                    help=f"time budget in minutes (default {DEFAULT_MINUTES}; 0 = no limit)")
+    pf.add_argument("--patience", type=int, default=DEFAULT_PATIENCE,
+                    help="stop after this many fix rounds in a row with no gain "
+                         f"(default {DEFAULT_PATIENCE}; 0 = off)")
     pf.set_defaults(func=cmd_run)
 
     pi = sub.add_parser("intake", help="read brief + folder, ask questions, write requirements")
