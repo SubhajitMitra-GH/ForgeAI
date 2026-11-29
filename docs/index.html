@@ -4,147 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ForgeAI</title>
-<meta name="description" content="ForgeAI: the agent that builds agents. Give it a brief and documents; it builds, tests and fixes a document assistant on small open models.">
+<meta name="description" content="ForgeAI builds document assistants from a short brief and a folder of documents, checks what the documents can support, then tests, fixes and reports on the assistant honestly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --panel:#f6f6f4; --line:#e3e2de; --text:#1b1b1a; --muted:#5f5e5a;
-  --accent:#d4601a; --accent-soft:#fbe9dd; --code-bg:#1d1d1f; --code-text:#f4f4f2;
+  --paper:#f6f3ec; --panel:#fbf9f4; --ink:#13213a; --muted:#4d5566; --line:#ddd6c8;
+  --accent:#a8471f; --accent-ink:#ffffff; --accent-soft:#f1e3d8; --code:#13213a; --code-ink:#f1ece2;
+  --ok:#2f6b4f; --ok-bg:#e3efe8; --part:#7a5300; --part-bg:#f4ead3; --tool:#2b5a8a; --tool-bg:#e1eaf4;
+  --no:#9b2c2c; --no-bg:#f5e1df;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121212; --panel:#1c1c1d; --line:#2e2e30; --text:#ededeb; --muted:#a3a29e;
-    --accent:#ff8c42; --accent-soft:#3a2416; --code-bg:#0a0a0a; --code-text:#f4f4f2;
+    --paper:#0e1524; --panel:#141d30; --ink:#ece7dc; --muted:#a7adba; --line:#26314a;
+    --accent:#e0875a; --accent-ink:#0e1524; --accent-soft:#2a2226; --code:#0a101c; --code-ink:#ece7dc;
+    --ok:#8fd0ad; --ok-bg:#16302a; --part:#e8c27a; --part-bg:#33291a; --tool:#9cc2ea; --tool-bg:#172a42;
+    --no:#f0a39b; --no-bg:#3a1e22;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121212; --panel:#1c1c1d; --line:#2e2e30; --text:#ededeb; --muted:#a3a29e;
-  --accent:#ff8c42; --accent-soft:#3a2416; --code-bg:#0a0a0a; --code-text:#f4f4f2;
+  --paper:#0e1524; --panel:#141d30; --ink:#ece7dc; --muted:#a7adba; --line:#26314a;
+  --accent:#e0875a; --accent-ink:#0e1524; --accent-soft:#2a2226; --code:#0a101c; --code-ink:#ece7dc;
+  --ok:#8fd0ad; --ok-bg:#16302a; --part:#e8c27a; --part-bg:#33291a; --tool:#9cc2ea; --tool-bg:#172a42;
+  --no:#f0a39b; --no-bg:#3a1e22;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header{padding:72px 0 40px}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);
-  background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:16px}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
-h1 span{color:var(--accent)}
-.lead{font-size:19px;color:var(--muted);max-width:640px;margin:0}
-h2{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
-section{padding:36px 0;border-top:1px solid var(--line)}
-.sub{color:var(--muted);margin:0 0 20px}
-.cmd{display:flex;align-items:center;gap:8px;background:var(--code-bg);color:var(--code-text);
-  border-radius:10px;padding:14px 14px 14px 18px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
-.cmd code{flex:1;overflow-x:auto;white-space:nowrap}
-.cmd button{flex:none;background:var(--accent);color:#111;border:0;border-radius:7px;
-  padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
-.cmd button:focus-visible{outline:2px solid var(--code-text);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0 0 14px;color:var(--muted)}
-.card ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
-.card .cmd{padding:10px 10px 10px 14px;font-size:13px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.steps li{counter-increment:s;display:flex;gap:14px;align-items:baseline}
-.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;
-  background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;
-  display:grid;place-items:center}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;font-size:13px}
-td.n{font-variant-numeric:tabular-nums;font-weight:600}
-.table-wrap{overflow-x:auto}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-a{color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:#111;text-decoration:none;font-weight:700;
-  padding:11px 18px;border-radius:9px}
-.btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.88em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* top bar */
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;
+  font:600 19px/1 var(--serif);letter-spacing:-.01em}
+.brand svg{width:26px;height:26px;color:var(--ink)}
+.brand svg path{fill:var(--accent)}
+.bar nav{margin-left:auto;display:flex;gap:24px;font-size:16px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+@media (max-width:600px){.bar nav a:not(:last-child){display:none}}
+
+/* hero */
+.hero{padding:76px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding:48px 0 56px}}
+h1{font:600 clamp(36px,5.2vw,56px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 22px;
+  text-wrap:balance}
+.lead{font-size:19px;color:var(--muted);margin:0 0 32px;max-width:58ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;
+  font:600 16px/1 var(--sans);text-decoration:none;border:1px solid transparent;
+  transition:background .15s,border-color .15s}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-alt{border-color:var(--line);color:var(--ink);background:var(--panel)}
+.btn-alt:hover{border-color:var(--muted)}
+.btn:focus-visible,.copy:focus-visible,.bar a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* the guard specimen */
+.specimen{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 1px 2px rgba(19,33,58,.05),0 12px 32px -12px rgba(19,33,58,.18)}
+.spec-head{padding:16px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.spec-head b{color:var(--ink);font-weight:600}
+.spec-brief{padding:16px 20px;border-bottom:1px solid var(--line);font:400 15px/1.55 var(--serif);
+  color:var(--muted)}
+.spec-brief em{color:var(--ink);font-style:normal;background:var(--accent-soft);padding:0 3px;border-radius:2px}
+.spec-rows{list-style:none;margin:0;padding:8px 0}
+.spec-rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:9px 20px;font-size:16px}
+.pill{font:500 13px/1 var(--sans);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-bg)} .part{color:var(--part);background:var(--part-bg)}
+.tool{color:var(--tool);background:var(--tool-bg)} .no{color:var(--no);background:var(--no-bg)}
+.spec-foot{padding:14px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+@media (max-width:600px){section{padding:56px 0}}
+h2{font:600 clamp(28px,3.4vw,36px)/1.15 var(--serif);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+.intro{color:var(--muted);max-width:62ch;margin:0 0 40px}
+
+/* two ways */
+.ways{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;background:var(--panel)}
+@media (max-width:820px){.ways{grid-template-columns:1fr}}
+.way{padding:32px}
+.way + .way{border-left:1px solid var(--line)}
+@media (max-width:820px){.way + .way{border-left:0;border-top:1px solid var(--line)}}
+.way h3{font:600 22px/1.2 var(--serif);margin:0 0 6px}
+.way > p{color:var(--muted);margin:0 0 22px}
+dl{margin:0 0 26px;display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:10px;font-size:16px}
+dt{color:var(--muted);font-weight:500}
+dd{margin:0}
+.cmd{display:flex;align-items:stretch;min-width:0;background:var(--code);color:var(--code-ink);border-radius:6px;
+  font:400 13px/1.5 var(--mono);overflow:hidden}
+.cmd code{flex:1;min-width:0;padding:13px 14px;overflow-x:auto;white-space:nowrap;font-size:1em}
+.copy{flex:none;border:0;border-left:1px solid rgba(255,255,255,.12);background:transparent;
+  color:var(--code-ink);font:600 13px var(--sans);padding:0 16px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.08)}
+.small{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tip{margin:24px 0 0;padding:16px 20px;border:1px solid var(--line);border-radius:8px;
+  background:var(--accent-soft);font-size:16px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);
+  column-gap:56px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:18px 0;
+  border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 13px/1.7 var(--mono);color:var(--accent)}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--muted);font-size:16px}
+
+/* results */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font:500 20px/1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n small{font:400 13px var(--sans);color:var(--muted);margin-left:6px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <div class="tag">Small open models · on the web or on your computer</div>
-  <h1>Forge<span>AI</span>: the agent that builds agents</h1>
-  <p class="lead">Give it a short description and a folder of documents. It asks a few questions,
-  flags what the documents cannot answer, builds an assistant, writes its own exam, grades it,
-  fixes what fails, and writes an honest report.</p>
-</header>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top" aria-label="ForgeAI home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M16 7c.8 4.1 3 6.3 7.1 7.1-4.1.8-6.3 3-7.1 7.1-.8-4.1-3-6.3-7.1-7.1C13 13.3 15.2 11.1 16 7z" fill="#e0875a"/></svg>
+    ForgeAI
+  </a>
+  <nav aria-label="Sections">
+    <a href="#use">Get started</a>
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="https://github.com/SubhajitMitra-GH/ForgeAI">GitHub</a>
+  </nav>
+</div></div>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Document assistants that know what they cannot answer.</h1>
+      <p class="lead">Give ForgeAI a short brief and a folder of documents. It checks what the
+      documents can really support, builds the assistant, writes its own exam, grades and fixes
+      it, and reports honestly on what still fails.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://forgeaiapp.streamlit.app" rel="noopener">Open the web app</a>
+        <a class="btn btn-alt" href="#use">Install locally</a>
+      </div>
+    </div>
+
+    <figure class="specimen" aria-label="Example: the requirements check from the port-call demo">
+      <div class="spec-head"><span><b>Requirements check</b> · port-call</span><span>before the build</span></div>
+      <p class="spec-brief">“…list what services they offer, tell the planner the current wave
+      conditions… <em>Port fees and berth availability</em> would be useful too.”</p>
+      <ul class="spec-rows">
+        <li>Port depth suitability <span class="pill ok">Covered</span></li>
+        <li>Available port services <span class="pill part">Partly covered</span></li>
+        <li>Current wave conditions <span class="pill tool">Live tool</span></li>
+        <li>Port fees <span class="pill no">Not in documents</span></li>
+        <li>Berth availability <span class="pill no">Not in documents</span></li>
+      </ul>
+      <figcaption class="spec-foot">Topics the documents cannot support are refused, not guessed.</figcaption>
+    </figure>
+  </div>
+</div>
 
 <section id="use">
-  <h2>Two ways to use it</h2>
-  <p class="sub">Same bot maker. Pick one.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>On the web</h3>
-      <p>Nothing to install. Uses Groq's free <strong>online open models</strong>.</p>
-      <ul>
-        <li>Add your own free key from <a href="https://console.groq.com/keys" rel="noopener">console.groq.com</a> (used only for your visit, never saved)</li>
-        <li>Online models have token limits: about 3 answers a minute and a few new bots a day</li>
-        <li>Your bots are private to your link and kept for 2 days</li>
-      </ul>
-      <a class="btn" href="https://forgeaiapp.streamlit.app" rel="noopener">Open ForgeAI on the web</a>
+  <div class="wrap">
+    <h2>Two ways to use it</h2>
+    <p class="intro">The same bot maker, in your browser or on your own computer.</p>
+    <div class="ways">
+      <div class="way">
+        <h3>On the web</h3>
+        <p>Nothing to install. Open it and start building.</p>
+        <dl>
+          <dt>Models</dt><dd>Groq's free online open models</dd>
+          <dt>Key</dt><dd>Your own free key from <a href="https://console.groq.com/keys" rel="noopener">console.groq.com</a>, used only for your visit and never saved</dd>
+          <dt>Limits</dt><dd>About 3 answers a minute and a few new bots a day; testing is off</dd>
+          <dt>Your bots</dt><dd>Private to your link, kept for 2 days</dd>
+        </dl>
+        <a class="btn btn-main" href="https://forgeaiapp.streamlit.app" rel="noopener">Open the web app</a>
+      </div>
+      <div class="way">
+        <h3>On your computer</h3>
+        <p>Install once, then use the terminal app or the same website locally.</p>
+        <dl>
+          <dt>Models</dt><dd>Local through Ollama (no limits, private, offline), or the online ones</dd>
+          <dt>Needs</dt><dd>macOS or Linux, git, Python 3.12; for local models about 10 GB of disk and 16 GB of RAM</dd>
+          <dt>Then</dt><dd><code>./forge</code> for the terminal app, <code>./forge web</code> for the website</dd>
+        </dl>
+        <div class="cmd"><code id="c-install">curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash</code><button class="copy" type="button" data-copy="c-install">Copy</button></div>
+        <p class="small">The installer checks Ollama and offers to download the models.</p>
+      </div>
     </div>
-    <div class="card">
-      <h3>On your computer (terminal)</h3>
-      <p>Install once. Choose <strong>local models</strong> (no limits) or online ones.</p>
-      <ul>
-        <li>Local: private, unlimited, offline. Needs Ollama, about 10 GB of disk, 16 GB of RAM; the installer offers to download the models</li>
-        <li>Online: the same free Groq models as the website</li>
-        <li>Then <code>./forge</code> for the terminal app, or <code>./forge web</code> for the same website on your computer</li>
-      </ul>
-      <div class="cmd"><code id="c-install">curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash</code>
-        <button type="button" data-copy="c-install">Copy</button></div>
-      <p class="note">macOS or Linux, with git and Python 3.12.</p>
-    </div>
+    <p class="tip">Online models use up tokens quickly. If you build bots often, install ForgeAI and use local models.</p>
   </div>
-  <p class="note"><strong>Tip:</strong> the online models use up tokens quickly. If you build bots often, install it and use local models.</p>
 </section>
 
 <section id="how">
-  <h2>How it works</h2>
-  <p class="sub">The same steps whether you use the website or the terminal.</p>
-  <ol class="steps">
-    <li>Reads your description and documents, and asks at most 5 questions.</li>
-    <li>Checks every topic against the documents. Topics they cannot support are refused, not guessed.</li>
-    <li>Builds the assistant: instructions, search settings, and only the tools it needs.</li>
-    <li>Writes an exam from the documents, with source and key facts for each question.</li>
-    <li>Grades every answer: correct, backed by the documents, refused when it should be.</li>
-    <li>Finds why answers failed and fixes them, at most 3 rounds, keeping only changes that help.</li>
-    <li>Writes an honest report, including what still fails.</li>
-  </ol>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">Seven steps, the same on the web and in the terminal.</p>
+    <ol class="steps">
+      <li><div><b>Interview</b><span>Reads the brief and documents, and asks at most five questions.</span></div></li>
+      <li><div><b>Requirements check</b><span>Every topic is checked against the documents; unsupported ones are refused.</span></div></li>
+      <li><div><b>Build</b><span>Instructions, search settings, and only the tools the topics need.</span></div></li>
+      <li><div><b>Exam</b><span>Questions written from the documents, each with its source and key facts.</span></div></li>
+      <li><div><b>Grading</b><span>Correct, backed by the documents, and refused when it should be.</span></div></li>
+      <li><div><b>Fixes</b><span>Finds why answers failed and fixes them, at most three rounds, keeping only what helps.</span></div></li>
+      <li><div><b>Report</b><span>An honest report, including what still fails and how far to trust the numbers.</span></div></li>
+    </ol>
+  </div>
 </section>
 
 <section id="results">
-  <h2>Results on the two demos</h2>
-  <p class="sub">Real public documents. The fresh exam is new questions the fixing loop never saw.</p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>Demo</th><th>Documents</th><th>Exam</th><th>Fresh exam</th></tr></thead>
-    <tbody>
-      <tr><td>Garbage rules at sea</td><td>3 IMO resolutions on MARPOL Annex V</td><td class="n">20/24</td><td class="n">23/25</td></tr>
-      <tr><td>Port-call planner</td><td>World Port Index table (3,669 ports) + code key</td><td class="n">21/23</td><td class="n">19/22</td></tr>
-    </tbody>
-  </table>
+  <div class="wrap">
+    <h2>Results on two real demos</h2>
+    <p class="intro">Public documents, one run each. The fresh exam is new questions the fixing loop never saw.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Demo</th><th>Documents</th><th>Exam</th><th>Fresh exam</th></tr></thead>
+        <tbody>
+          <tr><td>Garbage rules at sea</td><td>3 IMO resolutions on MARPOL Annex V</td><td class="n">20/24<small>83%</small></td><td class="n">23/25<small>92%</small></td></tr>
+          <tr><td>Port-call planner</td><td>World Port Index (3,669 ports) and its code key</td><td class="n">21/23<small>91%</small></td><td class="n">19/22<small>86%</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Small open models (qwen3.5 4B answers, 9B grades). Scores can move by a case or two between runs.</p>
   </div>
-  <p class="note">One run each on small models (qwen3.5 4B agent, 9B judge). Scores can move by a case or two between runs.</p>
 </section>
+</main>
 
-<footer>
-  Code, demo runs and full reports: <a href="https://github.com/SubhajitMitra-GH/ForgeAI">github.com/SubhajitMitra-GH/ForgeAI</a>
-</footer>
+<footer><div class="wrap">
+  <span>ForgeAI · small open models, honest reports</span>
+  <a href="https://github.com/SubhajitMitra-GH/ForgeAI">Code, demo runs and full reports on GitHub</a>
+</div></footer>
 
-</div>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   b.addEventListener('click', function () {
     var text = document.getElementById(b.dataset.copy).textContent;
     var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { b.textContent = 'Select and copy'; }); }
-    else { b.textContent = 'Select and copy'; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { b.textContent = 'Select & copy'; }); }
+    else { b.textContent = 'Select & copy'; }
   });
 });
 </script>
