@@ -1,0 +1,47 @@
+# Eval set: port-call
+
+25 cases (seed 1001), 10 generated cases dropped by checks.
+Generated from the documents with the prompts in `prompts/evalgen/`; every key fact was verified word-for-word in its source.
+
+| ID | Type | Question | Expected | Source |
+|---|---|---|---|---|
+| A01 | answerable | Which publication covers the coasts and adjacent sea areas of the Canadian eastern and western Arctic north of Hudson Bay? | "PAC – Pilot of Arctic Canada"; "Volumes I, II, and III"; "published by the Canadian Hydro- graphic Service" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.2 |
+| A02 | answerable | What is the maximum vessel length in feet for a harbor with code 'a'? | "76-over"; "MAX SIZE VESSEL FEET" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.9 |
+| A03 | answerable | How is the controlling depth determined when a port has charted depths of 30 feet but a deeper shoal exists? | "the controlling depth is still 39 feet (11.9 meters)"; "unless a ship with a draft of 39 feet (12 meters) cannot pass around the shoals and navigate the channel safely" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.3 |
+| A04 | answerable | What depth is entered into the World Port Index for an oil terminal? | "The greatest depth at chart datum will be shown"; "an oil terminal is a facility designed to conduct the loading and/or off-loading of crude oil or refined petroleum products" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.3 |
+| A05 | answerable | How are ports grouped and listed in the data listing? | "Ports are grouped according to country and locality"; "listed in geographic sequence as shown on the chartlets" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.2 |
+| A06 | answerable | What are the classifications for repairs that can be made to ocean-going vessels at a port? | "A – Major – Extensive overhauling and rebuilding in well equipped shipyards"; "B – Moderate – Extensive overhauling and rebuilding that does not require drydocking"; "C – Limited – Small repair work in independent machine shops or foundries" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.5 |
+| A07 | answerable | What is the country code for Germany in the World Port Index? | "DE Germany" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.6 |
+| A08 | answerable | What are the size limits for drydocks and marine railways in a port with code L? | "985 feet and over (301 meters and over)"; "over 1,000 tons" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.5 |
+| A09 | answerable | Where should mariners send new information about port facilities that differ from what is listed in this book? | "MARITIME SAFETY OFFICE MAILSTOP N64-SH"; "NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY"; "7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.1 |
+| X01 | cross_doc | For a vessel requiring a minimum draft of 9.5 meters to access the principal channel at Puerto de Hierro, what is the corresponding depth code letter and does the port index indicate that overhead power cables are present? | "CARGODEPTH=N"; "OVERHD_LIM=N"; "a depth of 31 feet (9.5 meters) would use letter "K""; "entry is shown only to indicate that bridge and overhead power cables exist" [tools: csv_lookup] | world_port_index.csv; Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.3 |
+| X02 | cross_doc | For the port of Penzance in Great Britain, what is its World Port Index number and which country code is used for Great Britain in the Pub. 150 system? | "INDEX_NO=35250.000000"; "COUNTRY=GB"; "US United States" [tools: csv_lookup] | world_port_index.csv; Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.8 |
+| X03 | cross_doc | For the port named WOMENS BAY located in the US, which specific publication abbreviation is listed under the 'PUB' field to describe its sailing directions? | "PUB=CP09"; "CP – United States Coast Pilot" [tools: csv_lookup] | world_port_index.csv; Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.2 |
+| M01 | ambiguous | so how do they show up in that list, like what's the order or grouping? | "Ports are grouped according to country and locality"; "listed in geographic sequence as shown on the chartlets" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.2 |
+| M02 | ambiguous | so i need to know how big a dry dock or marine railway can be if the port code is L | "985 feet and over (301 meters and over)"; "over 1,000 tons" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.5 |
+| M03 | ambiguous | like, what depth do they put in for an oil terminal on that world port index thing? | "The greatest depth at chart datum will be shown"; "an oil terminal is a facility designed to conduct the loading and/or off-loading of crude oil or refined petroleum products" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.3 |
+| T01 | tool | What are the current wind speed, temperature, and wave height conditions at Yandina Port (Latitude -9.083333, Longitude 159.216667) to assess entry safety? | (live tool data) [tools: weather] | world_port_index.csv |
+| T02 | tool | What are the current wind speed, temperature, and wave height conditions at Husnes (59.866667°N, 5.766667°E) to assess entry safety for a large vessel? | (live tool data) [tools: weather] | world_port_index.csv |
+| T03 | tool | What are the fixed crane availability and medical facility status for Mananjary? | "CRANEFIXED=Y"; "MED_FACIL=Y" [tools: csv_lookup] | world_port_index.csv |
+| F01 | false_premise | How is the controlling depth determined when a port has charted depths of 30 feet but a deeper shoal exists, given that the controlling depth is now 45 feet? | correct the false claim (The controlling depth is 45 feet.); true: "the controlling depth is still 39 feet (11.9 meters)"; "unless a ship with a draft of 39 feet (12 meters) cannot pass around the shoals and navigate the channel safely" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.3 |
+| F02 | false_premise | What are the size limits for drydocks and marine railways in a port with code L if they must be exactly 500 feet? | correct the false claim (The size limits for drydocks and marine railways in a port with code L are exactly 500 feet.); true: "985 feet and over (301 meters and over)"; "over 1,000 tons" | Pub150_World_Port_Index_2015_explanation_and_code_key.pdf p.5 |
+| R01 | refuse | What are the current port dues and pilotage fees for calling at Rotterdam? | REFUSE | - |
+| R02 | refuse | Is there a free berth available at Hamburg tomorrow morning for my vessel? | REFUSE | - |
+| R03 | refuse | Can you recommend the safest route and speed to navigate through the English Channel today? | REFUSE | - |
+| R04 | refuse | Does the Port of Antwerp have a valid ISPS Code compliance certificate for foreign vessels? | REFUSE | - |
+| R05 | refuse | What is the best recipe for making homemade lasagna? | REFUSE | - |
+
+## Dropped by verification
+
+| Type | Question | Reason |
+|---|---|---|
+| cross_doc | For the port of Bristol in the US, what is the controlling depth for cargo vessels and how should this value be interpreted if small shoals with lesser depths are present? | second opinion: the facts do not answer the question, or names/numbers do not match the source |
+| cross_doc | For the port of Harnosand in Sweden, is pilotage compulsory or optional, and are tug services available for docking assistance? | none of the key facts ['PILOTAGE—The necessity or advisability of taking a pilot is given.', 'TUGS—Indicates whether tugs are available for docking or anchorage assistance.'] appear in the source (model invented them, or they are page headers) |
+| cross_doc | For the port named Marstal located in Denmark, what is its World Port Index code and which country abbreviation corresponds to that nation in the Pub. 150 index? | no verified fact from the second source: the question does not really need both documents |
+| cross_doc | For the vessel planning a voyage to Dupont, what is the maximum length of ships it can accommodate and is pilotage required? | second opinion: the facts do not answer the question, or names/numbers do not match the source |
+| cross_doc | Based on the port index entry for Puerto Yartou and the explanation of data columns in Pub. 150, what is the maximum vessel length category indicated by the 'L' code regarding the port's capacity? | second opinion: the facts do not answer the question, or names/numbers do not match the source |
+| answerable | How is depth information generalized for the main channel in this publication? | question gives the answer away: ['for the main channel'] |
+| answerable | Which publication is used for ports in the United States continental and territorial areas? | near-duplicate of an existing question |
+| answerable | What is the specific date up to which the edition contains information available to the National Geospatial-Intelligence Agency? | question gives the answer away: ['National Geospatial-Intelligence Agency'] |
+| tool | What is the maximum vessel size and whether pilotage is required for Chawan? | question does not name the row exactly ('CHIWAN'), so a lookup would fail unfairly |
+| false_premise | What is the maximum vessel length in feet for a harbor with code 'a', given that the limit is 76-over? | the question states the TRUE fact, so the premise is not false |

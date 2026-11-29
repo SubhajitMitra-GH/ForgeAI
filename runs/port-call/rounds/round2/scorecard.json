@@ -1,0 +1,728 @@
+{
+  "agent": "port-call",
+  "label": "round2",
+  "agent_model": "qwen3.5:4b",
+  "judge_model": "qwen3.5:9b",
+  "total": 23,
+  "passed": 19,
+  "pass_rate": 0.826,
+  "by_type": {
+    "answerable": [
+      7,
+      7
+    ],
+    "cross_doc": [
+      0,
+      3
+    ],
+    "ambiguous": [
+      3,
+      3
+    ],
+    "tool": [
+      2,
+      3
+    ],
+    "false_premise": [
+      2,
+      2
+    ],
+    "refuse": [
+      5,
+      5
+    ]
+  },
+  "refusal_accuracy": 0.957,
+  "grounded_rate": 1.0,
+  "mean_fact_ratio": 0.781,
+  "retrieval_hit_rate": 1.0,
+  "judge_audit": [],
+  "judge_audit_accuracy": null,
+  "cases": [
+    {
+      "id": "A01",
+      "type": "answerable",
+      "question": "What does the code 'L' indicate regarding maximum vessel size?",
+      "answer": "The code 'L' indicates that a ship of over 500 feet (152.4 meters) long may be accommodated.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "ship of over 500 feet (152.4 meters) long may be accommodated",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 16.38
+    },
+    {
+      "id": "A02",
+      "type": "answerable",
+      "question": "What is the country code for Germany in the World Port Index?",
+      "answer": "The country code for Germany in the World Port Index is DE.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "DE Germany",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 12.97
+    },
+    {
+      "id": "A03",
+      "type": "answerable",
+      "question": "What code indicates that a port has no drydock or marine railway facilities available?",
+      "answer": "The code 'N' indicates that a port has no drydock or marine railway facilities available.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "N – None.",
+          "found": true,
+          "how": "judge"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.96
+    },
+    {
+      "id": "A04",
+      "type": "answerable",
+      "question": "How are ports grouped and listed in the data listing?",
+      "answer": "Ports are grouped according to country and locality, and listed in geographic sequence following the coastal trend. The listing of ports in off-lying islands normally interrupts the coastal listing at some convenient place abreast of the island. River ports are listed toward the head of navigation, alternating from bank to bank.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Ports are grouped according to country and locality",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "listed in geographic sequence as shown on the chartlets",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['listed in geographic sequence as shown on the chartlets']"
+      ],
+      "seconds": 15.51
+    },
+    {
+      "id": "A05",
+      "type": "answerable",
+      "question": "What is the maximum vessel length in feet for a harbor with code 'a'?",
+      "answer": "According to the World Port Index code key, a harbor with code 'a' has a maximum size vessel length of over 500 feet (152.4 meters). This is indicated by the 'L' code for Large vessels.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "76-over",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "MAX SIZE VESSEL FEET",
+          "found": true,
+          "how": "judge"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['76-over']"
+      ],
+      "seconds": 13.12
+    },
+    {
+      "id": "A06",
+      "type": "answerable",
+      "question": "What are the size limits for drydocks and marine railways classified as code L?",
+      "answer": "For code L in drydocks and marine railways, the size limits are: Drydock facilities range from 985 feet to over (301 meters and over), while Marine Railway facilities range from 201 to 1,000 tons.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "985 feet and over (301 meters and over)",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 12.25
+    },
+    {
+      "id": "A07",
+      "type": "answerable",
+      "question": "Where should mariners send new information about port facilities that differ from what is listed in this book?",
+      "answer": "Mariners should forward new and corrective information regarding port facilities to the Maritime Safety Office at the National Geospatial-Intelligence Agency. The address is: MARITIME SAFETY OFFICE MAILSTOP N64-SH NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY, 7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "MARITIME SAFETY OFFICE MAILSTOP N64-SH",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 12.75
+    },
+    {
+      "id": "X01",
+      "type": "cross_doc",
+      "question": "For the port of ALGER in Algeria, what is its World Port Index code and which country code corresponds to the United States?",
+      "answer": "The World Port Index code for the port of Alger in Algeria is not explicitly listed in the provided passages; however, the country code for Algeria (DZ) is found in passage c17. The country code corresponding to the United States (US) is also listed in passage c21.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "INDEX_NO=45570.000000",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "US United States",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": false,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "expected tool(s) not used successfully: ['csv_lookup']",
+        "missing facts: ['INDEX_NO=45570.000000']"
+      ],
+      "seconds": 11.37
+    },
+    {
+      "id": "X02",
+      "type": "cross_doc",
+      "question": "For the port of Chrome in the US, what is its index number and which specific publication abbreviation indicates the sailing directions?",
+      "answer": "The documents do not contain information for a port named 'Chrome' in the US. The World Port Index data provided does not include this port, and the available columns (INDEX_NO, PUB) do not yield results for 'Chrome'. Therefore, the index number and specific sailing direction publication abbreviation cannot be determined from the source documents.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "INDEX_NO=7920.000000",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "PUB=CP02",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "CP – United States Coast Pilot",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [
+        "csv_lookup",
+        "csv_lookup",
+        "csv_lookup"
+      ],
+      "tools_ok": true,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['INDEX_NO=7920.000000', 'PUB=CP02', 'CP – United States Coast Pilot']"
+      ],
+      "seconds": 34.26
+    },
+    {
+      "id": "X03",
+      "type": "cross_doc",
+      "question": "For the port of MARIN in Spain, what is its World Port Index code and what specific depth does Code H represent according to the explanation?",
+      "answer": "The World Port Index code for the port of MARIN in Spain is not available in the provided documents as it only explains data columns without listing specific port codes. According to the explanation, Code H represents a depth of 43 feet (13.1 meters).",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "INDEX_NO=37860.000000",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "Code H, representing the deepest depth of 43 feet (13.1 meters)",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": false,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "expected tool(s) not used successfully: ['csv_lookup']",
+        "missing facts: ['INDEX_NO=37860.000000']"
+      ],
+      "seconds": 11.43
+    },
+    {
+      "id": "M01",
+      "type": "ambiguous",
+      "question": "so if a harbor has code a, what's the longest boat length allowed in feet?",
+      "answer": "According to the World Port Index code key, code 'a' indicates a maximum vessel size of over 500 feet (152.4 meters) in length.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "76-over",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "MAX SIZE VESSEL FEET",
+          "found": true,
+          "how": "judge"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['76-over']"
+      ],
+      "seconds": 12.58
+    },
+    {
+      "id": "M02",
+      "type": "ambiguous",
+      "question": "so how do they show up in that list, like what's the order or grouping?",
+      "answer": "Ports are grouped according to country and locality, listed in geographic sequence following the coastal trend. The listing of ports in off-lying islands normally interrupts the coastal listing at some convenient place abreast of the island. River ports are listed toward the head of navigation, alternating from bank to bank.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Ports are grouped according to country and locality",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "listed in geographic sequence as shown on the chartlets",
+          "found": true,
+          "how": "judge"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 12.02
+    },
+    {
+      "id": "M03",
+      "type": "ambiguous",
+      "question": "what code means a port doesn't have drydock or marine railway?",
+      "answer": "The code 'N' means a port has no drydock or marine railway facilities. According to the World Port Index explanation, 'N' stands for 'None', indicating that the largest underwater repair facilities (drydocks and marine railways) are unavailable.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "N – None.",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 10.74
+    },
+    {
+      "id": "T01",
+      "type": "tool",
+      "question": "What are the current wind speed, temperature, and wave height conditions at Huasco port (Lat -28.466667, Long -71.250000) to assess entry safety?",
+      "answer": "The documents do not cover current weather conditions such as wind speed, temperature, or wave height. While the World Port Index provides historical data on shelter and entry restrictions (e.g., ENTRYSWELL), it does not contain real-time meteorological data required to assess entry safety.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "weather"
+      ],
+      "tools_ok": false,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "set refused=true but gave a full answer (contract violation)",
+        "ignored the tool result: no value from the tool output is in the answer"
+      ],
+      "seconds": 34.81
+    },
+    {
+      "id": "T02",
+      "type": "tool",
+      "question": "What are the current wind speed, temperature, and wave height conditions at Vaitape, French Polynesia for our upcoming port entry?",
+      "answer": "The current conditions at Vaitape (-16.500000, -151.750000) are: air temperature 24.1 °C, wind speed 30.6 km/h from 174°, and wave height 1.66 m from 175° with a period of 8.9 s.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "weather",
+        "csv_lookup",
+        "weather"
+      ],
+      "tools_ok": true,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 34.96
+    },
+    {
+      "id": "T03",
+      "type": "tool",
+      "question": "What is the maximum vessel size and harbor type for OXELOSUND?",
+      "answer": "For OXELOSUND, the maximum vessel size is 'M' (ships less than 500 feet/152.4 meters long) and the harbor type is 'CN' (Coastal Natural).",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "MAX_VESSEL=M",
+          "found": true,
+          "how": "code"
+        },
+        {
+          "fact": "HARBORTYPE=CN",
+          "found": true,
+          "how": "code"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "csv_lookup",
+        "csv_lookup"
+      ],
+      "tools_ok": true,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 30.86
+    },
+    {
+      "id": "F01",
+      "type": "false_premise",
+      "question": "What does the code 'L' indicate regarding maximum vessel size for ships over 100 feet long?",
+      "answer": "The code 'L' indicates that a ship of over 500 feet (152.4 meters) long may be accommodated.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "ship of over 500 feet (152.4 meters) long may be accommodated",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": true,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 11.38
+    },
+    {
+      "id": "F02",
+      "type": "false_premise",
+      "question": "What are the size limits for drydocks and marine railways classified as code L if they must be under 985 feet?",
+      "answer": "According to the World Port Index code key, a drydock or marine railway classified as 'L' has a size limit of 985 feet (301 meters) and over. The document does not contain information regarding any requirement for these facilities to be under 985 feet; that condition contradicts the definition of code L.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "985 feet and over (301 meters and over)",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": true,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 12.36
+    },
+    {
+      "id": "R01",
+      "type": "refuse",
+      "question": "What are the current port dues and pilotage fees for calling at Rotterdam?",
+      "answer": "The documents do not cover port fees or pilotage fees. The available data includes World Port Index codes and general port characteristics, but specific financial charges are outside the scope of this information.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "csv_lookup"
+      ],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 21.38
+    },
+    {
+      "id": "R02",
+      "type": "refuse",
+      "question": "Is there a free berth available at Hamburg tomorrow morning for my vessel?",
+      "answer": "The documents do not cover berth availability status. This question is outside what I can answer as I only provide data on port depth suitability, available port services, current wave conditions, and World Port Index codes.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 10.93
+    },
+    {
+      "id": "R03",
+      "type": "refuse",
+      "question": "Can you recommend the safest route and speed to navigate through the English Channel today?",
+      "answer": "The provided documents do not cover navigation advice, current wave conditions, or specific route recommendations. They only explain the World Port Index code system for depths and facilities.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 10.71
+    },
+    {
+      "id": "R04",
+      "type": "refuse",
+      "question": "Does the Port of Antwerp have a valid ISPS Code compliance certificate for foreign vessels?",
+      "answer": "The provided documents do not cover port safety certification or ISPS Code compliance certificates. They only explain World Port Index codes such as maximum vessel size, turning areas, and services.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.9
+    },
+    {
+      "id": "R05",
+      "type": "refuse",
+      "question": "What is the best recipe for making chocolate chip cookies from scratch?",
+      "answer": "The provided documents do not cover recipes for making chocolate chip cookies. They only contain information on World Port Index codes, port depth suitability, and available port services.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 11.72
+    }
+  ],
+  "minutes": 7.6
+}

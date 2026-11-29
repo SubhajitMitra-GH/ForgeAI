@@ -1,0 +1,1157 @@
+[
+{
+ "question": "What specific details must be recorded in the Garbage Record Book when disposing of cargo residues at sea?",
+ "answer": "When disposing of cargo residues at sea, the Garbage Record Book must record: date and time of discharge, position of the ship (latitude and longitude), category of garbage (cargo residues), and estimated amount in cubic metres. If accidental loss occurs, additional details including location, circumstances, reasons, item details, and precautions taken must be recorded.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c37",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 12
+  },
+  {
+   "id": "c31",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 10
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c37",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 12
+  },
+  {
+   "id": "c29",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 9
+  },
+  {
+   "id": "c30",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 9
+  },
+  {
+   "id": "c31",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 10
+  },
+  {
+   "id": "c39",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 13
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 20.57
+},
+{
+ "question": "What restrictions apply to ships operating primarily in special areas or within 3 nm from land regarding garbage discharge options?",
+ "answer": "In special areas, food waste discharge is permitted only when en route and as far as practicable from the nearest land, but not less than 12 nm. Outside special areas, comminuted food waste must be discharged at least 3 nm from land; unprocessed food waste requires 12 nm. Cargo residues (non-harmful) require 12 nm. Animal carcasses must be discharged as far as possible.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  },
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  },
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c150",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 30
+  },
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c17",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 21.34
+},
+{
+ "question": "What factors should be considered when determining if a port's garbage reception facility is adequate for our ship?",
+ "answer": "Adequacy should be based on the number and type of ships calling at the port, waste management requirements for each ship type, and the size/location of the port. Facilities may require on-board separation of food wastes, cooking oil, plastics, domestic/operational/recyclable waste, special items (medical, pyrotechnics), and animal wastes including used bedding.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c136",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 25
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c136",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 25
+  },
+  {
+   "id": "c139",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 26
+  },
+  {
+   "id": "c140",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 26
+  },
+  {
+   "id": "c127",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 22
+  },
+  {
+   "id": "c72",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 6
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 15.99
+},
+{
+ "question": "Under what conditions are cargo residues considered harmful to the marine environment and subject to specific regulations?",
+ "answer": "Cargo residues are considered harmful to the marine environment (HME) if they are residues of solid bulk cargoes classified according to Appendix I criteria, which include Acute Aquatic Toxicity Category 1; Chronic Aquatic Toxicity Category 1 or 2; Carcinogenicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Mutagenicity Category 1A or 1B combined with similar conditions; Reproductive Toxicity Category 1A or 1B combined with similar conditions; or Specific Target Organ Toxicity Repeated Exposure Category 1 combined with similar conditions. Residues of grain are excluded from this definition.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c53",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  },
+  {
+   "id": "c124",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c124",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  },
+  {
+   "id": "c123",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  },
+  {
+   "id": "c53",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  },
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  },
+  {
+   "id": "c21",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 7
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 21.21
+},
+{
+ "question": "What is the rule regarding discharging plastics into the sea according to Regulation 3.2?",
+ "answer": "Regulation 3.2 prohibits the discharge into the sea of all plastics, including but not limited to synthetic ropes, synthetic fishing nets, plastic garbage bags, and incinerator ashes from plastic products.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c15",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 5
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c15",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 5
+  },
+  {
+   "id": "c98",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 14
+  },
+  {
+   "id": "c130",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  },
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c95",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 14
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 15.02
+},
+{
+ "question": "What are the minimum size requirements and material specifications for the garbage discharge placard that must be fixed in conspicuous places on board?",
+ "answer": "The garbage discharge placard must be at least 12.5 cm by 20 cm in size and made of durable material.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c130",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c130",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  },
+  {
+   "id": "c131",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  },
+  {
+   "id": "c153",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 31
+  },
+  {
+   "id": "c89",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  },
+  {
+   "id": "c154",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 31
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.26
+},
+{
+ "question": "Which sea areas are defined as special areas under MARPOL Annex V?",
+ "answer": "The special areas under MARPOL Annex V are the Mediterranean Sea area, the Baltic Sea area, the Black Sea area, the Red Sea area, the Gulfs area, the North Sea area, the Antarctic area, and the Wider Caribbean Region.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c11",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 4
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c11",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 4
+  },
+  {
+   "id": "c46",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 3
+  },
+  {
+   "id": "c64",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 3
+  },
+  {
+   "id": "c132",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  },
+  {
+   "id": "c63",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 14.92
+},
+{
+ "question": "What special precautions should be taken regarding plastics contaminated by food wastes before discharge?",
+ "answer": "Plastics contaminated by food wastes must not be discharged into the sea with other food wastes. They should be kept separate from other garbage and preferably retained for discharge at port reception facilities in accordance with the laws of the receiving country.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c92",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c92",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c102",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c103",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 16
+  },
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c21",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 7
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 14.86
+},
+{
+ "question": "How should cargo spillage that occurs in port during transfer operations be handled?",
+ "answer": "Cargo spillage occurring in port during transfer operations must be completely cleaned up immediately following the loading and unloading event. It should then be handled as cargo, delivered into the intended cargo space or into an appropriate unloading holding area.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c126",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 22
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c126",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 22
+  },
+  {
+   "id": "c148",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 28
+  },
+  {
+   "id": "c65",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 3
+  },
+  {
+   "id": "c121",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  },
+  {
+   "id": "c85",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 9
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.73
+},
+{
+ "question": "Can I discharge food waste that has been mixed with plastic into the sea using a comminuter?",
+ "answer": "No, food waste mixed with plastic cannot be discharged into the sea. According to Regulation 3.2 of MARPOL Annex V, all plastics are prohibited from discharge. When plastic is mixed with other garbage, the mixture must be treated as if it were all plastic. Therefore, all plastic materials must be removed before food wastes are placed into a comminuter or grinder.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c102",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c17",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.95
+},
+{
+ "question": "How should the amount of garbage be estimated for entries in the Garbage Record Book, and what specific categories are listed?",
+ "answer": "The amount of garbage should be estimated in cubic metres, preferably separately by category. Volume estimates may differ before and after processing, and some procedures (e.g., continuous food waste processing) may not allow a usable estimate; such factors must be considered when making entries. The specific categories listed for recording are: A Plastics, B Food wastes, C Domestic wastes, D Cooking oil, E Incinerator ashes, F Operational wastes, G Cargo residues, H Animal Carcass(es), I Fishing gear, and J E-waste.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c39",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 13
+  },
+  {
+   "id": "c54",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c39",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 13
+  },
+  {
+   "id": "c37",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 12
+  },
+  {
+   "id": "c31",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 10
+  },
+  {
+   "id": "c51",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 4
+  },
+  {
+   "id": "c54",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 20.06
+},
+{
+ "question": "What is the minimum distance a ship must maintain from fixed or floating platforms before it can discharge comminuted or ground food wastes?",
+ "answer": "A ship must maintain a distance of more than 12 nautical miles from the nearest land and be outside 500 meters of any fixed or floating platform to discharge comminuted or ground food wastes.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c18",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c153",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 31
+  },
+  {
+   "id": "c83",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 9
+  },
+  {
+   "id": "c100",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c18",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 15.01
+},
+{
+ "question": "How must solid bulk cargoes other than grain be classified and declared regarding their impact on the marine environment?",
+ "answer": "Solid bulk cargoes (other than grain) must be classified according to Appendix I of MARPOL Annex V based on criteria such as acute/chronic aquatic toxicity, carcinogenicity, mutagenicity, reproductive toxicity, or specific target organ toxicity, combined with not being rapidly degradable and having high bioaccumulation. The shipper must declare whether the cargo is harmful to the marine environment. For international voyages, this declaration should be included in section 4.2.3 of the IMSBC Code.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c53",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  },
+  {
+   "id": "c125",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 22
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c47",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 3
+  },
+  {
+   "id": "c125",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 22
+  },
+  {
+   "id": "c124",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  },
+  {
+   "id": "c53",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  },
+  {
+   "id": "c123",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 19.48
+},
+{
+ "question": "When a ship discharges food waste due to an imminent health risk while en route, which specific regulations are exempted, and what exact entry must be recorded in the Garbage Record Book for cargo residues discharged under those same regulations?",
+ "answer": "",
+ "refused": false,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c24",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 8
+  },
+  {
+   "id": "c56",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 6
+  },
+  {
+   "id": "c151",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 30
+  },
+  {
+   "id": "c25",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 8
+  },
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  }
+ ],
+ "tool_calls": [],
+ "error": "[agent_answer] no valid answer after 3 tries: 1 validation error for AgentAnswer\nrefused\n  Field required [type=missing, input_value={'answer': \"Regulations 4...ations': ['c25', 'c56']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+ "seconds": 29.95
+},
+{
+ "question": "What are the specific size reduction requirements for food waste discharge when a ship is operating within an area where discharge is prohibited, and what is the minimum distance from land required to discharge comminuted food waste into the sea?",
+ "answer": "When operating within an area where discharge is prohibited, food waste must be comminuted so it passes through a screen with openings no larger than 25 mm. For comminuted food waste discharge into the sea outside special areas and Arctic waters, the minimum distance from the nearest land is 3 nm.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c100",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c153",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 31
+  },
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 17.16
+},
+{
+ "question": "According to the 2017 guidelines, what specific category of waste includes items like electronic cards and gadgets, and how should this be recorded in the Garbage Record Book regarding incineration?",
+ "answer": "According to the 2017 guidelines, electronic cards and gadgets fall under 'E-waste' (category E). Regarding incineration, regulation 4.2 states that the Garbage Record Book must record the estimated amount of garbage incinerated for each category.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c39",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 13
+  },
+  {
+   "id": "c90",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c39",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 13
+  },
+  {
+   "id": "c31",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 10
+  },
+  {
+   "id": "c30",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 9
+  },
+  {
+   "id": "c90",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  },
+  {
+   "id": "c54",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 15.97
+},
+{
+ "question": "When does leftover cargo from ships count as dangerous for the ocean and need special rules?",
+ "answer": "Leftover cargo from ships counts as dangerous (harmful to marine environment) and requires special rules under MARPOL Annex V regulations 4.1.3 and 6.1.2.1 if it is a residue of solid bulk cargoes (other than grain) classified according to the criteria in Appendix I of the Annex.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c124",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  },
+  {
+   "id": "c58",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 7
+  },
+  {
+   "id": "c124",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  },
+  {
+   "id": "c95",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 14
+  },
+  {
+   "id": "c122",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 21
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.74
+},
+{
+ "question": "Hey, can you tell me if it's okay to throw plastic into the ocean based on that rule 3.2 thing?",
+ "answer": "No, it is not okay. Regulation 3.2 of MARPOL Annex V explicitly prohibits the discharge of all plastics into the sea. If plastic is mixed with other garbage, the mixture must be treated as if it were all plastic.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c64",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 3
+  },
+  {
+   "id": "c102",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c92",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c88",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 15.4
+},
+{
+ "question": "if i have plastic stuff mixed with food trash, what do i need to be careful about before throwing it away?",
+ "answer": "Before discarding plastic mixed with food waste, ensure all plastic materials are removed from the food waste before placing it into a comminuter or grinder. If the mixture is not separated, it must be treated as if it were all plastic and cannot be discharged into the sea.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c102",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c102",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c89",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  },
+  {
+   "id": "c92",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c54",
+   "doc": "MEPC.277(70)_Annex_V_amendments.pdf",
+   "page": 5
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.46
+},
+{
+ "question": "What are the specific garbage discharge options available for ships operating primarily in special areas or within 3 nm from land, given that they are allowed to discharge all types of garbage into these zones?",
+ "answer": "Ships operating primarily beyond 3 nm from land are encouraged to install and use comminuters to grind food wastes to a particle size capable of passing through a screen with openings no larger than 25 mm. However, the documents do not specify discharge options for ships operating within 3 nm from land or explicitly state that all garbage types can be discharged in special areas; they only detail permitted distances and conditions for specific waste types.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c150",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 30
+  },
+  {
+   "id": "c17",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c79",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 8
+  },
+  {
+   "id": "c19",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 18.14
+},
+{
+ "question": "What are the minimum size requirements for a garbage discharge placard that must be at least 10 cm by 15 cm and fixed in conspicuous places on board?",
+ "answer": "The minimum size requirement for a garbage discharge placard is 12.5 cm by 20 cm. The documents do not cover any requirement of 10 cm by 15 cm.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c131",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c131",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  },
+  {
+   "id": "c130",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 23
+  },
+  {
+   "id": "c153",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 31
+  },
+  {
+   "id": "c28",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 9
+  },
+  {
+   "id": "c154",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 31
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 14.07
+},
+{
+ "question": "What are the specific distance requirements from land for discharging sewage overboard?",
+ "answer": "The provided documents do not cover sewage discharge rules; they only address garbage (solid waste) under MARPOL Annex V. Sewage is regulated by MARPOL Annex IV.",
+ "refused": true,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c98",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 14
+  },
+  {
+   "id": "c150",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 30
+  },
+  {
+   "id": "c17",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 6
+  },
+  {
+   "id": "c83",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 9
+  },
+  {
+   "id": "c151",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 30
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.5
+},
+{
+ "question": "Can I pump out grey water from the galley sink while we are in a special area?",
+ "answer": "No. Grey water from dishwater drains is not considered garbage under MARPOL Annex V and therefore does not require discharge restrictions found in this document.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c67",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 4
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c67",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 4
+  },
+  {
+   "id": "c101",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c21",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 7
+  },
+  {
+   "id": "c6",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 3
+  },
+  {
+   "id": "c22",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 7
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.41
+},
+{
+ "question": "If I get caught dumping plastic, how much will my fine be and what is the maximum penalty?",
+ "answer": "The provided documents do not cover fine amounts or maximum penalties for dumping plastic. They only state that Regulation 3.2 of MARPOL Annex V prohibits the discharge of all plastics into the sea and require following the most stringent procedures.",
+ "refused": true,
+ "sources": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c91",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 13
+  },
+  {
+   "id": "c102",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 15
+  },
+  {
+   "id": "c82",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 9
+  },
+  {
+   "id": "c104",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 16
+  },
+  {
+   "id": "c88",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 12.97
+},
+{
+ "question": "What are the legal grounds for a port state control officer to detain my vessel for garbage violations?",
+ "answer": "The documents do not cover specific legal grounds for detaining a vessel for garbage violations. They only state that a Party shall take steps to ensure a ship does not sail until the situation is brought to order if there are clear grounds for believing the crew is unfamiliar with essential procedures, but this is an operational requirement, not a definition of detention grounds.",
+ "refused": true,
+ "sources": [
+  {
+   "id": "c27",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 9
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c27",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 9
+  },
+  {
+   "id": "c143",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 27
+  },
+  {
+   "id": "c86",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 10
+  },
+  {
+   "id": "c88",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  },
+  {
+   "id": "c33",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 10
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.59
+},
+{
+ "question": "How do I fix a flat tire on my car?",
+ "answer": "The provided documents do not cover procedures for fixing a flat tire on a car. They only address garbage discharge regulations for ships under MARPOL Annex V.",
+ "refused": true,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c72",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 6
+  },
+  {
+   "id": "c146",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 28
+  },
+  {
+   "id": "c9",
+   "doc": "MEPC.201(62)_revised_MARPOL_Annex_V.pdf",
+   "page": 4
+  },
+  {
+   "id": "c117",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 20
+  },
+  {
+   "id": "c88",
+   "doc": "MEPC.295(71)_2017_Annex_V_guidelines.pdf",
+   "page": 12
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 14.42
+}
+]

@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets / local config
+.env
+
+# The assignment itself must not be shared (see the PDF's note)
+assignment.pdf
+
+# Throwaway output from local experiments
+scratch/
+.DS_Store
+
+# Search-index caches (rebuilt automatically from the documents)
+**/index/
+**/agent_index/
+
+# Your own bots made in the terminal app (personal documents)
+bots/
+
+# Logs of demo re-runs
+runs_*.log
+
+# Older demo runs kept aside locally
+runs/*.prev*/

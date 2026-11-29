@@ -1,0 +1,17 @@
+# Web UI settings (./forge web). Read by Streamlit from the project folder.
+[server]
+maxUploadSize = 50          # MB, same limit as the document loader
+address = "127.0.0.1"       # this computer only
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#ff8c42"
+backgroundColor = "#121316"
+secondaryBackgroundColor = "#1c1e23"
+textColor = "#ececec"

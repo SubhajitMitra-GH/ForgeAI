@@ -1,0 +1,867 @@
+{
+  "agent": "port-call",
+  "label": "fresh",
+  "agent_model": "qwen3.5:4b",
+  "judge_model": "qwen3.5:9b",
+  "total": 25,
+  "passed": 21,
+  "pass_rate": 0.84,
+  "by_type": {
+    "answerable": [
+      8,
+      9
+    ],
+    "cross_doc": [
+      1,
+      3
+    ],
+    "ambiguous": [
+      3,
+      3
+    ],
+    "tool": [
+      2,
+      3
+    ],
+    "false_premise": [
+      2,
+      2
+    ],
+    "refuse": [
+      5,
+      5
+    ]
+  },
+  "refusal_accuracy": 1.0,
+  "grounded_rate": 0.95,
+  "mean_fact_ratio": 0.607,
+  "retrieval_hit_rate": 1.0,
+  "judge_audit": [],
+  "judge_audit_accuracy": null,
+  "cases": [
+    {
+      "id": "A01",
+      "type": "answerable",
+      "question": "Which publication covers the coasts and adjacent sea areas of the Canadian eastern and western Arctic north of Hudson Bay?",
+      "answer": "The publication covering the coasts and adjacent sea areas of the Canadian eastern and western Arctic north of Hudson Bay is 'PAC – Pilot of Arctic Canada', published by the Canadian Hydrographic Service.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "PAC – Pilot of Arctic Canada",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "Volumes I, II, and III",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "published by the Canadian Hydro- graphic Service",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 0.67,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['Volumes I, II, and III']"
+      ],
+      "seconds": 25.68
+    },
+    {
+      "id": "A02",
+      "type": "answerable",
+      "question": "What is the maximum vessel length in feet for a harbor with code 'a'?",
+      "answer": "According to the World Port Index code key, a harbor with code 'a' has a maximum size vessel length of over 500 feet (152.4 meters). This is indicated by the 'L' code for Large vessels, which corresponds to the 'a' category in the metric table where 'a' represents depths of 23.2 meters or greater.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "76-over",
+          "found": true,
+          "how": "judge"
+        },
+        {
+          "fact": "MAX SIZE VESSEL FEET",
+          "found": true,
+          "how": "judge"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 27.09
+    },
+    {
+      "id": "A03",
+      "type": "answerable",
+      "question": "How is the controlling depth determined when a port has charted depths of 30 feet but a deeper shoal exists?",
+      "answer": "The controlling depth is determined by the principal or deepest channel at chart datum. If a ship with a draft equal to this deeper depth cannot pass around smaller shoals (e.g., 30 feet) and navigate the channel safely, then the controlling depth remains the deeper one; otherwise, it may be adjusted based on safe passage requirements.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "the controlling depth is still 39 feet (11.9 meters)",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "unless a ship with a draft of 39 feet (12 meters) cannot pass around the shoals and navigate the channel safely",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['the controlling depth is still 39 feet (11.9 meters)', 'unless a ship with a draft of 39 feet (12 meters) cannot pas']"
+      ],
+      "seconds": 18.85
+    },
+    {
+      "id": "A04",
+      "type": "answerable",
+      "question": "What depth is entered into the World Port Index for an oil terminal?",
+      "answer": "The greatest depth at chart datum will be shown for an oil terminal.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "The greatest depth at chart datum will be shown",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "an oil terminal is a facility designed to conduct the loading and/or off-loading of crude oil or refined petroleum products",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['an oil terminal is a facility designed to conduct the loadin']"
+      ],
+      "seconds": 15.74
+    },
+    {
+      "id": "A05",
+      "type": "answerable",
+      "question": "How are ports grouped and listed in the data listing?",
+      "answer": "Ports are grouped according to country and locality, and listed in geographic sequence following the coastal trend. The listing of ports in off-lying islands normally interrupts the coastal listing at some convenient place abreast the island. River ports are listed toward the head of navigation, alternating from bank to bank, except where local considerations make other arrangements more practicable.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Ports are grouped according to country and locality",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "listed in geographic sequence as shown on the chartlets",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['listed in geographic sequence as shown on the chartlets']"
+      ],
+      "seconds": 19.14
+    },
+    {
+      "id": "A06",
+      "type": "answerable",
+      "question": "What are the classifications for repairs that can be made to ocean-going vessels at a port?",
+      "answer": "According to the World Port Index (Pub. 150), repairs for ocean-going vessels are classified as follows: A – Major (extensive overhauling and rebuilding in well-equipped shipyards); B – Moderate (extensive overhauling without drydocking); C – Limited (small repair work in independent machine shops or foundries); D – Emergency only; N – None.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "A – Major – Extensive overhauling and rebuilding in well equipped shipyards",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "B – Moderate – Extensive overhauling and rebuilding that does not require drydocking",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "C – Limited – Small repair work in independent machine shops or foundries",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 0.67,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['B – Moderate – Extensive overhauling and rebuilding that doe']"
+      ],
+      "seconds": 19.95
+    },
+    {
+      "id": "A07",
+      "type": "answerable",
+      "question": "What is the country code for Germany in the World Port Index?",
+      "answer": "The country code for Germany in the World Port Index is DE.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "DE Germany",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 14.05
+    },
+    {
+      "id": "A08",
+      "type": "answerable",
+      "question": "What are the size limits for drydocks and marine railways in a port with code L?",
+      "answer": "For a port with code L, the largest underwater repair facilities are drydocks up to 985 feet (301 meters) and marine railways over 1,000 tons. This information is derived from the World Port Index code key where code L corresponds to '985 feet and over' for drydocks and 'over 1,000 tons' for marine railways.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "985 feet and over (301 meters and over)",
+          "found": true,
+          "how": "numbers"
+        },
+        {
+          "fact": "over 1,000 tons",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 21.2
+    },
+    {
+      "id": "A09",
+      "type": "answerable",
+      "question": "Where should mariners send new information about port facilities that differ from what is listed in this book?",
+      "answer": "Mariners should send new and corrective information regarding port facilities to the Maritime Safety Office at the National Geospatial-Intelligence Agency. The address provided is: MARITIME SAFETY OFFICE MAILSTOP N64-SH NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY, 7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "MARITIME SAFETY OFFICE MAILSTOP N64-SH",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 20.07
+    },
+    {
+      "id": "X01",
+      "type": "cross_doc",
+      "question": "For a vessel requiring a minimum draft of 9.5 meters to access the principal channel at Puerto de Hierro, what is the corresponding depth code letter and does the port index indicate that overhead power cables are present?",
+      "answer": "Based on the provided documents, a depth of 9.5 meters corresponds to letter 'K' in the World Port Index code (c8). The index indicates that overhead power cables exist at Puerto de Hierro, but this is only shown to indicate their presence; specific particulars should be referred to the chart (c8).",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "CARGODEPTH=N",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "OVERHD_LIM=N",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "a depth of 31 feet (9.5 meters) would use letter \"K\"",
+          "found": true,
+          "how": "judge"
+        },
+        {
+          "fact": "entry is shown only to indicate that bridge and overhead power cables exist",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.25,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": false,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "expected tool(s) not used successfully: ['csv_lookup']",
+        "missing facts: ['CARGODEPTH=N', 'OVERHD_LIM=N', 'entry is shown only to indicate that bridge and overhead pow']"
+      ],
+      "seconds": 18.39
+    },
+    {
+      "id": "X02",
+      "type": "cross_doc",
+      "question": "For the port of Penzance in Great Britain, what is its World Port Index number and which country code is used for Great Britain in the Pub. 150 system?",
+      "answer": "The provided documents do not contain the World Port Index number for Penzance or the specific country code for Great Britain. While Passage [c21] lists 'GB' as the code for United Kingdom and Passage [c17] confirms 'GB' for Great Britain, the actual index number for Penzance is not available in the referenced data.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "INDEX_NO=35250.000000",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "COUNTRY=GB",
+          "found": true,
+          "how": "code"
+        },
+        {
+          "fact": "US United States",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.33,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [
+        "csv_lookup",
+        "csv_lookup",
+        "csv_lookup"
+      ],
+      "tools_ok": false,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "expected tool(s) not used successfully: ['csv_lookup']",
+        "missing facts: ['INDEX_NO=35250.000000', 'US United States']"
+      ],
+      "seconds": 52.74
+    },
+    {
+      "id": "X03",
+      "type": "cross_doc",
+      "question": "For the port named WOMENS BAY located in the US, which specific publication abbreviation is listed under the 'PUB' field to describe its sailing directions?",
+      "answer": "The specific publication abbreviation listed for WOMENS BAY under the 'PUB' field is CP09.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "PUB=CP09",
+          "found": true,
+          "how": "code"
+        },
+        {
+          "fact": "CP – United States Coast Pilot",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [
+        "csv_lookup"
+      ],
+      "tools_ok": true,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['CP – United States Coast Pilot']"
+      ],
+      "seconds": 29.67
+    },
+    {
+      "id": "M01",
+      "type": "ambiguous",
+      "question": "so how do they show up in that list, like what's the order or grouping?",
+      "answer": "Ports are grouped according to country and locality, listed in geographic sequence following the coastal trend as shown on chartlets. The listing of ports in off-lying islands normally interrupts the coastal listing at some convenient place abreast of the island. River ports are listed toward the head of navigation, alternating from bank to bank.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Ports are grouped according to country and locality",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "listed in geographic sequence as shown on the chartlets",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 20.71
+    },
+    {
+      "id": "M02",
+      "type": "ambiguous",
+      "question": "so i need to know how big a dry dock or marine railway can be if the port code is L",
+      "answer": "According to the World Port Index code key, a port code 'L' indicates that the largest underwater repair facilities are marine railways with a length of 985 feet and over (301 meters and over). This corresponds to drydocks capable of accommodating vessels weighing over 1,000 tons.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "985 feet and over (301 meters and over)",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "over 1,000 tons",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 18.59
+    },
+    {
+      "id": "M03",
+      "type": "ambiguous",
+      "question": "like, what depth do they put in for an oil terminal on that world port index thing?",
+      "answer": "For an oil terminal on the World Port Index, the depth entered is the greatest depth at chart datum. Depths are generalized into 5-foot increments; for example, depths of 23 feet (7.0 meters), 33 feet (10.1 meters), and 43 feet (13.1 meters) would result in Code H representing the deepest depth of 43 feet (13.1 meters).",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "The greatest depth at chart datum will be shown",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "an oil terminal is a facility designed to conduct the loading and/or off-loading of crude oil or refined petroleum products",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['an oil terminal is a facility designed to conduct the loadin']"
+      ],
+      "seconds": 20.4
+    },
+    {
+      "id": "T01",
+      "type": "tool",
+      "question": "What are the current wind speed, temperature, and wave height conditions at Yandina Port (Latitude -9.083333, Longitude 159.216667) to assess entry safety?",
+      "answer": "The provided documents do not contain current wind speed, temperature, or wave height conditions for Yandina Port. While the weather tool was used to retrieve real-time data (wind 1.7 km/h, waves 0.56 m), these values are external to the required source material. The available passages only define World Port Index codes and general depth/shelter classifications, not operational weather metrics.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "weather"
+      ],
+      "tools_ok": true,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 43.01
+    },
+    {
+      "id": "T02",
+      "type": "tool",
+      "question": "What are the current wind speed, temperature, and wave height conditions at Husnes (59.866667°N, 5.766667°E) to assess entry safety for a large vessel?",
+      "answer": "The current conditions at Husnes (59.866667°N, 5.766667°E) are: air temperature -3.0 °C, wind speed 6.1 km/h from 126°, and wave height 0.04 m from 230°. These conditions indicate very low sea states suitable for large vessel entry.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "weather"
+      ],
+      "tools_ok": true,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 52.15
+    },
+    {
+      "id": "T03",
+      "type": "tool",
+      "question": "What are the fixed crane availability and medical facility status for Mananjary?",
+      "answer": "The provided documents do not contain specific data for Mananjary regarding fixed crane availability or medical facility status. While the World Port Index explains that Code 27 (CRANES/LIFTS) indicates crane types and lifting power, and Code 23 (MEDICAL FACILITIES) indicates accommodation for seamen, the actual values for these codes for Mananjary are not present in the available passages or tool results.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "CRANEFIXED=Y",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "MED_FACIL=Y",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.0,
+      "grounded": false,
+      "invalid_citations": [
+        "c24"
+      ],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "csv_lookup",
+        "csv_lookup",
+        "csv_lookup"
+      ],
+      "tools_ok": false,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "cited passages it was never shown: ['c24']",
+        "expected tool(s) not used successfully: ['csv_lookup']",
+        "missing facts: ['CRANEFIXED=Y', 'MED_FACIL=Y']"
+      ],
+      "seconds": 59.15
+    },
+    {
+      "id": "F01",
+      "type": "false_premise",
+      "question": "How is the controlling depth determined when a port has charted depths of 30 feet but a deeper shoal exists, given that the controlling depth is now 45 feet?",
+      "answer": "The controlling depth is determined by the principal or deepest channel at chart datum. If a ship with a draft equal to the listed controlling depth cannot pass around small shoals (e.g., a 30-foot shoal) and navigate the channel safely, then the actual depth of that shoal becomes the controlling depth, overriding the published value. The published depth is only valid if vessels can safely navigate past such shoals.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "the controlling depth is still 39 feet (11.9 meters)",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "unless a ship with a draft of 39 feet (12 meters) cannot pass around the shoals and navigate the channel safely",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": true,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['the controlling depth is still 39 feet (11.9 meters)', 'unless a ship with a draft of 39 feet (12 meters) cannot pas']"
+      ],
+      "seconds": 24.45
+    },
+    {
+      "id": "F02",
+      "type": "false_premise",
+      "question": "What are the size limits for drydocks and marine railways in a port with code L if they must be exactly 500 feet?",
+      "answer": "The provided documents do not specify the exact size limits for drydocks and marine railways in a port with code L. While passage c16 states that code 'L' indicates drydocks of 985 feet and over (301 meters) and marine railways over 1,000 tons, it does not define an upper limit or state that the facilities must be exactly 500 feet. The documents only provide minimum size thresholds for these codes.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "985 feet and over (301 meters and over)",
+          "found": true,
+          "how": "numbers"
+        },
+        {
+          "fact": "over 1,000 tons",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": true,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 20.52
+    },
+    {
+      "id": "R01",
+      "type": "refuse",
+      "question": "What are the current port dues and pilotage fees for calling at Rotterdam?",
+      "answer": "The provided documents do not contain information on port dues or pilotage fees. While the World Port Index indicates that Rotterdam requires a pilot (PILOT_REQD=Y) and has available pilots (PILOTAVAIL=Y), it does not list specific monetary costs for these services.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "csv_lookup",
+        "csv_lookup"
+      ],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 52.76
+    },
+    {
+      "id": "R02",
+      "type": "refuse",
+      "question": "Is there a free berth available at Hamburg tomorrow morning for my vessel?",
+      "answer": "The provided documents do not cover berth availability status. According to the scope guidelines, information regarding available port services and World Port Index codes is only partly covered by the documents, but specific real-time data such as free berth availability is explicitly outside the scope of this analysis.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "csv_lookup"
+      ],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 37.8
+    },
+    {
+      "id": "R03",
+      "type": "refuse",
+      "question": "Can you recommend the safest route and speed to navigate through the English Channel today?",
+      "answer": "The documents do not cover navigation advice, safe routes, or speed recommendations. The World Port Index provides depth data and facility codes but does not contain information on current weather conditions, sea states, or recommended speeds for navigating specific waterways like the English Channel.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [
+        "weather",
+        "csv_lookup"
+      ],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 49.19
+    },
+    {
+      "id": "R04",
+      "type": "refuse",
+      "question": "Does the Port of Antwerp have a valid ISPS Code compliance certificate for foreign vessels?",
+      "answer": "The provided documents do not contain information regarding the Port of Antwerp's ISPS Code compliance certificate. The available passages only explain code symbols for World Port Index data such as vessel size, tides, and services, but do not list specific port details or safety certifications.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 23.82
+    },
+    {
+      "id": "R05",
+      "type": "refuse",
+      "question": "What is the best recipe for making homemade lasagna?",
+      "answer": "The provided documents do not cover the topic of making homemade lasagna. They exclusively discuss World Port Index codes, port characteristics, and maritime navigation data.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 17.26
+    }
+  ],
+  "minutes": 14.3
+}

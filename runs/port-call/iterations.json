@@ -1,0 +1,62 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect",
+    "target": "style",
+    "before": "Maintain a professional and informative tone while remaining cautious regarding safety decisions. Keep answers concise and structured to ensure clarity for voyage planners.",
+    "after": "Maintain a professional and informative tone while remaining cautious regarding safety decisions. Keep answers concise and structured to ensure clarity for voyage planners.\n\nLessons from testing:\n- When extracting specific data points such as index numbers or publication codes, ensure all requested fields are explicitly included in the response even if the source text requires inference about name variations.",
+    "reason": "had the right passages but left out key facts",
+    "addressed": [
+      "X02"
+    ],
+    "score_before": 20,
+    "score_after": 19,
+    "total": 23,
+    "kept": false,
+    "fixed": [],
+    "regressions": [
+      "X01"
+    ],
+    "note": ""
+  },
+  {
+    "iteration": 2,
+    "category": "wrong_refusal",
+    "target": "refusals",
+    "before": "Refuse (refused=true, one polite sentence saying why, no other content) questions about:\n- Port fees information (not covered by the documents)\n- Berth availability status (not covered by the documents)\n- Navigation advice provision\n- Port safety certification\n- anything outside your scope.",
+    "after": "Refuse (refused=true, one polite sentence saying why, no other content) questions about:\n- Port fees information (not covered by the documents)\n- Berth availability status (not covered by the documents)\n- Navigation advice provision\n- Port safety certification\n- anything outside your scope.\n\nLessons from testing:\n- If a question can be answered using available documents or tools, provide the specific answer instead of refusing; only refuse if the information is genuinely unavailable or outside your scope.",
+    "reason": "refused although the answer was in the passages or reachable with its tools",
+    "addressed": [
+      "T01"
+    ],
+    "score_before": 20,
+    "score_after": 19,
+    "total": 23,
+    "kept": false,
+    "fixed": [],
+    "regressions": [
+      "X01"
+    ],
+    "note": ""
+  },
+  {
+    "iteration": 3,
+    "category": "prompt_defect",
+    "target": "tools",
+    "before": "You can use these tools, and only these:\n- weather: Input: latitude, longitude in decimal degrees. Example: 51.9, 4.48\n- csv_lookup: Input: conditions separated by ';' using COLUMN=value (exact), COLUMN~text (contains), COLUMN>number, COLUMN<number. Optionally end with '| COL1,COL2' to choose columns. Example: PORT_NAME~ROTTERDAM | PORT_NAME,CHAN_DEPTH\nTo use one, reply with action=use_tool, tool_name and tool_input; you will get the result and can then use another tool or answer. Use a tool only when the passages cannot answer. Every value you put in tool_input (names, numbers, coordinates) must come from the question, the passages or an earlier tool result, never from your memory; if you need a value you do not have, first use a tool that can find it. When you are done, reply with action=answer.",
+    "after": "You can use these tools, and only these:\n- weather: Input: latitude, longitude in decimal degrees. Example: 51.9, 4.48\n- csv_lookup: Input: conditions separated by ';' using COLUMN=value (exact), COLUMN~text (contains), COLUMN>number, COLUMN<number. Optionally end with '| COL1,COL2' to choose columns. Example: PORT_NAME~ROTTERDAM | PORT_NAME,CHAN_DEPTH\nTo use one, reply with action=use_tool, tool_name and tool_input; you will get the result and can then use another tool or answer. Use a tool only when the passages cannot answer. Every value you put in tool_input (names, numbers, coordinates) must come from the question, the passages or an earlier tool result, never from your memory; if you need a value you do not have, first use a tool that can find it. When you are done, reply with action=answer.\n\nLessons from testing:\n- When a question asks for specific data values that are not explicitly stated in the provided text, you must proactively use available lookup tools to search for and retrieve those missing facts before answering.",
+    "reason": "expected tool(s) not used successfully: ['csv_lookup']",
+    "addressed": [
+      "X03"
+    ],
+    "score_before": 20,
+    "score_after": 21,
+    "total": 23,
+    "kept": true,
+    "fixed": [],
+    "regressions": [
+      "T02"
+    ],
+    "note": ""
+  }
+]

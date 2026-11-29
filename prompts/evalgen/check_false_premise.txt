@@ -1,0 +1,8 @@
+Passage:
+"""
+$passage
+"""
+
+Claim: $claim
+
+According to the passage, is this claim TRUE? Answer true only if the passage supports it.

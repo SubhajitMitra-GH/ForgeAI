@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# ForgeAI launcher: ./forge (menu), ./forge bots, ./forge chat NAME, ./forge new, ...
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" exec "$DIR/.venv/bin/python" -m forgeai "$@"

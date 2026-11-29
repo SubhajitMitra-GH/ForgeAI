@@ -1,0 +1,98 @@
+{
+  "command": "python -m forgeai run --brief demos/marpol-garbage/brief.txt --docs demos/marpol-garbage/docs --auto --fresh --max-iterations 3 --seed 7 --fresh-seed 3003 --overwrite",
+  "started_utc": "2026-11-28T21:59:09+00:00",
+  "code": {
+    "commit": "unknown (not a git repo, or no commits yet)",
+    "uncommitted_changes": true
+  },
+  "python": "3.12.12",
+  "models": {
+    "factory_and_judge": {
+      "name": "qwen3.5:9b",
+      "digest": "d63f830f28d5"
+    },
+    "agent": {
+      "name": "qwen3.5:4b",
+      "digest": "7f3251fa6878"
+    },
+    "embeddings": {
+      "name": "nomic-embed-text",
+      "digest": "0a109f422b47"
+    }
+  },
+  "settings": {
+    "mode": "auto",
+    "quick": false,
+    "max_iterations": 3,
+    "eval_seed": 7,
+    "fresh_exam": true,
+    "fresh_seed": 3003
+  },
+  "inputs": {
+    "brief": "demos/marpol-garbage/brief.txt",
+    "docs": "demos/marpol-garbage/docs"
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "ok": true,
+      "seconds": 242,
+      "note": ""
+    },
+    {
+      "stage": "generate",
+      "ok": true,
+      "seconds": 13,
+      "note": ""
+    },
+    {
+      "stage": "evalgen",
+      "ok": true,
+      "seconds": 1103,
+      "note": ""
+    },
+    {
+      "stage": "evaluate_round0",
+      "ok": true,
+      "seconds": 474,
+      "note": ""
+    },
+    {
+      "stage": "optimize_and_report",
+      "ok": true,
+      "seconds": 1720,
+      "note": ""
+    }
+  ],
+  "finished_utc": "2026-11-29T08:22:33+00:00",
+  "total_minutes": 59.2,
+  "model_calls": {
+    "total": 381,
+    "failed_attempts": 0,
+    "model_seconds": 3431,
+    "by_purpose": {
+      "evalgen_check": 134,
+      "agent_answer": 121,
+      "judge": 50,
+      "evalgen_answerable": 29,
+      "evalgen_cross": 16,
+      "guard": 9,
+      "evalgen_ambiguous": 6,
+      "evalgen_false": 6,
+      "optimizer_rule": 3,
+      "evalgen_refuse": 2,
+      "intake_read": 1,
+      "guard_relevance": 1,
+      "intake_finalize": 1,
+      "gen_tools": 1,
+      "gen_prompt": 1
+    }
+  },
+  "results": {
+    "fresh": "23/25",
+    "round0": "18/24",
+    "round1": "18/24",
+    "round2": "18/24",
+    "round3": "20/24"
+  }
+}

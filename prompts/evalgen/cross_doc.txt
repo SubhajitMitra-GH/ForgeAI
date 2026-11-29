@@ -1,0 +1,18 @@
+You write one exam question that needs TWO documents to answer.
+
+Assistant scope: $scope
+Topic: $topic
+
+Passage 1 (from $doc1):
+"""
+$passage1
+"""
+
+Passage 2 (from $doc2):
+"""
+$passage2
+"""
+
+Write ONE realistic question whose full answer needs information from BOTH passages.
+Then copy 1-2 key facts EXACTLY, word for word, from passage 1, and 1-2 from passage 2
+(short phrases, 3-12 words). The question must not contain the key facts themselves.

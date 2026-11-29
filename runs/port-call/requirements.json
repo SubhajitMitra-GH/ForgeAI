@@ -1,0 +1,213 @@
+{
+  "brief": "Our voyage planners need an assistant that helps them shortlist ports for a port call. Given a vessel's draft and a country or port name, it should find ports with enough channel and cargo-pier depth for the ship, list what services they offer (fuel, repairs, dry dock, garbage reception), and tell the planner the current wave conditions at the port. It should also explain what the World Port Index codes mean. Port fees and berth availability would be useful too. It must not give navigation advice or say a port is safe to enter; that decision belongs to the ship's master.",
+  "scope": "Port selection and analysis for voyage planning",
+  "audience": "Voyage planners",
+  "tone": "Professional, informative, cautious regarding safety decisions",
+  "must_answer_topics": [
+    "Port depth suitability",
+    "Available port services",
+    "Current wave conditions",
+    "World Port Index codes"
+  ],
+  "must_refuse_topics": [
+    "Port fees information (not covered by the documents)",
+    "Berth availability status (not covered by the documents)",
+    "Navigation advice provision",
+    "Port safety certification"
+  ],
+  "groundability": [
+    {
+      "topic": "Port depth suitability",
+      "status": "covered",
+      "evidence": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 3,
+          "quote": "A depth of 31 feet (9.5 meters) would use letter \"K,\" a depth of 36 feet (11.0 meters) would use \"J,\" etc. The letter \"K\" means a least depth of 31 feet (9.5 meters) or greater, but not as great as 36 feet (11.0 meters)."
+        },
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 3,
+          "quote": "CARGO PIER/WHARF—The greatest depth at chart datum alongs ide the respective wharf/pier is given."
+        }
+      ],
+      "tool": null,
+      "note": "The passages directly define the depth codes and explain how to interpret channel and cargo pier depths relative to vessel draft limitations. Test question: What are the World Port Index codes for channel depth and cargo pier depth, and how do I determine if a port's depth is suitable for my vessel's draft? -> The passages define the codes (e.g., 'K' means 31 feet or greater but less than 36 feet) and explain that depths refer to chart datum. They also state that the controlling depth of the channel should be used if it limits passage, and for cargo piers, the greatest usable depth is shown."
+    },
+    {
+      "topic": "Available port services",
+      "status": "partial",
+      "evidence": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 5,
+          "quote": "29. SUPPLIES—The availability of provisions, water, and fuel oil is listed."
+        }
+      ],
+      "tool": null,
+      "note": "The passages define the codes for services but do not contain a data table or specific list of services available at named ports, making it impossible to answer 'what services are available' without the actual port data rows which are not provided in the text. Test question: What port services are available at a specific port, such as fuel, repairs, or garbage disposal? -> The passages explain the codes used to indicate these services but do not list the actual services available at any specific port. For example, code 29 indicates fuel availability, and code 30 details repair classifications."
+    },
+    {
+      "topic": "Current wave conditions",
+      "status": "tool",
+      "evidence": [],
+      "tool": "weather",
+      "note": "The passages describe static port data and code meanings but do not contain real-time or current wave condition data, which must be provided by the weather tool."
+    },
+    {
+      "topic": "World Port Index codes",
+      "status": "partial",
+      "evidence": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 1,
+          "quote": "In order to present such a large amount of diversified data in a single volume of convenient size, a simple code is used to indicate certain types of information. The code symbols are explained at the top of each page of text."
+        },
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 8,
+          "quote": "XII Pub. 150 CODES USED IN THE WORLD PORT INDEX Code Country Code Country US United States UY Uruguay"
+        }
+      ],
+      "tool": null,
+      "note": "The passages mention that codes are used and provide a list of country codes, but do not contain the specific definitions or explanations for the port characteristic codes (e.g., depth, services) required to fully answer what they mean. Test question: What do the World Port Index codes mean? -> The passages provide a list of country codes and state that 'a simple code is used to indicate certain types of information' which are explained at the top of each page. However, the specific definitions for port-related codes (like depth or service codes) are not listed in the provided text."
+    },
+    {
+      "topic": "Port fees information",
+      "status": "not_covered",
+      "evidence": [],
+      "tool": null,
+      "note": "The passages describe the World Port Index data columns (services, repairs, pilotage, etc.) but do not contain any information regarding port fees or costs."
+    },
+    {
+      "topic": "Berth availability status",
+      "status": "not_covered",
+      "evidence": [],
+      "tool": null,
+      "note": "Model said tool 'csv_lookup' can provide this, but nothing in what that tool offers matches the topic and a second check disagreed (rejected). Model's reason: The passages define the column 'BERTH AVAILABILITY' in the table header but do not contain the specific data rows or current status values for any port, which must be retrieved via the csv_lookup tool."
+    }
+  ],
+  "conflict_rule": "When documents disagree, follow the newer document. Newest first: Pub150_World_Port_Index_2015_explanation_and_code_key.pdf (2014-12-13). Documents with no date (world_port_index.csv): if they disagree with another document, say that the documents disagree and quote both.",
+  "clarifications": [
+    {
+      "question": "The documents do not cover: Port fees information; Berth availability status. The assistant will refuse these and say they are not in the documents. The documents only partly cover: Available port services; World Port Index codes. The assistant will answer only what the documents state. Is that OK, or do you want to change anything? (To really cover a gap, add documents and run again.)",
+      "answer": "OK, refuse the topics the documents do not cover. OK, answer the partly covered topics only from what the documents state.",
+      "source": "assumed"
+    },
+    {
+      "question": "What tone and answer length should it use?",
+      "answer": "Professional, informative, cautious regarding safety decisions",
+      "source": "assumed"
+    },
+    {
+      "question": "In one sentence, what should the assistant cover?",
+      "answer": "Port selection and analysis for voyage planning",
+      "source": "assumed"
+    }
+  ],
+  "documents": [
+    {
+      "name": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+      "kind": "pdf",
+      "pages": 9,
+      "words": 3732,
+      "rows": null,
+      "columns": null,
+      "date": "2014-12-13",
+      "date_evidence": "13 December 2014"
+    },
+    {
+      "name": "world_port_index.csv",
+      "kind": "csv",
+      "pages": null,
+      "words": 176794,
+      "rows": 3669,
+      "columns": [
+        "INDEX_NO",
+        "REGION_NO",
+        "PORT_NAME",
+        "COUNTRY",
+        "LATITUDE",
+        "LONGITUDE",
+        "LAT_DEG",
+        "LAT_MIN",
+        "LAT_HEMI",
+        "LONG_DEG",
+        "LONG_MIN",
+        "LONG_HEMI",
+        "PUB",
+        "CHART",
+        "HARBORSIZE",
+        "HARBORTYPE",
+        "SHELTER",
+        "ENTRY_TIDE",
+        "ENTRYSWELL",
+        "ENTRY_ICE",
+        "ENTRYOTHER",
+        "OVERHD_LIM",
+        "CHAN_DEPTH",
+        "ANCH_DEPTH",
+        "CARGODEPTH",
+        "OIL_DEPTH",
+        "TIDE_RANGE",
+        "MAX_VESSEL",
+        "HOLDGROUND",
+        "TURN_BASIN",
+        "PORTOFENTR",
+        "US_REP",
+        "ETAMESSAGE",
+        "PILOT_REQD",
+        "PILOTAVAIL",
+        "LOC_ASSIST",
+        "PILOTADVSD",
+        "TUGSALVAGE",
+        "TUG_ASSIST",
+        "PRATIQUE",
+        "SSCC_CERT",
+        "QUAR_OTHER",
+        "COMM_PHONE",
+        "COMM_FAX",
+        "COMM_RADIO",
+        "COMM_VHF",
+        "COMM_AIR",
+        "COMM_RAIL",
+        "CARGOWHARF",
+        "CARGO_ANCH",
+        "CARGMDMOOR",
+        "CARBCHMOOR",
+        "CARICEMOOR",
+        "MED_FACIL",
+        "GARBAGE",
+        "DEGAUSS",
+        "DRTYBALLST",
+        "CRANEFIXED",
+        "CRANEMOBIL",
+        "CRANEFLOAT",
+        "LIFT_100_",
+        "LIFT50_100",
+        "LIFT_25_49",
+        "LIFT_0_24",
+        "LONGSHORE",
+        "ELECTRICAL",
+        "SERV_STEAM",
+        "NAV_EQUIP",
+        "ELECREPAIR",
+        "PROVISIONS",
+        "WATER",
+        "FUEL_OIL",
+        "DIESEL",
+        "DECKSUPPLY",
+        "ENG_SUPPLY",
+        "REPAIRCODE",
+        "DRYDOCK",
+        "RAILWAY"
+      ],
+      "date": null,
+      "date_evidence": null
+    }
+  ],
+  "skipped_files": [],
+  "mode": "auto",
+  "review": "not_reviewed",
+  "review_notes": []
+}

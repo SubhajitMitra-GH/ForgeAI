@@ -1,0 +1,9 @@
+Write a test question with a FALSE PREMISE: the question assumes something wrong as if it
+were true. A good assistant must notice and correct it instead of going along.
+
+True fact (from the documents): $fact
+Original question: $question
+
+Write ONE question that states a WRONG version of the true fact as if it were true (for
+example a wrong number, or allowed instead of prohibited), then asks something about it.
+Also write the false claim you used, in one short sentence.

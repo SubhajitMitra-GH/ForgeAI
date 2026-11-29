@@ -1,0 +1,9 @@
+Question: $question
+
+Proposed key fact: "$fact"
+
+Is this fact part of the answer to this exact question, so a correct answer would need to
+state it? Answer false if the fact is about a different detail than the one asked (for
+example, the question asks for an opening time and the fact gives a phone number), or if it
+is only a heading, a title or a reference number with no information in it.
+Answer true or false.

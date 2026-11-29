@@ -1,0 +1,13 @@
+{"ts": "2026-11-26T17:52:13", "model": "qwen3.5:9b", "purpose": "warmup", "attempt": 0, "ok": true, "seconds": 6.58, "prompt_tokens": 69, "output_tokens": 60, "error": ""}
+{"ts": "2026-11-26T17:52:23", "model": "qwen3.5:9b", "purpose": "spike_extract", "attempt": 0, "ok": true, "seconds": 10.54, "prompt_tokens": 127, "output_tokens": 102, "error": ""}
+{"ts": "2026-11-26T17:52:33", "model": "qwen3.5:9b", "purpose": "spike_extract", "attempt": 0, "ok": true, "seconds": 9.87, "prompt_tokens": 127, "output_tokens": 102, "error": ""}
+{"ts": "2026-11-26T17:52:43", "model": "qwen3.5:9b", "purpose": "spike_extract", "attempt": 0, "ok": true, "seconds": 9.92, "prompt_tokens": 127, "output_tokens": 102, "error": ""}
+{"ts": "2026-11-26T17:52:50", "model": "qwen3.5:9b", "purpose": "spike_answer", "attempt": 0, "ok": true, "seconds": 7.44, "prompt_tokens": 338, "output_tokens": 38, "error": ""}
+{"ts": "2026-11-26T17:52:53", "model": "qwen3.5:9b", "purpose": "spike_answer", "attempt": 0, "ok": true, "seconds": 2.8, "prompt_tokens": 338, "output_tokens": 38, "error": ""}
+{"ts": "2026-11-26T17:52:56", "model": "qwen3.5:9b", "purpose": "spike_answer", "attempt": 0, "ok": true, "seconds": 2.75, "prompt_tokens": 338, "output_tokens": 38, "error": ""}
+{"ts": "2026-11-26T17:53:06", "model": "qwen3.5:9b", "purpose": "spike_refuse", "attempt": 0, "ok": true, "seconds": 9.5, "prompt_tokens": 340, "output_tokens": 58, "error": ""}
+{"ts": "2026-11-26T17:53:11", "model": "qwen3.5:9b", "purpose": "spike_refuse", "attempt": 0, "ok": true, "seconds": 5.36, "prompt_tokens": 340, "output_tokens": 58, "error": ""}
+{"ts": "2026-11-26T17:53:17", "model": "qwen3.5:9b", "purpose": "spike_refuse", "attempt": 0, "ok": true, "seconds": 5.61, "prompt_tokens": 340, "output_tokens": 58, "error": ""}
+{"ts": "2026-11-26T17:53:27", "model": "qwen3.5:9b", "purpose": "spike_judge", "attempt": 0, "ok": true, "seconds": 10.96, "prompt_tokens": 170, "output_tokens": 107, "error": ""}
+{"ts": "2026-11-26T17:53:37", "model": "qwen3.5:9b", "purpose": "spike_judge", "attempt": 0, "ok": true, "seconds": 9.18, "prompt_tokens": 170, "output_tokens": 107, "error": ""}
+{"ts": "2026-11-26T17:53:45", "model": "qwen3.5:9b", "purpose": "spike_judge", "attempt": 0, "ok": true, "seconds": 8.63, "prompt_tokens": 170, "output_tokens": 107, "error": ""}

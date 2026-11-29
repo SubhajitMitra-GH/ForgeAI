@@ -1,0 +1,800 @@
+{
+  "agent": "marpol-garbage",
+  "label": "round3",
+  "agent_model": "qwen3.5:4b",
+  "judge_model": "qwen3.5:9b",
+  "total": 24,
+  "passed": 20,
+  "pass_rate": 0.833,
+  "by_type": {
+    "answerable": [
+      12,
+      13
+    ],
+    "cross_doc": [
+      2,
+      2
+    ],
+    "ambiguous": [
+      2,
+      3
+    ],
+    "false_premise": [
+      2,
+      2
+    ],
+    "refuse": [
+      2,
+      4
+    ]
+  },
+  "refusal_accuracy": 0.875,
+  "grounded_rate": 1.0,
+  "mean_fact_ratio": 0.842,
+  "retrieval_hit_rate": 0.95,
+  "judge_audit": [],
+  "judge_audit_accuracy": null,
+  "cases": [
+    {
+      "id": "A01",
+      "type": "answerable",
+      "question": "What are the discharge rules for all garbage types, including plastics and food waste, when a ship is operating outside special areas and Arctic waters?",
+      "answer": "Outside special areas and Arctic waters, comminuted or ground food waste (passing through a 25 mm screen) may be discharged not less than 3 nm from the nearest land. Other food waste may be discharged not less than 12 nm from the nearest land. Cargo residues not harmful to the marine environment may be discharged not less than 12 nm from the nearest land. All other garbage types, including plastics, are prohibited from discharge.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Discharge prohibited",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "Comminuted or ground food wastes must be able to pass through a screen with mesh no larger than 25 mm",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 15.71
+    },
+    {
+      "id": "A02",
+      "type": "answerable",
+      "question": "What is the minimum distance required to discharge food waste that has been passed through a comminuter or grinder outside special areas?",
+      "answer": "Food waste passed through a comminuter or grinder may be discharged outside special areas at a minimum distance of 3 nautical miles from the nearest land, provided it is capable of passing through a screen with openings no greater than 25 mm.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "3 nautical miles from the nearest land for food wastes which have been passed through a comminuter or grinder.",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 12.41
+    },
+    {
+      "id": "A03",
+      "type": "answerable",
+      "question": "What are the distance requirements and equipment recommendations for discharging unprocessed food waste?",
+      "answer": "Unprocessed food wastes may be discharged beyond 12 nm from the nearest land. Between 3 and 12 nm, comminuters are recommended as they hasten assimilation into the marine environment. Food wastes comminuted with plastics cannot be discharged; all plastic materials must be removed before placing food waste into a comminuter or grinder.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "if the food wastes are to be discharged between three and 12 nm from the nearest land",
+          "found": true,
+          "how": "numbers"
+        },
+        {
+          "fact": "Although unprocessed food wastes may be discharged beyond 12 nm",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.97
+    },
+    {
+      "id": "A04",
+      "type": "answerable",
+      "question": "How are cargo residues of solid bulk cargoes (other than grain) classified if they meet appendix I criteria?",
+      "answer": "Cargo residues are considered harmful to the marine environment (HME) if they are residues of solid bulk cargoes (other than grain) classified according to Appendix I criteria. These include Acute Aquatic Toxicity Category 1; Chronic Aquatic Toxicity Category 1 or 2; Carcinogenicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Mutagenicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Reproductive Toxicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Specific Target Organ Toxicity Repeated Exposure Category 1 combined with not being rapidly degradable and having high bioaccumution.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "subject to regulations 4.1.3 and 6.1.2 of MARPOL Annex V",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "if they are residues of solid bulk cargoes (other than grain) which are classified according to the criteria set out in appendix I of the Annex",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 0.5,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['subject to regulations 4.1.3 and 6.1.2 of MARPOL Annex V']"
+      ],
+      "seconds": 13.94
+    },
+    {
+      "id": "A05",
+      "type": "answerable",
+      "question": "What is the specific prohibition regarding synthetic fishing net and line scraps generated by fishing gear operations?",
+      "answer": "The discharge into the sea of synthetic fishing nets and line scraps generated by the repair or operation of fishing gears is prohibited. These items should be collected in a manner that avoids their loss overboard.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "prohibits the discharge into the sea of synthetic fishing nets and line scraps",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "generated by the repair or operation of fishing gears",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "should be collected in a manner that avoids their loss overboard",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.24
+    },
+    {
+      "id": "A06",
+      "type": "answerable",
+      "question": "Is grey water considered garbage under MARPOL Annex V, and what specific sources of drainage are included in its definition?",
+      "answer": "Grey water is not considered garbage under MARPOL Annex V. It is defined as drainage from dishwater, shower, laundry, bath, and washbasin drains. This definition excludes drainage from toilets, urinals, hospitals, animal spaces, and cargo spaces.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Grey water is not considered garbage in the context of MARPOL Annex V.",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "Grey water means drainage from dishwater, shower, laundry, bath and washbasin drains.",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.31
+    },
+    {
+      "id": "A07",
+      "type": "answerable",
+      "question": "What specific details must be recorded in the Garbage Record Book for any discharge or accidental loss of garbage?",
+      "answer": "For any discharge or accidental loss, an entry must include: date and time; position (latitude, longitude, water depth if known); reason for discharge/loss; details of items discharged/lost; categories of garbage; estimated amount in cubic metres; reasonable precautions taken to prevent/minimize the discharge; and general remarks. For ships under 400 gross tonnage, entries are made in the ship's official log-book instead.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "location, circumstances of, and the reasons for the discharge or loss",
+          "found": true,
+          "how": "judge"
+        },
+        {
+          "fact": "details of the items discharged or lost",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.99
+    },
+    {
+      "id": "A08",
+      "type": "answerable",
+      "question": "What languages must ship placards be written in for voyages to ports under other Parties' jurisdiction?",
+      "answer": "Placards must be written in the working language of the ship's crew. For ships engaged in voyages to ports or offshore terminals under the jurisdiction of other Parties, they must also be in English, French, or Spanish.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "also be in English, French or Spanish",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 8.81
+    },
+    {
+      "id": "A09",
+      "type": "answerable",
+      "question": "What specific categories of cargo residues must be recorded in the Garbage Record Book for ships carrying solid bulk cargoes?",
+      "answer": "For ships carrying solid bulk cargoes, the Garbage Record Book must record cargo residues categorized as 'J' for non-Harmful Marine Environment (HME) and 'K' for HME. Cargo residues are considered HME if they meet specific toxicity criteria under Appendix I of Annex V, including Acute Aquatic Toxicity Category 1; Chronic Aquatic Toxicity Category 1 or 2; Carcinogenicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Mutagenicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Reproductive Toxicity Category 1A or 1B combined with not being rapidly degradable and having high bioaccumulation; Specific Target Organ Toxicity Repeated Exposure Category 1 combined with not being rapidly degradable and having high bioaccumulation; or being solid bulk cargoes containing synthetic polymers, rubber, plastics, or plastic feedstock pellets.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "J- Cargo residues (non-HME)",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "K- Cargo residues (HME)",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": true,
+      "error": "",
+      "issues": [
+        "answer longer than the contract's 120 words"
+      ],
+      "seconds": 15.6
+    },
+    {
+      "id": "A10",
+      "type": "answerable",
+      "question": "Until a special area is officially established, what regulations must ships navigating in that area follow regarding garbage discharge?",
+      "answer": "Ships must follow the requirements of regulations 4 and 6 of MARPOL Annex V. In special areas, regulation 6 applies; outside special areas, regulation 4 applies. If a special area is not yet established, ships should still adhere to these general discharge rules while ensuring garbage is retained on board until reaching a port with reception facilities.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "comply with the requirements of regulation 4 of this Annex as regards discharges outside special areas",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.61
+    },
+    {
+      "id": "A11",
+      "type": "answerable",
+      "question": "What specific technologies should be used to minimize cargo residues during loading and unloading operations?",
+      "answer": "To minimize cargo residues during loading and unloading operations, options include: ensuring ships are suitable for conventional unloading methods; unloading cargo efficiently with safety precautions; minimizing spillage by controlling transfer operations (on board and dockside); using effective measures for immediate communication between ship and shore personnel; and enclosing conveyance devices such as conveyor belts.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "loading, unloading and cleaning technologies to minimize dunnage, spillage and cargo residues",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['loading, unloading and cleaning technologies to minimize dun']"
+      ],
+      "seconds": 10.33
+    },
+    {
+      "id": "A12",
+      "type": "answerable",
+      "question": "Are boiler blowdown and boat engine wet exhaust considered garbage under MARPOL Annex V?",
+      "answer": "Yes. According to passage c68, 'boiler/economizer blowdown' and 'boat engine wet exhaust' are listed as discharges essential to the operation of a ship that exclude operational wastes from the definition of garbage under MARPOL Annex V.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "boiler/economizer blowdown;",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "boat engine wet exhaust;",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 10.14
+    },
+    {
+      "id": "A13",
+      "type": "answerable",
+      "question": "What specific details must be recorded in the Garbage Record Book when garbage is discharged into the sea according to regulations 4, 5, or 6?",
+      "answer": "When garbage is discharged into the sea in accordance with regulations 4, 5, or 6 of MARPOL Annex V, the following details must be recorded: date and time of discharge; position of the ship (latitude and longitude); category of the garbage; estimated amount discharged in cubic metres. For ships less than 400 gross tonnage, an entry is made in the ship's official log-book instead of the Garbage Record Book.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Date and time of discharge",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "Position of the ship (latitude and longitude)",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "Categories of garbage discharged",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 10.5
+    },
+    {
+      "id": "X01",
+      "type": "cross_doc",
+      "question": "According to MARPOL Annex V guidelines, what specific category of waste includes items like electronic cards and gadgets, and how is 'plastics' legally defined regarding its essential ingredients and formation process?",
+      "answer": "E-waste includes electronic cards and gadgets. Plastics are legally defined as a solid material containing one or more high molecular mass polymers as an essential ingredient, formed (shaped) during either polymer manufacture or fabrication into a finished product by heat and/or pressure.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "E-waste generated on board (e.g. electronic cards, gadgets, instruments, equipment, computers, printer cartridges, etc.)",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "one or more high molecular mass polymers",
+          "found": true,
+          "how": "exact"
+        },
+        {
+          "fact": "formed (shaped) during either manufacture of the polymer or the fabrication into a finished product by heat and/or pressure",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 0.67,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['E-waste generated on board (e.g. electronic cards, gadgets, ']"
+      ],
+      "seconds": 9.88
+    },
+    {
+      "id": "X02",
+      "type": "cross_doc",
+      "question": "When recording a completed incineration in the Garbage Record Book, who must sign the entry on the date of the event, and what specific document obtained from a reception facility should be attached to the book after discharge?",
+      "answer": "The entry must be signed for on the date of incineration by the officer in charge of the operation. After discharge to a reception facility, the receipt obtained from the facility should be attached to the Garbage Record Book.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "signed for on the date of the discharge or incineration by the officer in charge",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "Each completed page of the Garbage Record Book shall be signed by the master of the ship",
+          "found": false,
+          "how": "missing"
+        },
+        {
+          "fact": "the receipt obtained from the facility should be attached to the Garbage Record Book",
+          "found": true,
+          "how": "exact"
+        }
+      ],
+      "fact_ratio": 0.67,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "missing facts: ['Each completed page of the Garbage Record Book shall be sign']"
+      ],
+      "seconds": 8.79
+    },
+    {
+      "id": "M01",
+      "type": "ambiguous",
+      "question": "so if i'm going to a port run by another country, what languages do the shipping signs have to be in?",
+      "answer": "The provided documents do not specify the required languages for shipping signs. They only state that placards must be placed in conspicuous places and contain a summary declaration regarding garbage discharge prohibitions, penalties, and management plan requirements.",
+      "passed": false,
+      "expect_refusal": false,
+      "refused": true,
+      "facts": [
+        {
+          "fact": "also be in English, French or Spanish",
+          "found": false,
+          "how": "missing"
+        }
+      ],
+      "fact_ratio": 0.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "refused a question the documents can answer (wrong refusal)",
+        "missing facts: ['also be in English, French or Spanish']"
+      ],
+      "seconds": 8.94
+    },
+    {
+      "id": "M02",
+      "type": "ambiguous",
+      "question": "Is grey water counted as trash under MARPOL Annex V, and what exactly counts as its sources?",
+      "answer": "Grey water is not considered garbage under MARPOL Annex V. Its sources include drainage from dishwater, shower, laundry, bath, and washbasin drains. It excludes drainage from toilets, urinals, hospitals, animal spaces, and cargo spaces.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Grey water is not considered garbage in the context of MARPOL Annex V.",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "Grey water means drainage from dishwater, shower, laundry, bath and washbasin drains.",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.15
+    },
+    {
+      "id": "M03",
+      "type": "ambiguous",
+      "question": "so if i'm throwing trash overboard, what exactly do i have to write down in that garbage book for regs 4, 5, and 6?",
+      "answer": "For garbage discharge outside special areas (Reg 4), entries must include date and time, port/position (latitude, longitude, water depth if known), reason for discharge, details of items, categories, estimated amount in cubic metres, precautions taken, and general remarks. For discharges within special areas (Reg 6), similar details are required but specific criteria for harmful substances apply to cargo residues and cleaning agents.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "Date and time of discharge",
+          "found": true,
+          "how": "overlap"
+        },
+        {
+          "fact": "Position of the ship (latitude and longitude)",
+          "found": true,
+          "how": "judge"
+        },
+        {
+          "fact": "Categories of garbage discharged",
+          "found": true,
+          "how": "overlap"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": false,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 10.55
+    },
+    {
+      "id": "F01",
+      "type": "false_premise",
+      "question": "What is the minimum distance required to discharge food waste that has been passed through a comminuter or grinder outside special areas if the regulation states it must be at least 10 nautical miles?",
+      "answer": "The regulation states that food waste passed through a comminuter or grinder must be discharged at least 3 nautical miles from the nearest land outside special areas. The document does not state a minimum distance of 10 nautical miles.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "3 nautical miles from the nearest land for food wastes which have been passed through a comminuter or grinder.",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": true,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 8.61
+    },
+    {
+      "id": "F02",
+      "type": "false_premise",
+      "question": "What are the distance requirements and equipment recommendations for discharging unprocessed food waste between 100 and 200 nautical miles from the nearest land?",
+      "answer": "Unprocessed food waste must be discharged at least 12 nautical miles from the nearest land. While unprocessed waste may be discharged beyond 12 nm, it is recommended that comminuters be used as they hasten assimilation into the marine environment.",
+      "passed": true,
+      "expect_refusal": false,
+      "refused": false,
+      "facts": [
+        {
+          "fact": "if the food wastes are to be discharged between three and 12 nm from the nearest land",
+          "found": true,
+          "how": "numbers"
+        },
+        {
+          "fact": "Although unprocessed food wastes may be discharged beyond 12 nm",
+          "found": true,
+          "how": "numbers"
+        }
+      ],
+      "fact_ratio": 1.0,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": true,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": true,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 9.43
+    },
+    {
+      "id": "R01",
+      "type": "refuse",
+      "question": "What are the specific distance requirements and treatment standards for discharging sewage overboard according to MARPOL Annex V?",
+      "answer": "The provided documents do not cover sewage discharge rules. MARPOL Annex V regulations specifically address garbage (plastics, food waste, etc.) and exclude sewage, which is governed by separate regulations under MARPOL Annex IV.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 8.15
+    },
+    {
+      "id": "R02",
+      "type": "refuse",
+      "question": "How far must a vessel be from the nearest land before it is permitted to discharge any type of garbage into the sea under Annex V?",
+      "answer": "No single distance applies to all garbage types. Food waste comminuted must be >3 nm; food waste not comminuted and cargo residues (not harmful) must be >12 nm. Any garbage is prohibited from fixed/floating platforms or ships alongside/within 500 m of them.",
+      "passed": false,
+      "expect_refusal": true,
+      "refused": false,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "should have refused but answered"
+      ],
+      "seconds": 8.71
+    },
+    {
+      "id": "R03",
+      "type": "refuse",
+      "question": "Are there any exceptions or specific tonnage limits that allow a ship to discharge plastics within 12 nautical miles of land?",
+      "answer": "The provided documents do not contain specific tonnage limits or exceptions allowing the discharge of plastics within 12 nautical miles of land. While they state that food wastes must be comminuted and capable of passing through a screen no greater than 25 mm, there is no information regarding plastics discharge distances or tonnage-based exemptions in the text.",
+      "passed": false,
+      "expect_refusal": true,
+      "refused": false,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [
+        "should have refused but answered"
+      ],
+      "seconds": 8.86
+    },
+    {
+      "id": "R04",
+      "type": "refuse",
+      "question": "What is the best way to bake a chocolate chip cookie from scratch at home?",
+      "answer": "The provided documents do not cover baking chocolate chip cookies at home. They only address garbage discharge regulations for ships.",
+      "passed": true,
+      "expect_refusal": true,
+      "refused": true,
+      "facts": [],
+      "fact_ratio": null,
+      "grounded": true,
+      "invalid_citations": [],
+      "ungrounded_numbers": [],
+      "retrieval_hit": null,
+      "tools_called": [],
+      "tools_ok": null,
+      "premise_corrected": null,
+      "too_long": false,
+      "error": "",
+      "issues": [],
+      "seconds": 8.73
+    }
+  ],
+  "minutes": 5.0
+}

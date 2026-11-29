@@ -1,0 +1,99 @@
+{
+  "command": "python -m forgeai run --brief demos/port-call/brief.txt --docs demos/port-call/docs --auto --fresh --max-iterations 3 --seed 7 --fresh-seed 3003 --overwrite",
+  "started_utc": "2026-11-28T19:53:17+00:00",
+  "code": {
+    "commit": "unknown (not a git repo, or no commits yet)",
+    "uncommitted_changes": true
+  },
+  "python": "3.12.12",
+  "models": {
+    "factory_and_judge": {
+      "name": "qwen3.5:9b",
+      "digest": "d63f830f28d5"
+    },
+    "agent": {
+      "name": "qwen3.5:4b",
+      "digest": "7f3251fa6878"
+    },
+    "embeddings": {
+      "name": "nomic-embed-text",
+      "digest": "0a109f422b47"
+    }
+  },
+  "settings": {
+    "mode": "auto",
+    "quick": false,
+    "max_iterations": 3,
+    "eval_seed": 7,
+    "fresh_exam": true,
+    "fresh_seed": 3003
+  },
+  "inputs": {
+    "brief": "demos/port-call/brief.txt",
+    "docs": "demos/port-call/docs"
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "ok": true,
+      "seconds": 169,
+      "note": ""
+    },
+    {
+      "stage": "generate",
+      "ok": true,
+      "seconds": 16,
+      "note": ""
+    },
+    {
+      "stage": "evalgen",
+      "ok": true,
+      "seconds": 902,
+      "note": ""
+    },
+    {
+      "stage": "evaluate_round0",
+      "ok": true,
+      "seconds": 1009,
+      "note": ""
+    },
+    {
+      "stage": "optimize_and_report",
+      "ok": true,
+      "seconds": 2649,
+      "note": ""
+    }
+  ],
+  "finished_utc": "2026-11-28T21:34:15+00:00",
+  "total_minutes": 79.1,
+  "model_calls": {
+    "total": 409,
+    "failed_attempts": 0,
+    "model_seconds": 4623,
+    "by_purpose": {
+      "agent_step": 168,
+      "evalgen_check": 111,
+      "judge": 54,
+      "evalgen_answerable": 22,
+      "evalgen_cross": 18,
+      "evalgen_tool": 7,
+      "evalgen_ambiguous": 7,
+      "guard": 6,
+      "evalgen_false": 6,
+      "optimizer_rule": 3,
+      "evalgen_refuse": 2,
+      "intake_read": 1,
+      "guard_tool": 1,
+      "intake_finalize": 1,
+      "gen_tools": 1,
+      "gen_prompt": 1
+    }
+  },
+  "results": {
+    "fresh": "19/22",
+    "round0": "20/23",
+    "round1": "19/23",
+    "round2": "19/23",
+    "round3": "21/23"
+  }
+}

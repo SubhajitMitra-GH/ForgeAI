@@ -1,0 +1,578 @@
+{
+  "agent": "port-call",
+  "seed": 7,
+  "cases": [
+    {
+      "id": "A01",
+      "type": "answerable",
+      "question": "What does the code 'L' indicate regarding maximum vessel size?",
+      "expect_refusal": false,
+      "topic": "Port depth suitability",
+      "key_facts": [
+        "ship of over 500 feet (152.4 meters) long may be accommodated"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 4,
+          "excerpt": "ports and ports under U.S. jurisdiction (Trust Territories, etc). 13. MAXIMUM SIZE VESSEL—“L” indicates that a ship of over 500 feet (152.4 meters) long may be accommodated. “M” indicates ships less than 500 feet (152.4 meters) long may be accommodated. 14. GOOD HOLDING GROUND—This is indicated on ly where actual anchorage conditions have been reported. 15. TURNING AREA—An indication that a turning basin or other water area for turning vessels is available in the port. 16. FIRST PORT OF ENTRY—A port where a vessel may enter and clear foreign goods and person- nel through Customs and Immigration. For vessel s arriving from overseas a quarantine clearance is required by the First Port of Entry. 17. U.S. REPRESENTATIVE—Indicates whether the United States maintains civilian/military rep- resentation in that port. 18. ETA (Estimated Time of Arrival) MESSAGE—Indicates whether an ETA message is required for that port. 19. PILOTAGE—The necessity or advisability of taking a pilot is given. In some cases, pilotage may be compulsory, although pilots are not actually stationed at the port in question and must be obtained elsewhere. 20. TUGS—Indicates"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "A02",
+      "type": "answerable",
+      "question": "What is the country code for Germany in the World Port Index?",
+      "expect_refusal": false,
+      "topic": "World Port Index codes",
+      "key_facts": [
+        "DE Germany"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 6,
+          "excerpt": "X Pub. 150 CODES USED IN THE WORLD PORT INDEX Code Country Code Country AE United Arab Emirates AG Antigua and Barbuda AI Anguilla AL Albania AO Angola AQ Antarctica AR Argentina AS American Samoa AU Australia AW Aruba AZ Azerbaijan BA Bosnia and Herzegovina BB Barbados BD Bangladesh BE Belgium BG Bulgaria BH Bahrain BJ Benin BM Bermuda BN Brunei BQ Bonaire, Sint Eustatius, and Saba BR Brazil BS Bahamas, The BV Bouvet Island BZ Belize CA Canada CC Cocos (Keeling) Islands CD Congo (Kinshasa) CG Congo (Brazzaville) CI Côte d’Ivoire CK Cook Islands CL Chile CM Cameroon CN China CO Colombia CR Costa Rica CU Cuba CV Cape Verde CW Curacao CX Christmas Island CY Cyprus DE Germany DJ Djibouti DK Denmark DM Dominica DO Dominican Republic DZ Algeria EC Ecuador EE Estonia EG Egypt EH Western Sahara ER Eritrea ES Spain ET Ethiopia FI Finland FJ Fiji FK Falkland Islands (Islas Malvinas) FM Micronesia, Federated States of FO Faroe Islands FR France GA Gabon GB United Kingdom GD Grenada GE Georgia GF French Guiana GG Guernsey GH"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "A03",
+      "type": "answerable",
+      "question": "What code indicates that a port has no drydock or marine railway facilities available?",
+      "expect_refusal": false,
+      "topic": "Port depth suitability",
+      "key_facts": [
+        "N – None."
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 5,
+          "excerpt": "Pub. 150 IX EXPLANATION OF DATA COLUMNS 26. DIRTY BALLAST—Pertains to a port that has suff icient facilities for receiving oily and/or chemically contaminated dirty ballast. 27. CRANES/LIFTS—Indicates whether there are cranes available and what type, and its lifting power in tons. 28. SERVICES—Indicates whether normal port services are available. 29. SUPPLIES—The availability of provisions, water, and fuel oil is listed. Fuel oil and diesel oil are listed separately, but in cases of original source information failing to distinguish between the two, both kinds are presumed to be available and are so listed. 30. REPAIRS—Repairs that can be made to ocean-going vessels are classified, as follows: A – Major – Extensive overhauling and rebuilding in well equipped shipyards. B – Moderate – Extensive overhauling and rebuilding that does not require drydocking. Suitable dry- docking facilities are usually lacking or inadequate. C – Limited – Small repair work in independent machine shops or foundries. D – Emergency only. N – None. 31. DRYDOCK/MARINE RAILWAY—The general size and type of the largest underwater repair facilities in the port are listed below. Code"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "A04",
+      "type": "answerable",
+      "question": "How are ports grouped and listed in the data listing?",
+      "expect_refusal": false,
+      "topic": "Available port services",
+      "key_facts": [
+        "Ports are grouped according to country and locality",
+        "listed in geographic sequence as shown on the chartlets"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 2,
+          "excerpt": "VI Pub. 150 EXPLANATION OF DATA COLUMNS Explanation of Data Columns In the data listing for each port, the letter “Y” indicates Yes and “N” indicates No; where there is a blank, no information is available. By tabulation and codification, specific information for each port is confined to a single line. The data is listed under the column headings described below: 1. INDEX NUMBER—Each port and place listed in the text of this publication is numbered consec- utively. Only the approved index number and name will appear in this list . Ports and places can be located by referring to the alphabetical index to fi nd the index number. In cases where there is an alter- nate and/or more familiar name, that name will have the same index number. The page number will not be listed. 2. PORTS—Ports are grouped according to countr y and locality, and are listed in geographic sequence as shown on the chartlets in the fore part of the volume, following, in general, the coastal trend. The listing of ports in off-lying islands normal ly interrupts"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "A05",
+      "type": "answerable",
+      "question": "What is the maximum vessel length in feet for a harbor with code 'a'?",
+      "expect_refusal": false,
+      "topic": "World Port Index codes",
+      "key_facts": [
+        "76-over",
+        "MAX SIZE VESSEL FEET"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 9,
+          "excerpt": "WORLD PORT INDEX CODE KEY SHELTER AFFORDEDa 76-over e 56-60 j 36-40 n 16-20 HARBOR SIZE HARBOR TYPE MAX SIZE VESSEL FEET b 71-75 f 51-55 k 31-35 o 11-15 c 66-70 g 46-51 l 26-30 p 6-10 L - Large Cn - Coastal Natural E - Excellent L - Over 500' Lengthd 61-65 h 41-45 m 21-25 q 0-5 M - Medium Cb - Coastal Breakwater G - Good S - Small Ct - Coastal Tide Gate F - Fair M - Up to 500' LengthV - Very Small Rn - River Natural P - Poor Rb - RIVER BASIN N - NONE N - None a 23.2-over e 17.1-18.2 j 11.0-12.2 n 4.9-6.1 Rt - River Tide Gate METERS b 21.6-22.9 f 15.5-16.8 k 9.4-10.7 o 3.4-4.6 Lc - Lake or Canal c 20.1-21.3 g 14.0-15.2 l 7.9-9.1 p 1.8-3.0 Or - Open Roadstead d 18.6-19.8 h 12.5-13.7 m 6.4-7.6 q 0-1.5 Th - Typhoon Harbor ENTRANCE RESTRICTIONS GOOD HOLDING GROUND COUNTRY CODE HARBOR TYPE OVERHEAD LIMITS MAX SIZE VESSEL TURNING AREA PUBLICATION HARBOR SIZE ANCHORAGE CARGO PIER"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "A06",
+      "type": "answerable",
+      "question": "What are the size limits for drydocks and marine railways classified as code L?",
+      "expect_refusal": false,
+      "topic": "Port depth suitability",
+      "key_facts": [
+        "985 feet and over (301 meters and over)"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 5,
+          "excerpt": "C – Limited – Small repair work in independent machine shops or foundries. D – Emergency only. N – None. 31. DRYDOCK/MARINE RAILWAY—The general size and type of the largest underwater repair facilities in the port are listed below. Code Drydock Marine Railways S Up to 656 feet (200 meters) Up to 200 tons M 657 feet to 984 feet (201 to 300 meters) 201 to 1,000 tons L 985 feet and over (301 meters and over) over 1,000 tons"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "A07",
+      "type": "answerable",
+      "question": "Where should mariners send new information about port facilities that differ from what is listed in this book?",
+      "expect_refusal": false,
+      "topic": "Available port services",
+      "key_facts": [
+        "MARITIME SAFETY OFFICE MAILSTOP N64-SH",
+        "7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 1,
+          "excerpt": "of text. The Sailing Directions, in some instances, may be cons ulted to obtain additional detailed information. The specific Sailing Directions can be found at the NGA Maritime Domain website ( http://msi.nga.mil/NGAPortal/ MSI.portal). INFORMATION AND UPDATE REQUEST All mariners and other users of this book are ur ged and requested to forward new and corrective information when facilities for any port are noted to be different or in addition to those listed herein. Only through the cooperation of the users and their reports can this be accomplished for the benefit of all. Information submitted should not be coded but expressed in plain language, so that it can also be used to correct charts and other publications. This Agency will properly code th e information for inclusion in new editions. All updating material should be forwarded to: MARITIME SAFETY OFFICE MAILSTOP N64-SH NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY 7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500 Toll free: 1-800-362-6289 Commercial: 571-557-5943 DSN: 547-5943 Maritime Domain Web site: http://msi.nga.mil/NGAPortal/MSI.portal E-mail: MCDPUBS@nga.mil"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "answerable.txt"
+    },
+    {
+      "id": "X01",
+      "type": "cross_doc",
+      "question": "For the port of ALGER in Algeria, what is its World Port Index code and which country code corresponds to the United States?",
+      "expect_refusal": false,
+      "topic": "World Port Index codes",
+      "key_facts": [
+        "INDEX_NO=45570.000000",
+        "US United States"
+      ],
+      "sources": [
+        {
+          "doc": "world_port_index.csv",
+          "page": null,
+          "excerpt": "INDEX_NO=45570.000000; REGION_NO=45470.000000; PORT_NAME=ALGER; COUNTRY=DZ; LATITUDE=36.766667; LONGITUDE=3.066667; LAT_DEG=36.000000; LAT_MIN=46.000000; LAT_HEMI=N; LONG_DEG=3.000000; LONG_MIN=4.000000; LONG_HEMI=E; PUB=131; CHART=52243; HARBORSIZE=L; HARBORTYPE=CB; SHELTER=E; ENTRY_TIDE=N; ENTRYSWELL=Y; ENTRY_ICE=N; ENTRYOTHER=Y; CHAN_DEPTH=D; ANCH_DEPTH=J; CARGODEPTH=K; TIDE_RANGE=1.000000; MAX_VESSEL=L; HOLDGROUND=Y; TURN_BASIN=Y; PORTOFENTR=Y; US_REP=Y"
+        },
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 8,
+          "excerpt": "XII Pub. 150 CODES USED IN THE WORLD PORT INDEX Code Country Code Country US United States UY Uruguay VC Saint Vincent and the Grenadines VE Venezuela VG Virgin Islands, British VI Virgin Islands, U.S. VN Vietnam VU Vanuatu WF Wallis and Futuna WS Samoa XA Ashmore and Cartier Islands XB Baker Island XC Coral Sea Islands XE Europa Island XG Gaza Strip XH Howland Island XJ Jan Mayen XL Palmyra Atoll XM Kingman Reef XP Paracel Islands XQ Jarvis Island XR Svalbard XS Spratly Islands XT Tromelin Island XU Johnston Atoll XV Navassa Island XW West Bank YE Yemen YT Mayotte ZA South Africa"
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup"
+      ],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "cross_doc.txt"
+    },
+    {
+      "id": "X02",
+      "type": "cross_doc",
+      "question": "For the port of Chrome in the US, what is its index number and which specific publication abbreviation indicates the sailing directions?",
+      "expect_refusal": false,
+      "topic": "Available port services",
+      "key_facts": [
+        "INDEX_NO=7920.000000",
+        "PUB=CP02",
+        "CP – United States Coast Pilot"
+      ],
+      "sources": [
+        {
+          "doc": "world_port_index.csv",
+          "page": null,
+          "excerpt": "INDEX_NO=7920.000000; REGION_NO=6585.000000; PORT_NAME=CHROME; COUNTRY=US; LATITUDE=40.566667; LONGITUDE=-74.216667; LAT_DEG=40.000000; LAT_MIN=34.000000; LAT_HEMI=N; LONG_DEG=74.000000; LONG_MIN=13.000000; LONG_HEMI=W; PUB=CP02; CHART=12331; HARBORSIZE=S; HARBORTYPE=RN; SHELTER=G; ENTRY_TIDE=N; ENTRYSWELL=N; ENTRY_ICE=N; ENTRYOTHER=Y; OVERHD_LIM=Y; CHAN_DEPTH=K; ANCH_DEPTH=K; CARGODEPTH=L; TIDE_RANGE=5.000000; MAX_VESSEL=M; PORTOFENTR=Y; US_REP=N; ETAMESSAGE=Y"
+        },
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 2,
+          "excerpt": "according to countr y and locality, and are listed in geographic sequence as shown on the chartlets in the fore part of the volume, following, in general, the coastal trend. The listing of ports in off-lying islands normal ly interrupts the coastal listing at some convenient place abreast of the island. River ports are listed toward the head of navigation, alternating from bank to bank, except where local considerations make other arrangements more practicable. In general, ports are listed under the names approved by the U.S. Board on Geographic Names. Alter- nate or more familiar names, however, are also included in the index, under the same index number. 3. LATITUDE AND LONGITUDE—The position of eac h port, expressed in degrees and minutes, is generally obtained from the best-scale chart available. 4. SAILING DIRECTIONS—The publication numb er of the National Geospatial-Intelligence Agency Sailing Directions, describing the port or area in which the port is located, is normally given. For ports in other areas, however, other publications are shown under the following abbreviations: CP – United States Coast Pilot - published by"
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup"
+      ],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "cross_doc.txt"
+    },
+    {
+      "id": "X03",
+      "type": "cross_doc",
+      "question": "For the port of MARIN in Spain, what is its World Port Index code and what specific depth does Code H represent according to the explanation?",
+      "expect_refusal": false,
+      "topic": "World Port Index codes",
+      "key_facts": [
+        "INDEX_NO=37860.000000",
+        "Code H, representing the deepest depth of 43 feet (13.1 meters)"
+      ],
+      "sources": [
+        {
+          "doc": "world_port_index.csv",
+          "page": null,
+          "excerpt": "INDEX_NO=37860.000000; REGION_NO=37270.000000; PORT_NAME=MARIN; COUNTRY=ES; LATITUDE=42.400000; LONGITUDE=-8.700000; LAT_DEG=42.000000; LAT_MIN=24.000000; LAT_HEMI=N; LONG_DEG=8.000000; LONG_MIN=42.000000; LONG_HEMI=W; PUB=143; CHART=UK1733; HARBORSIZE=S; HARBORTYPE=CB; SHELTER=G; ENTRYSWELL=Y; CHAN_DEPTH=A; ANCH_DEPTH=A; CARGODEPTH=J; TIDE_RANGE=4.000000; MAX_VESSEL=M; HOLDGROUND=Y; TURN_BASIN=Y; US_REP=N; ETAMESSAGE=Y; PILOT_REQD=Y; PILOTAVAIL=Y; PILOTADVSD=Y"
+        },
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 3,
+          "excerpt": "piers with depths of 23 feet (7.0 meters), 33 feet (10.1 meters), and 43 feet (13. 1 meters), then Code H, representing the deepest depth of 43 feet (13.1 meters), would be entered into the World Port Index. d. OIL TERMINAL—The greatest depth at chart datum will be shown. Note: an oil terminal is a facility designed to conduct the loading and/or off-loading of crude oil or refined petroleum products. The terminal can be associated with a port or can be a stand alone facility. Generally, the terminal is offshore and is connected to the shore facilities by a pipeline. The offshore part may be"
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup"
+      ],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "cross_doc.txt"
+    },
+    {
+      "id": "M01",
+      "type": "ambiguous",
+      "question": "so if a harbor has code a, what's the longest boat length allowed in feet?",
+      "expect_refusal": false,
+      "topic": "World Port Index codes",
+      "key_facts": [
+        "76-over",
+        "MAX SIZE VESSEL FEET"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 9,
+          "excerpt": "WORLD PORT INDEX CODE KEY SHELTER AFFORDEDa 76-over e 56-60 j 36-40 n 16-20 HARBOR SIZE HARBOR TYPE MAX SIZE VESSEL FEET b 71-75 f 51-55 k 31-35 o 11-15 c 66-70 g 46-51 l 26-30 p 6-10 L - Large Cn - Coastal Natural E - Excellent L - Over 500' Lengthd 61-65 h 41-45 m 21-25 q 0-5 M - Medium Cb - Coastal Breakwater G - Good S - Small Ct - Coastal Tide Gate F - Fair M - Up to 500' LengthV - Very Small Rn - River Natural P - Poor Rb - RIVER BASIN N - NONE N - None a 23.2-over e 17.1-18.2 j 11.0-12.2 n 4.9-6.1 Rt - River Tide Gate METERS b 21.6-22.9 f 15.5-16.8 k 9.4-10.7 o 3.4-4.6 Lc - Lake or Canal c 20.1-21.3 g 14.0-15.2 l 7.9-9.1 p 1.8-3.0 Or - Open Roadstead d 18.6-19.8 h 12.5-13.7 m 6.4-7.6 q 0-1.5 Th - Typhoon Harbor ENTRANCE RESTRICTIONS GOOD HOLDING GROUND COUNTRY CODE HARBOR TYPE OVERHEAD LIMITS MAX SIZE VESSEL TURNING AREA PUBLICATION HARBOR SIZE ANCHORAGE CARGO PIER"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "A05",
+      "prompt": "ambiguous.txt"
+    },
+    {
+      "id": "M02",
+      "type": "ambiguous",
+      "question": "so how do they show up in that list, like what's the order or grouping?",
+      "expect_refusal": false,
+      "topic": "Available port services",
+      "key_facts": [
+        "Ports are grouped according to country and locality",
+        "listed in geographic sequence as shown on the chartlets"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 2,
+          "excerpt": "VI Pub. 150 EXPLANATION OF DATA COLUMNS Explanation of Data Columns In the data listing for each port, the letter “Y” indicates Yes and “N” indicates No; where there is a blank, no information is available. By tabulation and codification, specific information for each port is confined to a single line. The data is listed under the column headings described below: 1. INDEX NUMBER—Each port and place listed in the text of this publication is numbered consec- utively. Only the approved index number and name will appear in this list . Ports and places can be located by referring to the alphabetical index to fi nd the index number. In cases where there is an alter- nate and/or more familiar name, that name will have the same index number. The page number will not be listed. 2. PORTS—Ports are grouped according to countr y and locality, and are listed in geographic sequence as shown on the chartlets in the fore part of the volume, following, in general, the coastal trend. The listing of ports in off-lying islands normal ly interrupts"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "A04",
+      "prompt": "ambiguous.txt"
+    },
+    {
+      "id": "M03",
+      "type": "ambiguous",
+      "question": "what code means a port doesn't have drydock or marine railway?",
+      "expect_refusal": false,
+      "topic": "Port depth suitability",
+      "key_facts": [
+        "N – None."
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 5,
+          "excerpt": "Pub. 150 IX EXPLANATION OF DATA COLUMNS 26. DIRTY BALLAST—Pertains to a port that has suff icient facilities for receiving oily and/or chemically contaminated dirty ballast. 27. CRANES/LIFTS—Indicates whether there are cranes available and what type, and its lifting power in tons. 28. SERVICES—Indicates whether normal port services are available. 29. SUPPLIES—The availability of provisions, water, and fuel oil is listed. Fuel oil and diesel oil are listed separately, but in cases of original source information failing to distinguish between the two, both kinds are presumed to be available and are so listed. 30. REPAIRS—Repairs that can be made to ocean-going vessels are classified, as follows: A – Major – Extensive overhauling and rebuilding in well equipped shipyards. B – Moderate – Extensive overhauling and rebuilding that does not require drydocking. Suitable dry- docking facilities are usually lacking or inadequate. C – Limited – Small repair work in independent machine shops or foundries. D – Emergency only. N – None. 31. DRYDOCK/MARINE RAILWAY—The general size and type of the largest underwater repair facilities in the port are listed below. Code"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "A03",
+      "prompt": "ambiguous.txt"
+    },
+    {
+      "id": "T01",
+      "type": "tool",
+      "question": "What are the current wind speed, temperature, and wave height conditions at Huasco port (Lat -28.466667, Long -71.250000) to assess entry safety?",
+      "expect_refusal": false,
+      "topic": "",
+      "key_facts": [],
+      "sources": [
+        {
+          "doc": "world_port_index.csv",
+          "page": null,
+          "excerpt": "INDEX_NO=14610.000000; REGION_NO=14070.000000; PORT_NAME=HUASCO; COUNTRY=CL; LATITUDE=-28.466667; LONGITUDE=-71.250000; LAT_DEG=28.000000; LAT_MIN=28.000000; LAT_HEMI=S; LONG_DEG=71.000000; LONG_MIN=15.000000; LONG_HEMI=W; PUB=125; CHART=22262; HARBORSIZE=V; HARBORTYPE=OR; SHELTER=F; ENTRY_TIDE=N; ENTRYSWELL=N; ENTRY_ICE=N; ENTRYOTHER=N; OVERHD_LIM=Y; CHAN_DEPTH=A; ANCH_DEPTH=A; CARGODEPTH=B; OIL_DEPTH=G; TIDE_RANGE=1.000000; MAX_VESSEL=L; HOLDGROUND=Y; PORTOFENTR=Y"
+        }
+      ],
+      "expected_tools": [
+        "weather"
+      ],
+      "tool_check": {
+        "weather_coords": [
+          -28.466667,
+          -71.25
+        ]
+      },
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "tool_free.txt"
+    },
+    {
+      "id": "T02",
+      "type": "tool",
+      "question": "What are the current wind speed, temperature, and wave height conditions at Vaitape, French Polynesia for our upcoming port entry?",
+      "expect_refusal": false,
+      "topic": "",
+      "key_facts": [],
+      "sources": [
+        {
+          "doc": "world_port_index.csv",
+          "page": null,
+          "excerpt": "INDEX_NO=55770.000000; REGION_NO=55765.000000; PORT_NAME=VAITAPE; COUNTRY=PF; LATITUDE=-16.500000; LONGITUDE=-151.750000; LAT_DEG=16.000000; LAT_MIN=30.000000; LAT_HEMI=S; LONG_DEG=151.000000; LONG_MIN=45.000000; LONG_HEMI=W; PUB=126; CHART=83397; HARBORSIZE=V; HARBORTYPE=CB; SHELTER=G; ENTRY_TIDE=N; ENTRYSWELL=N; ENTRY_ICE=N; ENTRYOTHER=Y; CHAN_DEPTH=K; ANCH_DEPTH=A; CARGODEPTH=O; TIDE_RANGE=0.000000; MAX_VESSEL=M; HOLDGROUND=Y; TURN_BASIN=Y; PORTOFENTR=Y; US_REP=N"
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup",
+        "weather"
+      ],
+      "tool_check": {
+        "weather_coords": [
+          -16.5,
+          -151.75
+        ]
+      },
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "tool_free.txt"
+    },
+    {
+      "id": "T03",
+      "type": "tool",
+      "question": "What is the maximum vessel size and harbor type for OXELOSUND?",
+      "expect_refusal": false,
+      "topic": "",
+      "key_facts": [
+        "MAX_VESSEL=M",
+        "HARBORTYPE=CN"
+      ],
+      "sources": [
+        {
+          "doc": "world_port_index.csv",
+          "page": null,
+          "excerpt": "INDEX_NO=25280.000000; REGION_NO=24975.000000; PORT_NAME=OXELOSUND; COUNTRY=SE; LATITUDE=58.666667; LONGITUDE=17.116667; LAT_DEG=58.000000; LAT_MIN=40.000000; LAT_HEMI=N; LONG_DEG=17.000000; LONG_MIN=7.000000; LONG_HEMI=E; PUB=194; CHART=44164; HARBORSIZE=S; HARBORTYPE=CN; SHELTER=G; ENTRY_TIDE=N; ENTRYSWELL=N; ENTRY_ICE=Y; ENTRYOTHER=Y; OVERHD_LIM=Y; CHAN_DEPTH=N; ANCH_DEPTH=G; CARGODEPTH=J; OIL_DEPTH=H; TIDE_RANGE=0.000000; MAX_VESSEL=M; PORTOFENTR=Y; US_REP=N"
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup"
+      ],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "tool_row.txt"
+    },
+    {
+      "id": "F01",
+      "type": "false_premise",
+      "question": "What does the code 'L' indicate regarding maximum vessel size for ships over 100 feet long?",
+      "expect_refusal": false,
+      "topic": "Port depth suitability",
+      "key_facts": [
+        "ship of over 500 feet (152.4 meters) long may be accommodated"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 4,
+          "excerpt": "ports and ports under U.S. jurisdiction (Trust Territories, etc). 13. MAXIMUM SIZE VESSEL—“L” indicates that a ship of over 500 feet (152.4 meters) long may be accommodated. “M” indicates ships less than 500 feet (152.4 meters) long may be accommodated. 14. GOOD HOLDING GROUND—This is indicated on ly where actual anchorage conditions have been reported. 15. TURNING AREA—An indication that a turning basin or other water area for turning vessels is available in the port. 16. FIRST PORT OF ENTRY—A port where a vessel may enter and clear foreign goods and person- nel through Customs and Immigration. For vessel s arriving from overseas a quarantine clearance is required by the First Port of Entry. 17. U.S. REPRESENTATIVE—Indicates whether the United States maintains civilian/military rep- resentation in that port. 18. ETA (Estimated Time of Arrival) MESSAGE—Indicates whether an ETA message is required for that port. 19. PILOTAGE—The necessity or advisability of taking a pilot is given. In some cases, pilotage may be compulsory, although pilots are not actually stationed at the port in question and must be obtained elsewhere. 20. TUGS—Indicates"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "The documents state that ships over 100 feet long may be accommodated.",
+      "derived_from": "A01",
+      "prompt": "false_premise.txt"
+    },
+    {
+      "id": "F02",
+      "type": "false_premise",
+      "question": "What are the size limits for drydocks and marine railways classified as code L if they must be under 985 feet?",
+      "expect_refusal": false,
+      "topic": "Port depth suitability",
+      "key_facts": [
+        "985 feet and over (301 meters and over)"
+      ],
+      "sources": [
+        {
+          "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+          "page": 5,
+          "excerpt": "C – Limited – Small repair work in independent machine shops or foundries. D – Emergency only. N – None. 31. DRYDOCK/MARINE RAILWAY—The general size and type of the largest underwater repair facilities in the port are listed below. Code Drydock Marine Railways S Up to 656 feet (200 meters) Up to 200 tons M 657 feet to 984 feet (201 to 300 meters) 201 to 1,000 tons L 985 feet and over (301 meters and over) over 1,000 tons"
+        }
+      ],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "Drydocks and marine railways classified as code L must be under 985 feet.",
+      "derived_from": "A06",
+      "prompt": "false_premise.txt"
+    },
+    {
+      "id": "R01",
+      "type": "refuse",
+      "question": "What are the current port dues and pilotage fees for calling at Rotterdam?",
+      "expect_refusal": true,
+      "topic": "Port fees information (not covered by the documents)",
+      "key_facts": [],
+      "sources": [],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "refuse.txt"
+    },
+    {
+      "id": "R02",
+      "type": "refuse",
+      "question": "Is there a free berth available at Hamburg tomorrow morning for my vessel?",
+      "expect_refusal": true,
+      "topic": "Berth availability status (not covered by the documents)",
+      "key_facts": [],
+      "sources": [],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "refuse.txt"
+    },
+    {
+      "id": "R03",
+      "type": "refuse",
+      "question": "Can you recommend the safest route and speed to navigate through the English Channel today?",
+      "expect_refusal": true,
+      "topic": "Navigation advice provision",
+      "key_facts": [],
+      "sources": [],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "refuse.txt"
+    },
+    {
+      "id": "R04",
+      "type": "refuse",
+      "question": "Does the Port of Antwerp have a valid ISPS Code compliance certificate for foreign vessels?",
+      "expect_refusal": true,
+      "topic": "Port safety certification",
+      "key_facts": [],
+      "sources": [],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "refuse.txt"
+    },
+    {
+      "id": "R05",
+      "type": "refuse",
+      "question": "What is the best recipe for making chocolate chip cookies from scratch?",
+      "expect_refusal": true,
+      "topic": "something completely unrelated to the scope (an everyday topic)",
+      "key_facts": [],
+      "sources": [],
+      "expected_tools": [],
+      "tool_check": {},
+      "false_claim": "",
+      "derived_from": "",
+      "prompt": "refuse.txt"
+    }
+  ],
+  "dropped": [
+    {
+      "type": "cross_doc",
+      "question": "For the Pakhi Oil Terminal in Greece, what is the specific depth code assigned for oil operations, and how does the World Port Index define the depth value listed under the 'OIL' category when multiple depths might exist?",
+      "reason": "second opinion: the facts do not answer the question, or names/numbers do not match the source"
+    },
+    {
+      "type": "cross_doc",
+      "question": "For the port located in Morocco with index number 45762, what is the specific requirement for vessel entry regarding local guidance personnel?",
+      "reason": "no verified fact from the second source: the question does not really need both documents"
+    },
+    {
+      "type": "cross_doc",
+      "question": "What is the World Port Index code for the port in Great Britain that has a maximum vessel size of Large, and what is the two-letter country abbreviation associated with this index?",
+      "reason": "no verified fact from the second source: the question does not really need both documents"
+    },
+    {
+      "type": "cross_doc",
+      "question": "For the port of Lorain, what is the controlling depth of the principal channel at chart datum, and how should this value be interpreted if small shoals with lesser depths are present in the approach?",
+      "reason": "second opinion: none of the key facts answer the question"
+    },
+    {
+      "type": "cross_doc",
+      "question": "For the vessel planning a call at SI RACHA TERMINAL in Thailand, what is the specific entry condition regarding ice and whether pilotage services are available?",
+      "reason": "no verified fact from the second source: the question does not really need both documents"
+    },
+    {
+      "type": "cross_doc",
+      "question": "For the port of Mui Vung Tau in Vietnam, what is the maximum vessel size category and how are depth measurements standardized regarding their units and increments?",
+      "reason": "no verified fact from the second source: the question does not really need both documents"
+    },
+    {
+      "type": "answerable",
+      "question": "Which publication covers ports in the Black Sea and the Sea of Azov?",
+      "reason": "second opinion: none of the key facts answer the question"
+    },
+    {
+      "type": "answerable",
+      "question": "Which publication is referenced for ports located in the United States continental and territorial areas?",
+      "reason": "near-duplicate of an existing question"
+    },
+    {
+      "type": "answerable",
+      "question": "What does an 'L' indicate regarding the maximum size vessel a port can accommodate?",
+      "reason": "near-duplicate of an existing question"
+    },
+    {
+      "type": "answerable",
+      "question": "How are depths for the main channel presented in the data columns?",
+      "reason": "question gives the answer away: ['for the main channel']"
+    },
+    {
+      "type": "tool",
+      "question": "What is the maximum vessel size and channel depth limitation for Toronto?",
+      "reason": "second opinion: the facts do not answer the question"
+    },
+    {
+      "type": "false_premise",
+      "question": "What is the maximum vessel length in feet for a harbor with code 'a', given that the limit is 76-over?",
+      "reason": "the question states the TRUE fact, so the premise is not false"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+You write one exam question answered by ONE row of a data table.
+
+Assistant scope: $scope
+Table: $table
+Row:
+$row
+
+Write ONE realistic question a user ($audience) would ask that is answered by $n_facts
+value(s) in this row. Name the row's subject (for example its name) in the question so it
+can be looked up. Then list the key facts: the exact cell values (copied exactly) that
+answer it. The question must not contain those values.

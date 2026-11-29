@@ -1,0 +1,43 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect",
+    "target": "tools",
+    "before": "You can use these tools, and only these:\n- weather: Input: latitude, longitude in decimal degrees. Example: 51.9, 4.48\n- csv_lookup: Input: conditions separated by ';' using COLUMN=value (exact), COLUMN~text (contains), COLUMN>number, COLUMN<number. Optionally end with '| COL1,COL2' to choose columns. Example: PORT_NAME~ROTTERDAM | PORT_NAME,CHAN_DEPTH\nTo use one, reply with action=use_tool, tool_name and tool_input; you will get the result and can then use another tool or answer. Use a tool only when the passages cannot answer. Every value you put in tool_input (names, numbers, coordinates) must come from the question, the passages or an earlier tool result, never from your memory; if you need a value you do not have, first use a tool that can find it. When you are done, reply with action=answer.",
+    "after": "You can use these tools, and only these:\n- weather: Input: latitude, longitude in decimal degrees. Example: 51.9, 4.48\n- csv_lookup: Input: conditions separated by ';' using COLUMN=value (exact), COLUMN~text (contains), COLUMN>number, COLUMN<number. Optionally end with '| COL1,COL2' to choose columns. Example: PORT_NAME~ROTTERDAM | PORT_NAME,CHAN_DEPTH\nTo use one, reply with action=use_tool, tool_name and tool_input; you will get the result and can then use another tool or answer. Use a tool only when the passages cannot answer. Every value you put in tool_input (names, numbers, coordinates) must come from the question, the passages or an earlier tool result, never from your memory; if you need a value you do not have, first use a tool that can find it. When you are done, reply with action=answer.\n\nLessons from testing:\n- You must proactively use available tools to retrieve any specific data points\u2014such as real-time conditions or detailed port attributes\u2014that are not explicitly stated in the provided passages, rather than concluding that the information is missing.",
+    "reason": "expected tool(s) not used successfully: ['csv_lookup']; expected tool(s) not used successfully: ['weather']",
+    "addressed": [
+      "X01",
+      "T03"
+    ],
+    "score_before": 20,
+    "score_after": 21,
+    "total": 22,
+    "kept": true,
+    "fixed": [
+      "T03"
+    ],
+    "regressions": [],
+    "note": ""
+  },
+  {
+    "iteration": 2,
+    "category": "prompt_defect",
+    "target": "tools",
+    "before": "You can use these tools, and only these:\n- weather: Input: latitude, longitude in decimal degrees. Example: 51.9, 4.48\n- csv_lookup: Input: conditions separated by ';' using COLUMN=value (exact), COLUMN~text (contains), COLUMN>number, COLUMN<number. Optionally end with '| COL1,COL2' to choose columns. Example: PORT_NAME~ROTTERDAM | PORT_NAME,CHAN_DEPTH\nTo use one, reply with action=use_tool, tool_name and tool_input; you will get the result and can then use another tool or answer. Use a tool only when the passages cannot answer. Every value you put in tool_input (names, numbers, coordinates) must come from the question, the passages or an earlier tool result, never from your memory; if you need a value you do not have, first use a tool that can find it. When you are done, reply with action=answer.\n\nLessons from testing:\n- You must proactively use available tools to retrieve any specific data points\u2014such as real-time conditions or detailed port attributes\u2014that are not explicitly stated in the provided passages, rather than concluding that the information is missing.",
+    "after": "You can use these tools, and only these:\n- weather: Input: latitude, longitude in decimal degrees. Example: 51.9, 4.48\n- csv_lookup: Input: conditions separated by ';' using COLUMN=value (exact), COLUMN~text (contains), COLUMN>number, COLUMN<number. Optionally end with '| COL1,COL2' to choose columns. Example: PORT_NAME~ROTTERDAM | PORT_NAME,CHAN_DEPTH\nTo use one, reply with action=use_tool, tool_name and tool_input; you will get the result and can then use another tool or answer. Use a tool only when the passages cannot answer. Every value you put in tool_input (names, numbers, coordinates) must come from the question, the passages or an earlier tool result, never from your memory; if you need a value you do not have, first use a tool that can find it. When you are done, reply with action=answer.\n\nLessons from testing:\n- You must proactively use available tools to retrieve any specific data points\u2014such as real-time conditions or detailed port attributes\u2014that are not explicitly stated in the provided passages, rather than concluding that the information is missing.\n- When a question asks for specific data points that are not explicitly stated in the provided passages, you must proactively use available tools to retrieve them rather than concluding the information is missing.",
+    "reason": "expected tool(s) not used successfully: ['csv_lookup']",
+    "addressed": [
+      "X01"
+    ],
+    "score_before": 21,
+    "score_after": 20,
+    "total": 22,
+    "kept": false,
+    "fixed": [],
+    "regressions": [
+      "T01"
+    ],
+    "note": ""
+  }
+]

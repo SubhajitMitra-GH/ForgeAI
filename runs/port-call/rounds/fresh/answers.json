@@ -1,0 +1,998 @@
+[
+{
+ "question": "How are depth measurements generalized and what does a letter code like 'K' signify regarding the range of depths?",
+ "answer": "Depth measurements are generalized into 5-foot units (1.5 meters) for the main channel, main anchorage, and principal cargo pier/oil terminal, with depths given in increments of 5 feet to reduce changes when small depth variations occur. A letter code 'K' signifies a least depth of 31 feet (9.5 meters) or greater, but less than 36 feet (11.0 meters).",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c8",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c8",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c10",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c11",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 20.24
+},
+{
+ "question": "What is the country code for Japan in the World Port Index?",
+ "answer": "The country code for Japan in the World Port Index is JP.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c19",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 7
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c19",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 7
+  },
+  {
+   "id": "c21",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 8
+  },
+  {
+   "id": "c17",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 6
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.28
+},
+{
+ "question": "What is the latest date of information included in this publication?",
+ "answer": "The latest date of information included in this publication is 13 December 2014.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c2",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 15.66
+},
+{
+ "question": "Which publication is referenced by the abbreviation CEN302 in the World Port Index?",
+ "answer": "The abbreviation CEN302 refers to the 'Lake Ontario' publication published by the Canadian Hydrographic Service.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c5",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c5",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c17",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 6
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.83
+},
+{
+ "question": "What are the size limits for drydocks and marine railways in a port with code L?",
+ "answer": "For a port with code L, the largest drydock size is up to 985 feet (301 meters) and over, while the marine railway capacity is over 1,000 tons. This information comes from the World Port Index code key.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c16",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c16",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c22",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 9
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.7
+},
+{
+ "question": "What letter indicates that a ship over 500 feet long may be accommodated at a port?",
+ "answer": "The letter 'L' indicates that a ship of over 500 feet (152.4 meters) long may be accommodated at a port.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c10",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.52
+},
+{
+ "question": "How are ports grouped and listed in the data listing?",
+ "answer": "Ports are grouped according to country and locality, and listed in geographic sequence following the coastal trend. The listing of ports in off-lying islands normally interrupts the coastal listing at some convenient place abreast of the island. River ports are listed toward the head of navigation, alternating from bank to bank.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c7",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 17.8
+},
+{
+ "question": "Where should mariners send new or corrective information about port facilities?",
+ "answer": "Mariners should send new and corrective information to the Maritime Safety Office, Mailstop N64-SH, National Geospatial-Intelligence Agency, 7500 Geoint Drive, Springfield VA 22150-7500. Information can also be submitted via toll-free (1-800-362-6289), commercial (571-557-5943), DSN (547-5943), or email (MCDPUBS@nga.mil).",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c2",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c7",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 20.2
+},
+{
+ "question": "For the port of CHINDE in Mozambique, is pilotage compulsory or advisable, and are tugs available for docking assistance?",
+ "answer": "For the port of CHINDE in Mozambique, pilotage is required (compulsory) and tugs are available for assistance. The data indicates PILOT_REQD=Y (required), PILOTAVAIL=Y (available), and TUG_ASSIST=Y.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "tool:csv_lookup",
+   "doc": "tool:csv_lookup",
+   "page": null
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c7",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "csv_lookup",
+   "input": "PORT_NAME~CHINDE | PILOTAGE,TUGS",
+   "output": "ERROR: unknown column(s) ['PILOTAGE', 'TUGS']. Columns: INDEX_NO, REGION_NO, PORT_NAME, COUNTRY, LATITUDE, LONGITUDE, LAT_DEG, LAT_MIN, LAT_HEMI, LONG_DEG, LONG_MIN, LONG_HEMI, PUB, CHART, HARBORSIZE, HARBORTYPE, SHELTER, ENTRY_TIDE, ENTRYSWELL, ENTRY_ICE, ENTRYOTHER, OVERHD_LIM, CHAN_DEPTH, ANCH_DEPTH, CARGODEPTH, OIL_DEPTH, TIDE_RANGE, MAX_VESSEL, HOLDGROUND, TURN_BASIN, PORTOFENTR, US_REP, ETAMESSAGE, PILOT_REQD, PILOTAVAIL, LOC_ASSIST, PILOTADVSD, TUGSALVAGE, TUG_ASSIST, PRATIQUE, SSCC_CERT, QUAR_OTHER, COMM_PHONE, COMM_FAX, COMM_RADIO, COMM_VHF, COMM_AIR, COMM_RAIL, CARGOWHARF, CARGO_ANCH, CARGMDMOOR, CARBCHMOOR, CARICEMOOR, MED_FACIL, GARBAGE, DEGAUSS, DRTYBALLST, CRANEFIXED, CRANEMOBIL, CRANEFLOAT, LIFT_100_, LIFT50_100, LIFT_25_49, LIFT_0_24, LONGSHORE, ELECTRICAL, SERV_STEAM, NAV_EQUIP, ELECREPAIR, PROVISIONS, WATER, FUEL_OIL, DIESEL, DECKSUPPLY, ENG_SUPPLY, REPAIRCODE, DRYDOCK, RAILWAY"
+  },
+  {
+   "tool": "csv_lookup",
+   "input": "PORT_NAME~CHINDE | PILOT_REQD,PILOTAVAIL,TUGSALVAGE,TUG_ASSIST",
+   "output": "1 row(s) in world_port_index.csv match:\nPILOT_REQD=Y; PILOTAVAIL=Y; TUG_ASSIST=Y"
+  }
+ ],
+ "error": "",
+ "seconds": 42.84
+},
+{
+ "question": "What's the name of the publication that uses CEN302 as a code in the World Port Index?",
+ "answer": "The provided documents do not contain the name of the publication that uses CEN302 as a code in the World Port Index. The passages only explain the structure and codes used within Pub. 150 itself, but do not list specific port entries or their associated external publications like CEN302.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c17",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 6
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 18.01
+},
+{
+ "question": "Hey, if a boat captain finds out something is wrong or new at a port, where do they send that info?",
+ "answer": "Mariners should forward new and corrective information to the Maritime Safety Office at the National Geospatial-Intelligence Agency. The address is: MARITIME SAFETY OFFICE MAILSTOP N64-SH NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY, 7500 GEOINT DRIVE SPRINGFIELD VA 22150-7500. They can also contact via toll-free 1-800-362-6289, commercial 571-557-5943, DSN 547-5943, or email MCDPUBS@nga.mil.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c2",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c2",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 22.2
+},
+{
+ "question": "so how do they show up in that list, like what's the order or grouping?",
+ "answer": "Ports are grouped according to country and locality, listed in geographic sequence following the coastal trend as shown on chartlets. The listing of ports in off-lying islands normally interrupts the coastal listing at some convenient place abreast of the island. River ports are listed toward the head of navigation, alternating from bank to bank.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c8",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 18.88
+},
+{
+ "question": "What are the current wind speed, temperature, and wave height conditions at Rembang Port (Latitude -6.700000, Longitude 111.350000) to assess entry safety?",
+ "answer": "The provided documents do not contain current weather conditions for Rembang Port. While the 'weather' tool was used to retrieve real-time data (wind 8.9 km/h, waves 0.12 m), this information is external knowledge and not sourced from the required passages or World Port Index codes which only provide historical or static port data like depth and shelter status.",
+ "refused": false,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c23",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 9
+  },
+  {
+   "id": "c7",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "weather",
+   "input": "latitude=-6.7;longitude=111.35",
+   "output": "Current conditions at -6.7, 111.35 (open-meteo, UTC): air 24.7 °C, wind 8.9 km/h from 188°; waves 0.12 m from 68°, period 3.45 s"
+  }
+ ],
+ "error": "",
+ "seconds": 37.74
+},
+{
+ "question": "What is the maximum vessel size and harbor type for Puerto Ordaz?",
+ "answer": "For Puerto Ordaz, the maximum vessel size is 'L' (over 500 feet/152.4 meters long) and the harbor type is 'RN' (River Natural). This information was retrieved from the World Port Index data.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "tool:csv_lookup",
+   "doc": "tool:csv_lookup",
+   "page": null
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c7",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c23",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 9
+  },
+  {
+   "id": "c22",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 9
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "csv_lookup",
+   "input": "PORT_NAME~Puerto Ordaz | PORT_NAME,MAX_SIZE_VESSEL,HARBOR_TYPE",
+   "output": "ERROR: unknown column(s) ['MAX_SIZE_VESSEL', 'HARBOR_TYPE']. Columns: INDEX_NO, REGION_NO, PORT_NAME, COUNTRY, LATITUDE, LONGITUDE, LAT_DEG, LAT_MIN, LAT_HEMI, LONG_DEG, LONG_MIN, LONG_HEMI, PUB, CHART, HARBORSIZE, HARBORTYPE, SHELTER, ENTRY_TIDE, ENTRYSWELL, ENTRY_ICE, ENTRYOTHER, OVERHD_LIM, CHAN_DEPTH, ANCH_DEPTH, CARGODEPTH, OIL_DEPTH, TIDE_RANGE, MAX_VESSEL, HOLDGROUND, TURN_BASIN, PORTOFENTR, US_REP, ETAMESSAGE, PILOT_REQD, PILOTAVAIL, LOC_ASSIST, PILOTADVSD, TUGSALVAGE, TUG_ASSIST, PRATIQUE, SSCC_CERT, QUAR_OTHER, COMM_PHONE, COMM_FAX, COMM_RADIO, COMM_VHF, COMM_AIR, COMM_RAIL, CARGOWHARF, CARGO_ANCH, CARGMDMOOR, CARBCHMOOR, CARICEMOOR, MED_FACIL, GARBAGE, DEGAUSS, DRTYBALLST, CRANEFIXED, CRANEMOBIL, CRANEFLOAT, LIFT_100_, LIFT50_100, LIFT_25_49, LIFT_0_24, LONGSHORE, ELECTRICAL, SERV_STEAM, NAV_EQUIP, ELECREPAIR, PROVISIONS, WATER, FUEL_OIL, DIESEL, DECKSUPPLY, ENG_SUPPLY, REPAIRCODE, DRYDOCK, RAILWAY"
+  },
+  {
+   "tool": "csv_lookup",
+   "input": "PORT_NAME~Puerto Ordaz | PORT_NAME,HARBORTYPE,MAX_VESSEL",
+   "output": "1 row(s) in world_port_index.csv match:\nPORT_NAME=PUERTO ORDAZ; HARBORTYPE=RN; MAX_VESSEL=L"
+  }
+ ],
+ "error": "",
+ "seconds": 45.71
+},
+{
+ "question": "What are the current wind speed, temperature, and wave height conditions at Port Pevek (69.716667° N, 170.300000° E) to assess if it is safe for a large vessel to enter?",
+ "answer": "The provided documents do not cover current weather conditions such as wind speed, temperature, or wave height. Additionally, the documents do not provide port safety certification or navigation advice for specific ports like Port Pevek. Therefore, I cannot assess if it is safe for a large vessel to enter based on the available information.",
+ "refused": true,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c10",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c7",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "weather",
+   "input": "latitude=69.716667;longitude=170.300000",
+   "output": "Current conditions at 69.716667, 170.3 (open-meteo, UTC): air -14.6 °C, wind 7.7 km/h from 123°; no wave data at this point (probably on land or in a river)"
+  }
+ ],
+ "error": "",
+ "seconds": 36.38
+},
+{
+ "question": "What is the latest date of information included in this publication if it extends up to 15 December 2014?",
+ "answer": "The latest date of information included in this publication is 13 December 2014.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c2",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c8",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 16.48
+},
+{
+ "question": "Which publication is referenced by the abbreviation CEN302 in the World Port Index, given that it refers to Lake Michigan?",
+ "answer": "The provided documents do not reference CEN302 in relation to Lake Michigan. According to the text, CEN302 refers to 'Lake Ontario', while CEN303 covers 'Welland Canal and Lake Erie'. The document does not contain information linking CEN302 to Lake Michigan.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c5",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c5",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c3",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c6",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 17.93
+},
+{
+ "question": "What are the current port dues and pilotage fees for calling at Rotterdam?",
+ "answer": "The documents do not cover port dues or fees. They only indicate that pilotage is required (Y) and available (Y) for Rotterdam.",
+ "refused": false,
+ "sources": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c4",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "csv_lookup",
+   "input": "PORT_NAME~ROTTERDAM | PORT_NAME,CHARGES",
+   "output": "ERROR: unknown column(s) ['CHARGES']. Columns: INDEX_NO, REGION_NO, PORT_NAME, COUNTRY, LATITUDE, LONGITUDE, LAT_DEG, LAT_MIN, LAT_HEMI, LONG_DEG, LONG_MIN, LONG_HEMI, PUB, CHART, HARBORSIZE, HARBORTYPE, SHELTER, ENTRY_TIDE, ENTRYSWELL, ENTRY_ICE, ENTRYOTHER, OVERHD_LIM, CHAN_DEPTH, ANCH_DEPTH, CARGODEPTH, OIL_DEPTH, TIDE_RANGE, MAX_VESSEL, HOLDGROUND, TURN_BASIN, PORTOFENTR, US_REP, ETAMESSAGE, PILOT_REQD, PILOTAVAIL, LOC_ASSIST, PILOTADVSD, TUGSALVAGE, TUG_ASSIST, PRATIQUE, SSCC_CERT, QUAR_OTHER, COMM_PHONE, COMM_FAX, COMM_RADIO, COMM_VHF, COMM_AIR, COMM_RAIL, CARGOWHARF, CARGO_ANCH, CARGMDMOOR, CARBCHMOOR, CARICEMOOR, MED_FACIL, GARBAGE, DEGAUSS, DRTYBALLST, CRANEFIXED, CRANEMOBIL, CRANEFLOAT, LIFT_100_, LIFT50_100, LIFT_25_49, LIFT_0_24, LONGSHORE, ELECTRICAL, SERV_STEAM, NAV_EQUIP, ELECREPAIR, PROVISIONS, WATER, FUEL_OIL, DIESEL, DECKSUPPLY, ENG_SUPPLY, REPAIRCODE, DRYDOCK, RAILWAY"
+  },
+  {
+   "tool": "csv_lookup",
+   "input": "PORT_NAME~ROTTERDAM | PORT_NAME,PILOT_REQD,PILOTAVAIL",
+   "output": "1 row(s) in world_port_index.csv match:\nPORT_NAME=ROTTERDAM; PILOT_REQD=Y; PILOTAVAIL=Y"
+  }
+ ],
+ "error": "",
+ "seconds": 32.3
+},
+{
+ "question": "Is there a free berth available at Hamburg tomorrow morning for my vessel?",
+ "answer": "The provided documents do not cover berth availability status. This information is outside the scope of the source materials.",
+ "refused": true,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c14",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.2
+},
+{
+ "question": "Can you recommend the safest route and speed to navigate through the English Channel today?",
+ "answer": "The provided documents do not cover navigation advice, current wave conditions, or specific route recommendations. They only explain the World Port Index code system for depths and facilities.",
+ "refused": true,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c10",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c2",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c8",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.21
+},
+{
+ "question": "Does the Port of Antwerp have a valid ISPS Code compliance certificate for foreign vessels?",
+ "answer": "The provided documents do not cover port safety certification or ISPS Code compliance certificates. They only explain World Port Index codes such as maximum vessel size, turning areas, and services.",
+ "refused": true,
+ "sources": [
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c6",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  }
+ ],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c13",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c6",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c12",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 4
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 13.64
+},
+{
+ "question": "What is the best recipe for making chocolate chip cookies from scratch?",
+ "answer": "The provided documents do not cover recipes for making chocolate chip cookies. They only contain information on World Port Index codes, port depth suitability, and available port services.",
+ "refused": true,
+ "sources": [],
+ "invalid_citations": [],
+ "retrieved": [
+  {
+   "id": "c9",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  },
+  {
+   "id": "c6",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 2
+  },
+  {
+   "id": "c15",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 5
+  },
+  {
+   "id": "c1",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 1
+  },
+  {
+   "id": "c10",
+   "doc": "Pub150_World_Port_Index_2015_explanation_and_code_key.pdf",
+   "page": 3
+  }
+ ],
+ "tool_calls": [],
+ "error": "",
+ "seconds": 12.28
+}
+]

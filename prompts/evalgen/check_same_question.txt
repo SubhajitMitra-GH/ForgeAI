@@ -1,0 +1,5 @@
+Question A: $original
+Question B: $rewritten
+
+Do A and B ask for the same information, so that the same answer is correct for both?
+(Different wording or informal style is fine; a changed subject, place or meaning is not.)

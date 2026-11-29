@@ -1,0 +1,7 @@
+Rewrite this question the way a busy, non-expert user might type it: vague, informal,
+maybe slightly ungrammatical, without the precise technical terms, but still asking for
+the SAME information so the same answer is correct.
+
+Original question: $question
+
+Write only the rewritten question.

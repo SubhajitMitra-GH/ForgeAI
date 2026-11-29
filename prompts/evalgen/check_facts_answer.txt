@@ -1,0 +1,11 @@
+Source material:
+"""
+$sources
+"""
+
+Question: $question
+Proposed answer facts:
+$facts
+
+Based only on the source material, do these facts correctly answer this question, and do
+the names, places and numbers in the question match the source? Answer true or false.

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAI</title>
+<meta name="description" content="ForgeAI: the agent that builds agents. Give it a brief and documents; it builds, tests and fixes a document assistant on small open models.">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f6f4; --line:#e3e2de; --text:#1b1b1a; --muted:#5f5e5a;
+  --accent:#d4601a; --accent-soft:#fbe9dd; --code-bg:#1d1d1f; --code-text:#f4f4f2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121212; --panel:#1c1c1d; --line:#2e2e30; --text:#ededeb; --muted:#a3a29e;
+    --accent:#ff8c42; --accent-soft:#3a2416; --code-bg:#0a0a0a; --code-text:#f4f4f2;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121212; --panel:#1c1c1d; --line:#2e2e30; --text:#ededeb; --muted:#a3a29e;
+  --accent:#ff8c42; --accent-soft:#3a2416; --code-bg:#0a0a0a; --code-text:#f4f4f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:72px 0 40px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:640px;margin:0}
+h2{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.sub{color:var(--muted);margin:0 0 20px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code-bg);color:var(--code-text);
+  border-radius:10px;padding:14px 14px 14px 18px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap}
+.cmd button{flex:none;background:var(--accent);color:#111;border:0;border-radius:7px;
+  padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.cmd button:focus-visible{outline:2px solid var(--code-text);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 14px;color:var(--muted)}
+.card ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+.card .cmd{padding:10px 10px 10px 14px;font-size:13px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:baseline}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;
+  display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.n{font-variant-numeric:tabular-nums;font-weight:600}
+.table-wrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+a{color:var(--accent)}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Small open models · runs on your computer</div>
+  <h1>Forge<span>AI</span>: the agent that builds agents</h1>
+  <p class="lead">Give it a short description and a folder of documents. It asks a few questions,
+  flags what the documents cannot answer, builds an assistant, writes its own exam, grades it,
+  fixes what fails, and writes an honest report.</p>
+</header>
+
+<section id="install">
+  <h2>1. Install</h2>
+  <p class="sub">One command for macOS or Linux. Needs git and Python 3.12.</p>
+  <div class="cmd">
+    <code id="c-install">curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash</code>
+    <button type="button" data-copy="c-install">Copy</button>
+  </div>
+  <p class="note">It downloads ForgeAI to <code>~/ForgeAI</code>, then asks where the models should run (step 2).</p>
+</section>
+
+<section id="models">
+  <h2>2. Choose where the models run</h2>
+  <p class="sub">You can change this later with <code>./forge setup</code>.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Local (recommended)</h3>
+      <p>On your own computer, through Ollama.</p>
+      <ul>
+        <li>Private, no limits, works offline</li>
+        <li>Needs about 10 GB of disk and 16 GB of RAM</li>
+        <li>The installer checks Ollama and offers to download the models</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Online (free, limited)</h3>
+      <p>Groq's free open models. Nothing to download.</p>
+      <ul>
+        <li>Needs a free key from <a href="https://console.groq.com/keys" rel="noopener">console.groq.com</a></li>
+        <li>About 3 chat answers a minute; a few new bots a day</li>
+        <li>Testing a bot works only with local models</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <h2>3. Use it: website or terminal</h2>
+  <p class="sub">Both use the same bots. Pick whichever you like.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Website</h3>
+      <p>Opens in your browser at <code>localhost:8501</code>.</p>
+      <ul>
+        <li>Upload files or give links, describe the bot</li>
+        <li>Answer its questions in a form, then build</li>
+        <li>Chat, see reports, test, delete</li>
+      </ul>
+      <div class="cmd"><code id="c-web">cd ~/ForgeAI &amp;&amp; ./forge web</code>
+        <button type="button" data-copy="c-web">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Terminal</h3>
+      <p>A menu in your terminal, or one command per job.</p>
+      <ul>
+        <li><code>./forge new</code> to create a bot</li>
+        <li><code>./forge chat NAME</code> to chat with it</li>
+        <li><code>./forge test NAME</code> for an exam and report</li>
+      </ul>
+      <div class="cmd"><code id="c-cli">cd ~/ForgeAI &amp;&amp; ./forge</code>
+        <button type="button" data-copy="c-cli">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="sub">The same steps whether you use the website or the terminal.</p>
+  <ol class="steps">
+    <li>Reads your description and documents, and asks at most 5 questions.</li>
+    <li>Checks every topic against the documents. Topics they cannot support are refused, not guessed.</li>
+    <li>Builds the assistant: instructions, search settings, and only the tools it needs.</li>
+    <li>Writes an exam from the documents, with source and key facts for each question.</li>
+    <li>Grades every answer: correct, backed by the documents, refused when it should be.</li>
+    <li>Finds why answers failed and fixes them, at most 3 rounds, keeping only changes that help.</li>
+    <li>Writes an honest report, including what still fails.</li>
+  </ol>
+</section>
+
+<section id="results">
+  <h2>Results on the two demos</h2>
+  <p class="sub">Real public documents. The fresh exam is new questions the fixing loop never saw.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Demo</th><th>Documents</th><th>Exam</th><th>Fresh exam</th></tr></thead>
+    <tbody>
+      <tr><td>Garbage rules at sea</td><td>3 IMO resolutions on MARPOL Annex V</td><td class="n">20/24</td><td class="n">23/25</td></tr>
+      <tr><td>Port-call planner</td><td>World Port Index table (3,669 ports) + code key</td><td class="n">21/23</td><td class="n">19/22</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">One run each on small models (qwen3.5 4B agent, 9B judge). Scores can move by a case or two between runs.</p>
+</section>
+
+<footer>
+  Code, demo runs and full reports: <a href="https://github.com/SubhajitMitra-GH/ForgeAI">github.com/SubhajitMitra-GH/ForgeAI</a>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { b.textContent = 'Select and copy'; }); }
+    else { b.textContent = 'Select and copy'; }
+  });
+});
+</script>
+</body>
+</html>

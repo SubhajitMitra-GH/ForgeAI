@@ -1,0 +1,11 @@
+You write one exam question that can only be answered with the tool "$tool".
+Tool: $tool: $tool_description
+
+Assistant scope: $scope
+Context from the documents (use names or numbers from here if useful):
+"""
+$passage
+"""
+
+Write ONE realistic question a user ($audience) would ask that needs this tool.
+List key facts only if they are copied exactly from the context above; otherwise none.
