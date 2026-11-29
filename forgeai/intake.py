@@ -187,9 +187,24 @@ def enforce_groundability(final: FinalFields, checks: list[TopicCheck]) -> Final
     refuse = [c.topic + NOT_COVERED_SUFFIX for c in checks if c.status == "not_covered"]
     refuse += [t for t in final.must_refuse_topics if key(t) not in verdict]
     answer = _dedupe(answer)
+    gaps = [c.topic for c in checks if c.status == "not_covered"]
+    scope = scope_with_gaps(drop_refusals_of_answered(final.scope, answer), gaps)
     return final.model_copy(update={"must_answer_topics": answer,
-                                    "must_refuse_topics": _dedupe(refuse),
-                                    "scope": drop_refusals_of_answered(final.scope, answer)})
+                                    "must_refuse_topics": _dedupe(refuse), "scope": scope})
+
+
+def scope_with_gaps(scope: str, gaps: list[str]) -> str:
+    """A scope that names a topic the documents do not cover says it is refused.
+    Seen on a leave-policy bot: "Employee leave policies and overtime/holiday rules" while
+    overtime pay and public holidays were refused."""
+    low = scope.lower()
+    named = [g for g in gaps
+             if any(w.rstrip("s") in low for w in re.findall(r"[a-z]{4,}", g.lower())
+                    if w not in _GENERIC)]
+    if not named:
+        return scope
+    return (scope.rstrip(". ") + ". Not covered by the documents, so refused: "
+            + ", ".join(named) + ".")
 
 
 # ---------------------------------------------------------------- the whole intake

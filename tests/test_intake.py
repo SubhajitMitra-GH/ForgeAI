@@ -144,3 +144,12 @@ def test_the_gap_question_suggests_what_really_happens():
     assert "do not cover" in q.default
     only_partial = plan_questions(reading, [TopicCheck(topic="grey water", status="partial")])[0]
     assert "refuse" not in only_partial.default
+
+
+def test_a_scope_that_names_an_uncovered_topic_says_it_is_refused():
+    from forgeai.intake import scope_with_gaps
+    gaps = ["overtime pay", "public holidays"]
+    out = scope_with_gaps("Employee leave policies and overtime/holiday rules", gaps)
+    assert out == ("Employee leave policies and overtime/holiday rules. Not covered by the "
+                   "documents, so refused: overtime pay, public holidays.")
+    assert scope_with_gaps("Employee leave policies", gaps) == "Employee leave policies"
