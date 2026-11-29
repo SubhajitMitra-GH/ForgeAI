@@ -55,7 +55,7 @@ spin() {
     done
     printf '\r\033[K\033[?25h'
   else
-    info "$label…"
+    info "${label}…"
   fi
   if wait "$pid"; then
     ok "$label ${D}($((SECONDS - start))s)${R}"
