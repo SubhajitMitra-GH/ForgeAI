@@ -91,7 +91,12 @@ else
     "Choose another folder: FORGEAI_DIR=~/somewhere-else, then run the command again."
   spin "Downloading to $DIR" git clone --depth 1 "$REPO" "$DIR"
 fi
-cd "$DIR"
+APP="$DIR/code"  # the app lives in code/ inside the repository
+# bots made before the code moved into code/ (older installs): keep them
+if [ -d "$DIR/bots" ] && [ ! -e "$APP/bots" ]; then
+  mv "$DIR/bots" "$APP/bots" && ok "Moved your existing bots into $APP/bots"
+fi
+cd "$APP"
 chmod +x forge
 
 step 3 "Installing Python packages"
@@ -101,15 +106,15 @@ spin "Installing packages (first time: a minute or two)" .venv/bin/pip install -
 
 step 4 "Choosing where the models run"
 if [ -t 1 ] && [ -r /dev/tty ]; then
-  ./forge setup < /dev/tty || info "Setup skipped. Run it any time: $DIR/forge setup"
+  ./forge setup < /dev/tty || info "Setup skipped. Run it any time: $APP/forge setup"
 else
-  info "Run $DIR/forge setup to choose local or online models."
+  info "Run $APP/forge setup to choose local or online models."
 fi
 
 rm -f "$LOG"
 printf '\n  %s┌──────────────────────────────────────────────────────────┐%s\n' "$GR" "$R"
 printf '  %s│%s  %s✓ ForgeAI is installed%s                                  %s│%s\n' "$GR" "$R" "$B" "$R" "$GR" "$R"
 printf '  %s└──────────────────────────────────────────────────────────┘%s\n\n' "$GR" "$R"
-printf '  %sWebsite on this computer%s   cd %s && ./forge web\n' "$B" "$R" "$DIR"
-printf '  %sTerminal app%s               cd %s && ./forge\n' "$B" "$R" "$DIR"
-printf '  %sChange models later%s        cd %s && ./forge setup\n\n' "$B" "$R" "$DIR"
+printf '  %sWebsite on this computer%s   cd %s && ./forge web\n' "$B" "$R" "$APP"
+printf '  %sTerminal app%s               cd %s && ./forge\n' "$B" "$R" "$APP"
+printf '  %sChange models later%s        cd %s && ./forge setup\n\n' "$B" "$R" "$APP"

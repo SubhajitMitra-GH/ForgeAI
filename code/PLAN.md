@@ -335,3 +335,13 @@ come after the nine core requirements work).
 - Real check on a copy of the MARPOL run (prompt as first generated): A 18/24, B 21/24, B won
   and became the agent; lint OK. One run on 24 cases: a 3-case gap is suggestive, not proof.
 - 3 new tests (149 total).
+
+### Repository layout (2026-11-30, owner's request)
+
+- Code, tests, prompts, demos and runs moved into `code/`; new `reports/` (both demo reports +
+  index) and `video/` (the demo video). `docs/` stays at the top (GitHub Pages serves only `/`
+  or `/docs`).
+- Kept at the top so every existing link keeps working: `scripts/install.sh` (the one-line
+  install URL), `streamlit_app.py` + `requirements.txt` (Streamlit Cloud cannot change an app's
+  file path without redeploying). Each only points into `code/`. The installer moves bots from
+  older installs into `code/bots`.

@@ -1,0 +1,6 @@
+{"ts": "2026-11-29T03:07:55", "model": "qwen3.5:4b", "purpose": "agent_step", "attempt": 0, "ok": true, "seconds": 9.07, "prompt_tokens": 2310, "output_tokens": 40, "error": ""}
+{"ts": "2026-11-29T03:08:05", "model": "qwen3.5:4b", "purpose": "agent_step", "attempt": 0, "ok": true, "seconds": 10.3, "prompt_tokens": 2698, "output_tokens": 41, "error": ""}
+{"ts": "2026-11-29T03:08:12", "model": "qwen3.5:4b", "purpose": "agent_step", "attempt": 0, "ok": true, "seconds": 6.39, "prompt_tokens": 2738, "output_tokens": 114, "error": ""}
+{"ts": "2026-11-30T04:28:49", "model": "qwen3.5:4b", "purpose": "agent_step", "attempt": 0, "ok": true, "seconds": 23.3, "prompt_tokens": 2310, "output_tokens": 40, "error": ""}
+{"ts": "2026-11-30T04:29:15", "model": "qwen3.5:4b", "purpose": "agent_step", "attempt": 0, "ok": true, "seconds": 26.12, "prompt_tokens": 2698, "output_tokens": 41, "error": ""}
+{"ts": "2026-11-30T04:29:45", "model": "qwen3.5:4b", "purpose": "agent_step", "attempt": 0, "ok": true, "seconds": 29.98, "prompt_tokens": 2738, "output_tokens": 114, "error": ""}

@@ -14,6 +14,18 @@ Everything runs locally on small open models through Ollama. No paid APIs.
 
 ---
 
+## What is where
+
+| Folder | Contents |
+|---|---|
+| [`code/`](code) | The whole application: `forgeai/` (the factory), `tests/`, `prompts/`, the two demos' documents (`demos/`) and their complete runs (`runs/`), `PLAN.md` |
+| [`reports/`](reports) | The reports of the two tested demos, with their scores |
+| [`video/`](video) | The demo video |
+| [`docs/`](docs) | The start page (https://subhajitmitra-gh.github.io/ForgeAI/) |
+| `scripts/install.sh`, `streamlit_app.py`, `requirements.txt` | Entry points that must stay at the top: the one-line installer and the hosted website. They only point into `code/`. |
+
+**Run every command below from inside `code/`** (`cd code` first).
+
 ## Use it on the web, or install it (not in the PDF, optional)
 
 - **Website:** https://forgeaiapp.streamlit.app (start page: https://subhajitmitra-gh.github.io/ForgeAI/).
@@ -21,14 +33,14 @@ Everything runs locally on small open models through Ollama. No paid APIs.
   visit, never saved). Online models have token limits; testing a bot is off. Each visitor's
   bots are private to their link and deleted after 2 days; only links to files are accepted
   (no server paths, no private or local addresses). Hosted on Streamlit Community Cloud from
-  `streamlit_app.py`.
+  `streamlit_app.py` (which starts `code/streamlit_app.py`).
 - **Install (terminal + local models):**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash
 ```
 
-Downloads ForgeAI to `~/ForgeAI`, installs its packages, then asks: local models (checks
+Downloads ForgeAI to `~/ForgeAI` (the app is in `~/ForgeAI/code`), installs its packages, then asks: local models (checks
 Ollama, offers to download the models; no limits) or Groq's free online models. A hosted
 website cannot reach a visitor's own Ollama, so local models need the install.
 
@@ -39,6 +51,7 @@ website cannot reach a visitor's own Ollama, so local models need the install.
 
 ```bash
 ollama serve                 # in its own terminal, leave it running
+cd code
 ./scripts/setup.sh           # checks versions, pulls 3 models, creates .venv, runs the tests
 ```
 
@@ -47,8 +60,9 @@ The script pulls `qwen3.5:9b` (factory + judge), `qwen3.5:4b` (the generated age
 
 ```bash
 ollama pull qwen3.5:9b && ollama pull qwen3.5:4b && ollama pull nomic-embed-text
+cd code
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/pytest -q          # ~130 tests, no model needed, ~2 seconds
+.venv/bin/pytest -q          # ~150 tests, no model needed, ~2 seconds
 ```
 
 ## The terminal app (make and use your own bots)
@@ -63,7 +77,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ./forge delete NAME          # delete one of your bots (the demos are protected)
 ```
 
-Your bots are saved in `bots/<name>/` with copies of their documents (not committed to git).
+Your bots are saved in `code/bots/<name>/` with copies of their documents (not committed to git).
 
 ## Local or online models
 
@@ -121,7 +135,7 @@ PDFs, and broken files are skipped and listed in the requirements, never silentl
 
 The chat runner loads **any** `agent.yaml` the factory produced.
 
-## What a run produces (`runs/<name>/`)
+## What a run produces (`code/runs/<name>/`)
 
 | File | Contents |
 |---|---|
@@ -149,7 +163,7 @@ Sources and what was changed are in each demo's `SOURCES.md`. Reproduce a demo:
 .venv/bin/python -m forgeai run --brief demos/port-call/brief.txt --docs demos/port-call/docs --auto --fresh --fresh-seed 3003
 ```
 
-The committed results are in `runs/marpol-garbage/` and `runs/port-call/`.
+The committed results are in [`code/runs/marpol-garbage/`](code/runs/marpol-garbage) and [`code/runs/port-call/`](code/runs/port-call); their reports are also in [`reports/`](reports).
 
 ## Run one stage at a time
 
@@ -173,7 +187,7 @@ python -m forgeai lint     --agent runs/x/agent.yaml
 | `FORGE_EMBED_MODEL` | `nomic-embed-text` |
 | `FORGE_LLM_TIMEOUT_S` | `180` |
 
-## Code layout
+## Code layout (inside `code/`)
 
 | Path | Role |
 |---|---|

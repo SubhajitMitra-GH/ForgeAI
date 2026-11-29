@@ -24,4 +24,8 @@ bots/
 runs_*.log
 
 # Older demo runs kept aside locally
-runs/*.prev*/
+code/runs/*.prev*/
+
+# Local test output
+.pytest_cache/
+.impeccable/
