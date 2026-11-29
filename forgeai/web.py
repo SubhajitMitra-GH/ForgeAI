@@ -60,7 +60,7 @@ CSS = """
 <style>
 :root{--fg-accent:#ff8a3d; --fg-muted:#a3a19c; --fg-line:#2a2d33; --fg-panel:#17191c;
   --fg-accent-soft:rgba(255,138,61,.12);}
-[data-testid="stMainBlockContainer"]{max-width:1120px; padding-top:2.2rem; padding-bottom:4rem;}
+[data-testid="stMainBlockContainer"]{max-width:1120px; padding-top:4.75rem; padding-bottom:4rem;}
 .fg-head{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
   padding-bottom:1rem; margin-bottom:1.4rem; border-bottom:1px solid var(--fg-line);}
 .fg-mark{width:34px; height:34px; flex:none;}
@@ -83,7 +83,7 @@ CSS = """
 .fg-empty p{margin:0; color:var(--fg-muted); max-width:70ch; line-height:1.55;}
 [data-testid="stMetricValue"]{font-variant-numeric:tabular-nums;}
 @media (max-width:640px){
-  [data-testid="stMainBlockContainer"]{padding-top:1.2rem;}
+  [data-testid="stMainBlockContainer"]{padding-top:4rem;}
   .fg-tag{display:none;} .fg-step{font-size:.78rem;}
 }
 </style>
