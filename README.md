@@ -16,7 +16,7 @@ Everything runs locally on small open models through Ollama. No paid APIs.
 
 ## Use it on the web, or install it (not in the PDF, optional)
 
-- **Website:** https://forgeai.streamlit.app (start page: https://subhajitmitra-gh.github.io/ForgeAI/).
+- **Website:** https://forgeaiapp.streamlit.app (start page: https://subhajitmitra-gh.github.io/ForgeAI/).
   Uses Groq's free online open models with the visitor's own free key (used only for that
   visit, never saved). Online models have token limits; testing a bot is off. Each visitor's
   bots are private to their link and deleted after 2 days; only links to files are accepted
