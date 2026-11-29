@@ -11,6 +11,7 @@ from pathlib import Path
 from .budget import Budget
 from .budget import markdown as budget_markdown
 from .critic import classify
+from .tournament import markdown as tournament_markdown
 from .generator import load_definition
 from .schemas import Change, EvalSet, Requirements, Scorecard
 
@@ -94,6 +95,11 @@ def build_report(run: Path) -> str:
                 "reason for suspicion, not celebration: it may mean the generated exam is too easy "
                 "for this agent. The fresh-exam check below is the counter-test.", ""]
 
+    if (run / "tournament.json").is_file():
+        t = json.loads((run / "tournament.json").read_text(encoding="utf-8"))
+        out += ["## Prompt tournament", "", "Two system prompts took the same exam before the "
+                "fix loop; the winner became the agent (details: `tournament.md`).", ""]
+        out += tournament_markdown(t)[:len(t["candidates"]) + 4]
     budget = Budget.load(run)
     if budget:
         out += budget_markdown(budget)

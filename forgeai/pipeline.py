@@ -1,6 +1,6 @@
 """`python -m forgeai run`: the whole factory, unattended, in one command.
 
-intake -> generate (+lint) -> evalgen -> evaluate round 0 -> optimize (max 3) -> [fresh exam]
+intake -> generate (+lint) -> evalgen -> evaluate round 0 -> [prompt tournament] -> optimize (max 3) -> [fresh exam]
 -> report, within a token/time budget (budget.json), then run_manifest.json (owner-approved extra): code version, model versions,
 seeds, time and model calls per stage, results. A failing stage is recorded, never hidden;
 the run stops only when later stages cannot work without it (no requirements, no agent).
@@ -85,7 +85,8 @@ def _results(out: Path) -> dict:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    from .cli import cmd_evalgen, cmd_evaluate, cmd_generate, cmd_intake, cmd_optimize
+    from .cli import (cmd_evalgen, cmd_evaluate, cmd_generate, cmd_intake, cmd_optimize,
+                      cmd_tournament)
 
     brief, docs = Path(args.brief), Path(args.docs)
     if not brief.is_file():
@@ -116,7 +117,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         "code": _git(), "python": platform.python_version(), "models": _models(Settings()),
         "settings": {"mode": "auto" if args.auto else "interactive", "quick": quick,
                      "max_iterations": max_iter, "eval_seed": args.seed,
-                     "fresh_exam": args.fresh, "fresh_seed": args.fresh_seed if args.fresh else None,
+                     "tournament": getattr(args, "tournament", False), "fresh_exam": args.fresh, "fresh_seed": args.fresh_seed if args.fresh else None,
                      "budget": {"tokens": budget.max_tokens, "minutes": budget.max_minutes,
                                 "patience": budget.patience}},
         "inputs": {"brief": str(brief), "docs": str(docs)}, "stages": []}
@@ -128,6 +129,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         ("evalgen", lambda: cmd_evalgen(ns(run=str(out), docs=str(docs), seed=args.seed, quick=quick))),
         ("evaluate_round0", lambda: cmd_evaluate(ns(run=str(out), label="round0", no_audit=quick,
                                                     rejudge=False))),
+        *([("tournament", lambda: cmd_tournament(ns(run=str(out))))] if getattr(args, "tournament", False) else []),
         ("optimize_and_report", lambda: cmd_optimize(ns(run=str(out), docs=str(docs),
                                                         max_iterations=max_iter, fresh=args.fresh,
                                                         fresh_seed=args.fresh_seed))),

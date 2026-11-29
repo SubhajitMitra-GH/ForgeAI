@@ -194,6 +194,18 @@ def prompt_sections(req: Requirements, tools: list[ToolAttachment], parts: Promp
     return s
 
 
+def write_parts(req: Requirements, llm: LLM, approach: str = "") -> PromptParts:
+    """The model-written sections (role, scope, style). `approach` asks for a different
+    version (the prompt tournament); the safety sections stay the same for every version."""
+    return llm.ask(
+        f"Requirements:\nScope: {req.scope}\nAudience: {req.audience}\nTone: {req.tone}\n"
+        f"Must answer: {'; '.join(req.must_answer_topics)}\n"
+        f"Must refuse: {'; '.join(req.must_refuse_topics)}"
+        + (f"\n\nApproach for this version: {approach}" if approach else ""),
+        PromptParts, system=PROMPT_SYSTEM, purpose="gen_prompt",
+        temperature=0.7 if approach else 0.0)
+
+
 def _max_words(tone: str) -> int:
     t = tone.lower()
     if re.search(r"\b(short|brief|concise|quick)\b", t):
@@ -212,11 +224,7 @@ def generate(req: Requirements, corpus: Corpus, llm: LLM, *, name: str, docs_rel
     retrieval = choose_retrieval(corpus)
     tools = select_tools(req, corpus, llm, log)
     try:
-        parts = llm.ask(
-            f"Requirements:\nScope: {req.scope}\nAudience: {req.audience}\nTone: {req.tone}\n"
-            f"Must answer: {'; '.join(req.must_answer_topics)}\n"
-            f"Must refuse: {'; '.join(req.must_refuse_topics)}",
-            PromptParts, system=PROMPT_SYSTEM, purpose="gen_prompt")
+        parts = write_parts(req, llm)
     except LLMError as e:
         log.notes.append(f"Prompt writing failed ({e}); used plain fallback text.")
         parts = PromptParts(role=f"You are an assistant for {req.audience}.",

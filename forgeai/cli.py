@@ -140,6 +140,27 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_tournament(args: argparse.Namespace) -> int:
+    """Prompt tournament (PDF stretch goal): a second prompt takes the same exam; best wins."""
+    from .tournament import run_tournament
+    run = Path(args.run)
+    if not (run / "rounds" / "round0" / "scorecard.json").exists():
+        raise ValueError("run the round 0 test first (forgeai evaluate)")
+    budget = Budget.load(run)
+    if budget:
+        need_t, need_m = round_cost(run / "rounds" / "round0")
+        reason = budget.check(run, need_t, need_m, "Prompt tournament")
+        if reason:
+            budget.skipped.append(reason)
+            budget.save(run)
+            print(f"{reason}.")
+            return 0
+    req = Requirements.model_validate_json((run / "requirements.json").read_text(encoding="utf-8"))
+    evals = EvalSet.model_validate_json((run / "evals.json").read_text(encoding="utf-8"))
+    run_tournament(run, req, evals)
+    return 0
+
+
 def cmd_optimize(args: argparse.Namespace) -> int:
     run = Path(args.run)
     req = Requirements.model_validate_json((run / "requirements.json").read_text(encoding="utf-8"))
@@ -297,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
     pf.add_argument("--seed", type=int, default=7, help="exam seed")
     pf.add_argument("--fresh-seed", type=int, default=1001)
     pf.add_argument("--overwrite", action="store_true", help="replace an existing run (old one kept)")
+    pf.add_argument("--tournament", action="store_true",
+                    help="prompt tournament: a second prompt takes the same exam, the best one "
+                         "wins (+1 test round, ~15-17 min)")
     pf.add_argument("--budget-tokens", type=int, default=DEFAULT_TOKENS,
                     help=f"token budget for the whole run (default {DEFAULT_TOKENS:,}; 0 = no limit)")
     pf.add_argument("--budget-minutes", type=float, default=DEFAULT_MINUTES,
@@ -340,6 +364,10 @@ def main(argv: list[str] | None = None) -> int:
     po.add_argument("--fresh", action="store_true", help="also run a fresh, never-tuned exam")
     po.add_argument("--fresh-seed", type=int, default=1001)
     po.set_defaults(func=cmd_optimize)
+
+    pt = sub.add_parser("tournament", help="prompt tournament on a run that has a round 0 test")
+    pt.add_argument("--run", required=True)
+    pt.set_defaults(func=cmd_tournament)
 
     pr = sub.add_parser("report", help="(re)write report.md from a run folder")
     pr.add_argument("--run", required=True)

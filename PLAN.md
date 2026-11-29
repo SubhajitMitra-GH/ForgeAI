@@ -323,3 +323,15 @@ come after the nine core requirements work).
 - Report: a Budget section (limits, tokens and minutes used, why it stopped, what was skipped).
 - Verified on a copy of the real port-call run with a nearly spent budget: fix round 1 and the
   fresh exam were skipped with the reasons in the report. 6 new tests (146 total).
+
+### Stretch: prompt tournament (2026-11-29)
+
+- `forgeai/tournament.py`, `--tournament` on `run` (or `forgeai tournament --run X`): after
+  round 0, the generator writes a second version of role/scope/style ("direct, short imperative
+  rules"); safety sections, tools, retrieval and model are identical. It takes the same exam;
+  it must pass MORE cases to win (a tie keeps the original). The winner becomes agent.yaml and
+  round 0, so the fix loop starts from it. One challenger only: +1 test round (~5 min on
+  MARPOL, ~17 on port-call), the owner's limit was under 30 min.
+- Real check on a copy of the MARPOL run (prompt as first generated): A 18/24, B 21/24, B won
+  and became the agent; lint OK. One run on 24 cases: a 3-case gap is suggestive, not proof.
+- 3 new tests (149 total).
