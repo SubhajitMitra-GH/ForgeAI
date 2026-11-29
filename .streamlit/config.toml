@@ -1,4 +1,4 @@
-# Web UI settings (./forge web). Read by Streamlit from the project folder.
+# Web UI settings (./forge web and the hosted website). Read by Streamlit from the project folder.
 [server]
 maxUploadSize = 50          # MB, same limit as the document loader
 # the local app (`./forge web`) passes --server.address 127.0.0.1 itself: this computer only
@@ -11,7 +11,22 @@ toolbarMode = "minimal"
 
 [theme]
 base = "dark"
-primaryColor = "#ff8c42"
-backgroundColor = "#121316"
-secondaryBackgroundColor = "#1c1e23"
-textColor = "#ececec"
+primaryColor = "#ff8a3d"
+backgroundColor = "#111214"
+secondaryBackgroundColor = "#1a1c20"
+textColor = "#ecebe8"
+linkColor = "#ffa66b"
+borderColor = "#2a2d33"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+buttonRadius = "0.55rem"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#0c0d0f"
+secondaryBackgroundColor = "#16181b"
+borderColor = "#22252a"

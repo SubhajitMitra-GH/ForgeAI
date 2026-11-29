@@ -52,15 +52,43 @@ KEEP_DAYS = 2
 STATUS_BADGE = {"covered": ":green-badge[covered]", "partial": ":orange-badge[partly covered]",
                 "tool": ":blue-badge[live tool]", "not_covered": ":red-badge[not in the documents]"}
 FILE_TYPES = sorted(t.lstrip(".") for t in B.SUPPORTED)
+MARK = ('<svg class="fg-mark" viewBox="0 0 32 32" aria-hidden="true">'
+        '<rect x="1" y="1" width="30" height="30" rx="8" fill="#1f1a16" stroke="#3a2a1e"/>'
+        '<path d="M16 6.5c.9 4.6 3.4 7.1 8 8-4.6.9-7.1 3.4-8 8-.9-4.6-3.4-7.1-8-8 4.6-.9 '
+        '7.1-3.4 8-8z" fill="#ff8a3d"/><circle cx="23.5" cy="23.5" r="1.6" fill="#ffb27a"/></svg>')
 CSS = """
 <style>
-.forge-head {display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; margin:-1rem 0 1.2rem;}
-.forge-logo {font-weight:800; font-size:2.2rem; letter-spacing:.12em; line-height:1.1;
-  background:linear-gradient(90deg,#ffd166 0%,#ff8c42 45%,#e8462a 75%,#c0392b 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;}
-.forge-tag {color:#9a9a9a; font-size:.95rem;}
+:root{--fg-accent:#ff8a3d; --fg-muted:#a3a19c; --fg-line:#2a2d33; --fg-panel:#17191c;
+  --fg-accent-soft:rgba(255,138,61,.12);}
+[data-testid="stMainBlockContainer"]{max-width:1120px; padding-top:2.2rem; padding-bottom:4rem;}
+.fg-head{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
+  padding-bottom:1rem; margin-bottom:1.4rem; border-bottom:1px solid var(--fg-line);}
+.fg-mark{width:34px; height:34px; flex:none;}
+.fg-word{font-weight:700; font-size:1.4rem; letter-spacing:-.02em; line-height:1;}
+.fg-word span{color:var(--fg-accent);}
+.fg-tag{color:var(--fg-muted); font-size:.92rem;}
+.fg-mode{margin-left:auto; font-size:.8rem; font-weight:600; color:var(--fg-accent);
+  background:var(--fg-accent-soft); padding:.3rem .7rem; border-radius:999px; white-space:nowrap;}
+.fg-steps{display:flex; gap:.4rem; margin:.2rem 0 1.4rem; flex-wrap:wrap;}
+.fg-step{display:flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--fg-muted);
+  padding:.35rem .8rem .35rem .4rem; border-radius:999px; border:1px solid var(--fg-line);}
+.fg-step b{display:grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:50%;
+  font-size:.75rem; background:var(--fg-panel); color:var(--fg-muted);}
+.fg-step.done b{background:var(--fg-accent-soft); color:var(--fg-accent);}
+.fg-step.now{color:#ecebe8; border-color:var(--fg-accent);}
+.fg-step.now b{background:var(--fg-accent); color:#111214;}
+.fg-empty{border:1px solid var(--fg-line); border-radius:14px; padding:1.4rem 1.5rem;
+  background:var(--fg-panel); margin:.5rem 0 1rem;}
+.fg-empty h4{margin:0 0 .35rem; font-size:1.1rem;}
+.fg-empty p{margin:0; color:var(--fg-muted); max-width:70ch; line-height:1.55;}
+[data-testid="stMetricValue"]{font-variant-numeric:tabular-nums;}
+@media (max-width:640px){
+  [data-testid="stMainBlockContainer"]{padding-top:1.2rem;}
+  .fg-tag{display:none;} .fg-step{font-size:.78rem;}
+}
 </style>
 """
+STEPS = ["Documents", "Questions", "Review", "Ready"]
 
 
 # ---------------------------------------------------------------- shared helpers
@@ -72,10 +100,20 @@ def md(text: str) -> str:
 
 
 def header() -> None:
-    where = "online open models (Groq)" if HOSTED else "runs 100% on your laptop"
-    st.markdown(CSS + '<div class="forge-head"><span class="forge-logo">FORGE AI</span>'
-                f'<span class="forge-tag">the agent that builds agents · {where}'
-                '</span></div>', unsafe_allow_html=True)
+    mode = "Online · Groq" if ONLINE else "Local models"
+    st.markdown(CSS + f'<div class="fg-head">{MARK}<span class="fg-word">Forge<span>AI</span>'
+                '</span><span class="fg-tag">the agent that builds agents</span>'
+                f'<span class="fg-mode">{mode}</span></div>', unsafe_allow_html=True)
+
+
+def steps(now: int, note: str) -> None:
+    """Where the user is in creating a bot (1-4), with what this step is for."""
+    items = "".join(
+        f'<div class="fg-step {"now" if i == now else "done" if i < now else ""}">'
+        f'<b>{"✓" if i < now else i}</b>{label}</div>' for i, label in enumerate(STEPS, 1))
+    st.markdown(f'<div class="fg-steps" aria-label="Step {now} of 4">{items}</div>',
+                unsafe_allow_html=True)
+    st.caption(note)
 
 
 # ---------------------------------------------------------------- hosted website
@@ -244,12 +282,12 @@ def page_bots() -> None:
             st.switch_page(CREATE)
         return
     names, kinds = [b.name for b in bots], {b.name: b.kind for b in bots}
-    left, right = st.columns([1, 3], gap="large")
+    left, right = st.columns([1.35, 3], gap="large")
     with left:
         st.subheader("Bots")
         pick = bot_picker(st.radio, "Choose a bot", names, kinds, "pick-bots",
                           label_visibility="collapsed")
-        if st.button("＋ Create a bot", use_container_width=True):
+        if st.button("Create a bot", icon=":material/add:", use_container_width=True):
             st.switch_page(CREATE)
     bot = next(b for b in bots if b.name == pick)
     with right:
@@ -257,7 +295,7 @@ def page_bots() -> None:
         top[0].subheader(bot.name)
         top[0].caption("demo bot (the assignment's committed proof)" if bot.kind == "demo"
                        else f"your bot · created {bot.created or '-'}")
-        if top[1].button("Chat", type="primary", use_container_width=True):
+        if top[1].button("Chat", type="primary", icon=":material/forum:", use_container_width=True):
             go_chat(bot.name)
         if bot.kind == "mine":
             with top[2].popover("Delete", use_container_width=True):
@@ -365,7 +403,7 @@ def _discard(c: dict) -> None:
 
 def create_form(c: dict) -> None:
     st.subheader("Create a bot")
-    st.caption("Step 1 of 4 · documents and a short description")
+    steps(1, "Add documents and describe the bot in a few sentences.")
     with st.form("new-bot"):
         name = st.text_input("Bot name", placeholder="leave-policy-helper")
         files = st.file_uploader(f"Documents ({', '.join(FILE_TYPES).upper()}; up to "
@@ -451,7 +489,7 @@ def create_form(c: dict) -> None:
 def create_questions(c: dict) -> None:
     d = c["draft"]
     st.subheader(f"Create '{c['name']}'")
-    st.caption("Step 2 of 4 · what your documents support, and a few questions")
+    steps(2, "What your documents support, and a few questions.")
     st.markdown("**What you asked for, checked against the documents**")
     for ch in d.checks:
         line = f"{STATUS_BADGE[ch.status]} {md(ch.topic)}"
@@ -509,7 +547,7 @@ def create_review(c: dict) -> None:
     req: Requirements = c["req"]
     folder = B.bots_dir() / c["name"]
     st.subheader(f"Create '{c['name']}'")
-    st.caption("Step 3 of 4 · check what the bot will be built from, change anything, approve")
+    steps(3, "Check what the bot will be built from, change anything, then approve.")
     for n in c.get("notes", []):
         if "keeps refusing" in n:
             st.warning(md(n))
@@ -606,8 +644,8 @@ def create_done(c: dict) -> None:
         _discard(c)
         st.rerun()
     st.subheader(f"'{bot.name}' is ready")
-    st.caption("Step 4 of 4 · " + ("private to this page's link (bookmark it)" if HOSTED
-                                     else "saved in bots/" + bot.name))
+    steps(4, "Private to this page's link (bookmark it)." if HOSTED
+          else f"Saved in bots/{bot.name}.")
     if not c.get("lint_ok"):
         st.warning("The checker found problems in the bot definition. It is saved; test it "
                    "before relying on it.")
@@ -630,6 +668,14 @@ def create_done(c: dict) -> None:
 # ---------------------------------------------------------------- page: chat
 
 
+def _try_topic(pick: str) -> None:
+    """A suggested topic was clicked: ask about it, then clear the choice."""
+    topic = st.session_state.get(f"try-{pick}")
+    if topic:
+        st.session_state["pending-q"] = (pick, f"What do the documents say about {topic.lower()}?")
+    st.session_state[f"try-{pick}"] = None
+
+
 def page_chat() -> None:
     header()
     if needs_key():
@@ -648,27 +694,37 @@ def page_chat() -> None:
     if top[1].button("Clear conversation", use_container_width=True, disabled=not history):
         history.clear()
         st.rerun()
-    st.caption(f"Covers: {md(bot.scope.strip()) or '-'}  ·  {len(bot.documents)} document(s)"
-               f"  ·  tools: {', '.join(bot.tools) or 'none'}")
+    n_docs = len(bot.documents)
+    st.caption(f"{n_docs} document{'s' * (n_docs != 1)}  ·  tools: {', '.join(bot.tools) or 'none'}"
+               + ("  ·  online models, limited" if ONLINE else "  ·  about 5-15 s per answer"))
     busy = jobs.any_running()
     if busy:
         st.info(f"'{busy.name}' is being tested in the background, so answers are slower.")
 
+    if not history:
+        st.markdown(f'<div class="fg-empty"><h4>Ask {pick} about its documents</h4><p>It '
+                    f'answers only from its {n_docs} document{"s" * (n_docs != 1)}, names the '
+                    'source, and says so when something is not in them.</p></div>',
+                    unsafe_allow_html=True)
+        req = requirements_of(bot)
+        if req and req.must_answer_topics:
+            st.pills("Try a topic", req.must_answer_topics[:8], key=f"try-{pick}",
+                     on_change=_try_topic, args=(pick,))
     for q, r in history:
         with st.chat_message("user"):
             st.markdown(md(q))
-        with st.chat_message("assistant", avatar="🔥"):
+        with st.chat_message("assistant", avatar=":material/local_fire_department:"):
             render_result(r)
 
     q = st.chat_input(f"Ask {pick} a question")
+    pending = st.session_state.pop("pending-q", None)
+    if not q and pending and pending[0] == pick:
+        q = pending[1]
     if not q:
-        if not history:
-            st.caption("Answers take a few seconds (online models, limited)." if ONLINE else
-                       "Answers take about 5-15 seconds: the AI runs on this laptop.")
         return
     with st.chat_message("user"):
         st.markdown(md(q))
-    with st.chat_message("assistant", avatar="🔥"):
+    with st.chat_message("assistant", avatar=":material/local_fire_department:"):
         with st.spinner("Thinking…"):
             try:
                 key_id = hashlib.sha256(st.session_state.get("groq_key", "").encode()
@@ -679,15 +735,17 @@ def page_chat() -> None:
                 r = AgentResult(question=q, answer="", refused=False, error=str(e))
         render_result(r)
     history.append((q, r))
+    st.rerun()  # the intro card and topic suggestions go once the chat has started
 
 
 # ---------------------------------------------------------------- app
 
 
-st.set_page_config(page_title="ForgeAI", page_icon="🔥", layout="wide")
-BOTS = st.Page(page_bots, title="Bots", icon="🤖", url_path="bots", default=True)
-CREATE = st.Page(page_create, title="Create a bot", icon="🛠️", url_path="create")
-CHAT = st.Page(page_chat, title="Chat", icon="💬", url_path="chat")
+st.set_page_config(page_title="ForgeAI", page_icon=":material/local_fire_department:",
+                   layout="wide")
+BOTS = st.Page(page_bots, title="Bots", icon=":material/smart_toy:", url_path="bots", default=True)
+CREATE = st.Page(page_create, title="Create a bot", icon=":material/add_circle:", url_path="create")
+CHAT = st.Page(page_chat, title="Chat", icon=":material/forum:", url_path="chat")
 
 if HOSTED:
     visitor_setup()
