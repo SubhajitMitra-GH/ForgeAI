@@ -1,7 +1,7 @@
 # Web UI settings (./forge web). Read by Streamlit from the project folder.
 [server]
 maxUploadSize = 50          # MB, same limit as the document loader
-address = "127.0.0.1"       # this computer only
+# the local app (`./forge web`) passes --server.address 127.0.0.1 itself: this computer only
 
 [browser]
 gatherUsageStats = false

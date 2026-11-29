@@ -57,6 +57,9 @@ td.n{font-variant-numeric:tabular-nums;font-weight:600}
 .table-wrap{overflow-x:auto}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
 a{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#111;text-decoration:none;font-weight:700;
+  padding:11px 18px;border-radius:9px}
+.btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -64,75 +67,41 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="wrap">
 
 <header>
-  <div class="tag">Small open models · runs on your computer</div>
+  <div class="tag">Small open models · on the web or on your computer</div>
   <h1>Forge<span>AI</span>: the agent that builds agents</h1>
   <p class="lead">Give it a short description and a folder of documents. It asks a few questions,
   flags what the documents cannot answer, builds an assistant, writes its own exam, grades it,
   fixes what fails, and writes an honest report.</p>
 </header>
 
-<section id="install">
-  <h2>1. Install</h2>
-  <p class="sub">One command for macOS or Linux. Needs git and Python 3.12.</p>
-  <div class="cmd">
-    <code id="c-install">curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash</code>
-    <button type="button" data-copy="c-install">Copy</button>
-  </div>
-  <p class="note">It downloads ForgeAI to <code>~/ForgeAI</code>, then asks where the models should run (step 2).</p>
-</section>
-
-<section id="models">
-  <h2>2. Choose where the models run</h2>
-  <p class="sub">You can change this later with <code>./forge setup</code>.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>Local (recommended)</h3>
-      <p>On your own computer, through Ollama.</p>
-      <ul>
-        <li>Private, no limits, works offline</li>
-        <li>Needs about 10 GB of disk and 16 GB of RAM</li>
-        <li>The installer checks Ollama and offers to download the models</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Online (free, limited)</h3>
-      <p>Groq's free open models. Nothing to download.</p>
-      <ul>
-        <li>Needs a free key from <a href="https://console.groq.com/keys" rel="noopener">console.groq.com</a></li>
-        <li>About 3 chat answers a minute; a few new bots a day</li>
-        <li>Testing a bot works only with local models</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section id="use">
-  <h2>3. Use it: website or terminal</h2>
-  <p class="sub">Both use the same bots. Pick whichever you like.</p>
+  <h2>Two ways to use it</h2>
+  <p class="sub">Same bot maker. Pick one.</p>
   <div class="grid">
     <div class="card">
-      <h3>Website</h3>
-      <p>Opens in your browser at <code>localhost:8501</code>.</p>
+      <h3>On the web</h3>
+      <p>Nothing to install. Uses Groq's free <strong>online open models</strong>.</p>
       <ul>
-        <li>Upload files or give links, describe the bot</li>
-        <li>Answer its questions in a form, then build</li>
-        <li>Chat, see reports, test, delete</li>
+        <li>Add your own free key from <a href="https://console.groq.com/keys" rel="noopener">console.groq.com</a> (used only for your visit, never saved)</li>
+        <li>Online models have token limits: about 3 answers a minute and a few new bots a day</li>
+        <li>Your bots are private to your link and kept for 2 days</li>
       </ul>
-      <div class="cmd"><code id="c-web">cd ~/ForgeAI &amp;&amp; ./forge web</code>
-        <button type="button" data-copy="c-web">Copy</button></div>
+      <a class="btn" href="https://forgeai.streamlit.app" rel="noopener">Open ForgeAI on the web</a>
     </div>
     <div class="card">
-      <h3>Terminal</h3>
-      <p>A menu in your terminal, or one command per job.</p>
+      <h3>On your computer (terminal)</h3>
+      <p>Install once. Choose <strong>local models</strong> (no limits) or online ones.</p>
       <ul>
-        <li><code>./forge new</code> to create a bot</li>
-        <li><code>./forge chat NAME</code> to chat with it</li>
-        <li><code>./forge test NAME</code> for an exam and report</li>
+        <li>Local: private, unlimited, offline. Needs Ollama, about 10 GB of disk, 16 GB of RAM; the installer offers to download the models</li>
+        <li>Online: the same free Groq models as the website</li>
+        <li>Then <code>./forge</code> for the terminal app, or <code>./forge web</code> for the same website on your computer</li>
       </ul>
-      <div class="cmd"><code id="c-cli">cd ~/ForgeAI &amp;&amp; ./forge</code>
-        <button type="button" data-copy="c-cli">Copy</button></div>
+      <div class="cmd"><code id="c-install">curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash</code>
+        <button type="button" data-copy="c-install">Copy</button></div>
+      <p class="note">macOS or Linux, with git and Python 3.12.</p>
     </div>
   </div>
+  <p class="note"><strong>Tip:</strong> the online models use up tokens quickly. If you build bots often, install it and use local models.</p>
 </section>
 
 <section id="how">

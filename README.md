@@ -14,16 +14,23 @@ Everything runs locally on small open models through Ollama. No paid APIs.
 
 ---
 
-## Install with one command (not in the PDF, optional)
+## Use it on the web, or install it (not in the PDF, optional)
+
+- **Website:** https://forgeai.streamlit.app (start page: https://subhajitmitra-gh.github.io/ForgeAI/).
+  Uses Groq's free online open models with the visitor's own free key (used only for that
+  visit, never saved). Online models have token limits; testing a bot is off. Each visitor's
+  bots are private to their link and deleted after 2 days; only links to files are accepted
+  (no server paths, no private or local addresses). Hosted on Streamlit Community Cloud from
+  `streamlit_app.py`.
+- **Install (terminal + local models):**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/scripts/install.sh | bash
 ```
 
 Downloads ForgeAI to `~/ForgeAI`, installs its packages, then asks: local models (checks
-Ollama, offers to download the models) or Groq's free online models. Then `./forge web` opens
-the website on your own computer. The models are too big for free web hosting, so each user
-runs it on their own machine instead.
+Ollama, offers to download the models; no limits) or Groq's free online models. A hosted
+website cannot reach a visitor's own Ollama, so local models need the install.
 
 ## Setup
 

@@ -10,7 +10,11 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import io
+import os
+import re
+import secrets
 import shutil
 import time
 from datetime import datetime
@@ -20,7 +24,9 @@ import streamlit as st
 
 from forgeai import firstrun
 
-firstrun.load()  # local or Groq, as chosen in `./forge setup`
+HOSTED = os.environ.get("FORGE_HOSTED") == "1"
+if not HOSTED:
+    firstrun.load()  # local or Groq, as chosen in `./forge setup`
 
 from forgeai import bots as B
 from forgeai import jobs
@@ -31,12 +37,18 @@ from forgeai.generator import load_definition
 from forgeai.guard import check_topic
 from forgeai.intake import (apply_review, finish_intake, requirements_markdown, split_topics,
                             start_intake)
-from forgeai.llm import LLM, LLMError, Settings
+from forgeai.llm import LLM, LLMError, Settings, use_visitor_key
 from forgeai.retrieval import Index
-from forgeai.schemas import AgentResult, Clarification, Requirements
+from forgeai.schemas import AgentResult, Clarification, Requirements, YesNo
 from forgeai.studio import ONLINE_NO_TEST, free_big_model
 
-ONLINE = Settings().backend == "groq"
+ONLINE = HOSTED or Settings().backend == "groq"
+INSTALL = ("curl -fsSL https://raw.githubusercontent.com/SubhajitMitra-GH/ForgeAI/main/"
+           "scripts/install.sh | bash")
+VISITORS = Path(os.environ.get("FORGE_VISITORS_DIR") or B.ROOT / "bots" / "web")  # per visitor
+VISITOR_RE = re.compile(r"^[0-9a-f]{16}$")
+MAX_BOTS = 3  # per visitor on the hosted website
+KEEP_DAYS = 2
 STATUS_BADGE = {"covered": ":green-badge[covered]", "partial": ":orange-badge[partly covered]",
                 "tool": ":blue-badge[live tool]", "not_covered": ":red-badge[not in the documents]"}
 FILE_TYPES = sorted(t.lstrip(".") for t in B.SUPPORTED)
@@ -60,9 +72,81 @@ def md(text: str) -> str:
 
 
 def header() -> None:
+    where = "online open models (Groq)" if HOSTED else "runs 100% on your laptop"
     st.markdown(CSS + '<div class="forge-head"><span class="forge-logo">FORGE AI</span>'
-                '<span class="forge-tag">the agent that builds agents · runs 100% on your laptop'
+                f'<span class="forge-tag">the agent that builds agents · {where}'
                 '</span></div>', unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------- hosted website
+
+
+@st.cache_resource(ttl=3600, show_spinner=False)
+def remove_old_visitors() -> None:
+    """Hosted: visitors' bots are deleted after KEEP_DAYS (checked at most once an hour)."""
+    if VISITORS.is_dir():
+        cutoff = time.time() - KEEP_DAYS * 86400
+        for d in VISITORS.iterdir():
+            if d.is_dir() and d.stat().st_mtime < cutoff:
+                shutil.rmtree(d, ignore_errors=True)
+
+
+def visitor_setup() -> None:
+    """Hosted: this visitor's private bots folder (kept in the link) and their own key."""
+    vid = st.session_state.get("vid") or st.query_params.get("u", "")
+    if not VISITOR_RE.match(vid):
+        vid = secrets.token_hex(8)
+    st.session_state["vid"] = vid
+    if st.query_params.get("u") != vid:
+        st.query_params["u"] = vid  # bookmark the link to come back to your bots
+    folder = VISITORS / vid
+    if folder.is_dir():
+        folder.touch()
+    B.use_visitor_dir(folder)
+    use_visitor_key(st.session_state.get("groq_key", ""))
+    remove_old_visitors()
+
+
+def check_key() -> None:
+    key = st.session_state.get("key-input", "").strip()
+    st.session_state.pop("key-error", None)
+    if not key:
+        st.session_state.pop("groq_key", None)
+        return
+    try:  # one tiny call proves the key works
+        LLM(Settings(backend="groq", groq_key=key)).ask("Is 2 bigger than 1?", YesNo,
+                                                        purpose="key_check")
+        st.session_state["groq_key"] = key
+    except LLMError as e:
+        st.session_state.pop("groq_key", None)
+        st.session_state["key-error"] = f"That key did not work: {e}"
+
+
+def hosted_sidebar() -> None:
+    if st.session_state.get("groq_key"):
+        st.success("Groq key added (only for this visit, never saved).")
+    st.text_input("Your free Groq key", type="password", key="key-input", on_change=check_key,
+                  placeholder="gsk_…", help="Get one free at https://console.groq.com/keys")
+    if st.session_state.get("key-error"):
+        st.error(st.session_state["key-error"])
+    st.caption("This website uses Groq's free **online open models**. They have token limits "
+               "(about 8K tokens a minute and 200K a day): roughly 3 answers a minute and a "
+               "few new bots a day. Testing a bot is off online.")
+    st.caption("**No limits?** Install ForgeAI and use local models on your own computer "
+               "(about 10 GB, 16 GB RAM):")
+    st.code(INSTALL, language="bash", wrap_lines=True)
+    st.caption(f"Your bots are private to this page's link: bookmark it to come back. "
+               f"They are deleted after {KEEP_DAYS} days.")
+
+
+def needs_key() -> bool:
+    """Hosted and no key yet: say what to do, and stop this page."""
+    if HOSTED and not st.session_state.get("groq_key"):
+        st.info("Add your free Groq key in the sidebar first (get one at "
+                "[console.groq.com/keys](https://console.groq.com/keys)). It is used only for "
+                "this visit and never saved.")
+        return True
+    return False
 
 
 @st.cache_data(ttl=20, show_spinner=False)
@@ -74,11 +158,13 @@ def ollama_problem() -> str:
         return str(e)
 
 
-@st.cache_resource(show_spinner=False, max_entries=3)
-def get_agent(path: str, mtime: float) -> Agent:  # mtime: a re-tuned bot is reloaded
+@st.cache_resource(show_spinner=False, max_entries=20)
+def get_agent(path: str, mtime: float, key_id: str = "") -> Agent:
+    # mtime: a re-tuned bot is reloaded; key_id: hosted visitors never share an agent (key)
     path_ = Path(path)
     defn = load_definition(path_)
-    llm = LLM(Settings(model=defn.model), log_path=path_.parent / "chat_calls.jsonl")
+    llm = LLM(Settings(model=defn.model),
+              log_path=None if HOSTED else path_.parent / "chat_calls.jsonl")
     return Agent.load(path_, llm)
 
 
@@ -263,13 +349,15 @@ def results(bot: B.Bot) -> None:
 
 def page_create() -> None:
     header()
+    if needs_key():
+        return
     c = st.session_state.setdefault("create", {"stage": "form"})
     {"form": create_form, "questions": create_questions, "review": create_review,
      "done": create_done}[c["stage"]](c)
 
 
 def _discard(c: dict) -> None:
-    folder = B.BOTS_DIR / c.get("name", "")
+    folder = B.bots_dir() / c.get("name", "")
     if c.get("name") and folder.is_dir() and not (folder / "agent.yaml").is_file():
         shutil.rmtree(folder)
     st.session_state["create"] = {"stage": "form"}
@@ -283,9 +371,11 @@ def create_form(c: dict) -> None:
         files = st.file_uploader(f"Documents ({', '.join(FILE_TYPES).upper()}; up to "
                                  f"{MAX_FILE_MB} MB each)", type=FILE_TYPES,
                                  accept_multiple_files=True)
-        more = st.text_area("Or links to files, or file / folder paths on this computer "
+        more = st.text_area("Or links to files (one per line)" if HOSTED else
+                            "Or links to files, or file / folder paths on this computer "
                             "(one per line)", height=80,
-                            placeholder="https://example.org/handbook.pdf\n~/Documents/policies")
+                            placeholder="https://example.org/handbook.pdf"
+                            + ("" if HOSTED else "\n~/Documents/policies"))
         brief = st.text_area(
             "Describe the bot in 2-4 sentences (the brief)", height=120,
             placeholder="An assistant for new staff about our leave and travel policy. Short, "
@@ -307,13 +397,16 @@ def create_form(c: dict) -> None:
                                              "(8+ words): the factory checks your documents "
                                              "against it.",
         f"'{jobs.any_running().name}' is being tested; wait until it finishes (memory)."
-        if jobs.any_running() else None) if p]
+        if jobs.any_running() else None,
+        f"The website keeps at most {MAX_BOTS} bots per visitor. Delete one first, or install "
+        "ForgeAI for unlimited bots." if HOSTED and sum(
+            b.kind == "mine" for b in B.list_bots()) >= MAX_BOTS else None) if p]
     for p in problems:
         st.error(p)
     if problems:
         return
 
-    folder = B.BOTS_DIR / name
+    folder = B.bots_dir() / name
     if folder.exists():  # an unfinished bot from a cancelled attempt (no agent.yaml)
         shutil.rmtree(folder)
     docs = folder / "docs"
@@ -388,7 +481,7 @@ def create_questions(c: dict) -> None:
     if not nxt:
         return
 
-    folder = B.BOTS_DIR / c["name"]
+    folder = B.bots_dir() / c["name"]
     with st.status("Writing the requirements…", expanded=True) as s:
         try:
             llm, corpus, index = _factory(folder)
@@ -414,7 +507,7 @@ def _factory(folder: Path):
 def create_review(c: dict) -> None:
     """Human checkpoint (PDF stretch goal): approve or edit the requirements before the build."""
     req: Requirements = c["req"]
-    folder = B.BOTS_DIR / c["name"]
+    folder = B.bots_dir() / c["name"]
     st.subheader(f"Create '{c['name']}'")
     st.caption("Step 3 of 4 · check what the bot will be built from, change anything, approve")
     for n in c.get("notes", []):
@@ -482,7 +575,7 @@ def create_review(c: dict) -> None:
 
 
 def build_bot(c: dict, req: Requirements) -> None:
-    folder = B.BOTS_DIR / c["name"]
+    folder = B.bots_dir() / c["name"]
     docs = folder / "docs"
     with st.status("Building the bot… (a minute or two)", expanded=True) as s:
         try:
@@ -513,7 +606,8 @@ def create_done(c: dict) -> None:
         _discard(c)
         st.rerun()
     st.subheader(f"'{bot.name}' is ready")
-    st.caption("Step 4 of 4 · saved in bots/" + bot.name)
+    st.caption("Step 4 of 4 · " + ("private to this page's link (bookmark it)" if HOSTED
+                                     else "saved in bots/" + bot.name))
     if not c.get("lint_ok"):
         st.warning("The checker found problems in the bot definition. It is saved; test it "
                    "before relying on it.")
@@ -538,6 +632,8 @@ def create_done(c: dict) -> None:
 
 def page_chat() -> None:
     header()
+    if needs_key():
+        return
     bots = B.list_bots()
     if not bots:
         st.info("No bots yet.")
@@ -567,14 +663,17 @@ def page_chat() -> None:
     q = st.chat_input(f"Ask {pick} a question")
     if not q:
         if not history:
-            st.caption("Answers take about 5-15 seconds: the AI runs on this laptop.")
+            st.caption("Answers take a few seconds (online models, limited)." if ONLINE else
+                       "Answers take about 5-15 seconds: the AI runs on this laptop.")
         return
     with st.chat_message("user"):
         st.markdown(md(q))
     with st.chat_message("assistant", avatar="🔥"):
-        with st.spinner("Thinking… (about 10 s on a laptop)"):
+        with st.spinner("Thinking…"):
             try:
-                agent = get_agent(str(bot.agent), bot.agent.stat().st_mtime)
+                key_id = hashlib.sha256(st.session_state.get("groq_key", "").encode()
+                                        ).hexdigest()[:16] if HOSTED else ""
+                agent = get_agent(str(bot.agent), bot.agent.stat().st_mtime, key_id)
                 r = agent.ask(q, [(hq, hr.answer) for hq, hr in history if not hr.error])
             except (LLMError, OSError, ValueError) as e:
                 r = AgentResult(question=q, answer="", refused=False, error=str(e))
@@ -590,10 +689,14 @@ BOTS = st.Page(page_bots, title="Bots", icon="🤖", url_path="bots", default=Tr
 CREATE = st.Page(page_create, title="Create a bot", icon="🛠️", url_path="create")
 CHAT = st.Page(page_chat, title="Chat", icon="💬", url_path="chat")
 
+if HOSTED:
+    visitor_setup()
 nav = st.navigation([BOTS, CREATE, CHAT])
 with st.sidebar:
-    problem = ollama_problem()
-    if problem:
+    problem = "" if HOSTED else ollama_problem()
+    if HOSTED:
+        hosted_sidebar()
+    elif problem:
         st.error(problem)
         st.caption("Start Ollama in a terminal with `ollama serve`, then reload this page.")
     else:
@@ -602,8 +705,9 @@ with st.sidebar:
                        "minute and 200K a day, so roughly 3 answers a minute. Testing is off.")
         else:
             st.caption(f"Local models ready · {datetime.now():%H:%M}")
-    st.caption("Everything runs on this computer. Bots are saved in `bots/` and also work in "
-               "the terminal app (`./forge`).")
+    if not HOSTED:
+        st.caption("Everything runs on this computer. Bots are saved in `bots/` and also work "
+                   "in the terminal app (`./forge`).")
 if problem:
     header()
     st.error("ForgeAI needs Ollama running with its three models.")

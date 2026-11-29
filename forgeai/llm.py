@@ -11,6 +11,7 @@ Every other module calls `ask()` or `embed()` from here. That gives us, in one p
 
 from __future__ import annotations
 
+import contextvars
 import json
 import os
 import time
@@ -40,6 +41,15 @@ def _env(name: str, default: str) -> str:
     return os.environ.get(name) or default
 
 
+# Hosted website: each visitor's own Groq key, for their requests only (never saved, never
+# shared between visitors). When set, it wins over GROQ_API_KEY.
+_VISITOR_KEY: contextvars.ContextVar[str] = contextvars.ContextVar("visitor_key", default="")
+
+
+def use_visitor_key(key: str) -> None:
+    _VISITOR_KEY.set(key)
+
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 # Groq free tier (checked 2026-11-28): open models only, about 8K tokens/minute and 200K
 # tokens/day per model. Factory/judge and agent stay different models (self-preference bias).
@@ -57,7 +67,8 @@ class Settings:
     # (9b) never grades its own model's answers (a defence against self-preference bias)
     agent_model: str = field(default_factory=lambda: _env("FORGE_AGENT_MODEL", ""))
     embed_model: str = field(default_factory=lambda: _env("FORGE_EMBED_MODEL", "nomic-embed-text"))
-    groq_key: str = field(default_factory=lambda: _env("GROQ_API_KEY", ""), repr=False)
+    groq_key: str = field(default_factory=lambda: _VISITOR_KEY.get() or _env("GROQ_API_KEY", ""),
+                          repr=False)
     timeout_s: float = field(default_factory=lambda: float(_env("FORGE_LLM_TIMEOUT_S", "180")))
     max_retries: int = 2  # extra attempts after the first one
     num_ctx: int = 8192  # context window in tokens

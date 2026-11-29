@@ -8,9 +8,12 @@ as read-only "demo" bots: they are the PDF's required proof, so they cannot be d
 
 from __future__ import annotations
 
+import contextvars
+import ipaddress
 import json
 import re
 import shutil
+import socket
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -28,6 +31,23 @@ CONTENT_TYPES = {"application/pdf": ".pdf", "text/csv": ".csv", "text/plain": ".
                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx"}
 DOWNLOAD_TIMEOUT_S = 30
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}$")
+
+# Hosted website: each visitor gets a private bots folder, and only public https links are
+# fetched (never files on the server, never internal addresses). Unset in the local app.
+_VISITOR_DIR: contextvars.ContextVar[Path | None] = contextvars.ContextVar("visitor_dir",
+                                                                          default=None)
+
+
+def use_visitor_dir(folder: Path | None) -> None:
+    _VISITOR_DIR.set(folder)
+
+
+def hosted() -> bool:
+    return _VISITOR_DIR.get() is not None
+
+
+def bots_dir() -> Path:
+    return _VISITOR_DIR.get() or BOTS_DIR
 
 
 @dataclass
@@ -87,7 +107,7 @@ def _read(bot_dir: Path, kind: str) -> Bot | None:
 
 def list_bots() -> list[Bot]:
     found = []
-    for base, kind in ((BOTS_DIR, "mine"), (DEMOS_DIR, "demo")):
+    for base, kind in ((bots_dir(), "mine"), (DEMOS_DIR, "demo")):
         if base.is_dir():
             for sub in sorted(base.iterdir()):
                 if sub.is_dir() and ".prev-" not in sub.name:
@@ -106,7 +126,7 @@ def find(name_or_number: str) -> Bot | None:
 
 
 def delete(bot: Bot) -> None:
-    if bot.kind != "mine" or bot.folder.parent.resolve() != BOTS_DIR.resolve():
+    if bot.kind != "mine" or bot.folder.parent.resolve() != bots_dir().resolve():
         raise ValueError(f"'{bot.name}' is a demo (the assignment's required proof); "
                          "it cannot be deleted from here")
     shutil.rmtree(bot.folder)
@@ -143,6 +163,9 @@ def collect(sources: list[str], dest: Path, say=print) -> list[str]:
         try:
             if re.match(r"^https?://", src, re.I):
                 added.append(_download(src, dest))
+            elif hosted():
+                raise ValueError("on the website only links to files work (no paths); "
+                                 "upload the file instead")
             else:
                 p = Path(src).expanduser()
                 if p.is_dir():
@@ -195,9 +218,33 @@ def save_upload(filename: str, data: bytes, dest: Path) -> str:
     return target.name
 
 
+def check_public_url(url: str) -> None:
+    """Hosted website: refuse links to the server itself or private networks."""
+    u = urllib.parse.urlparse(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        raise ValueError("only http(s) links are supported")
+    try:
+        infos = socket.getaddrinfo(u.hostname, u.port or (443 if u.scheme == "https" else 80))
+    except OSError as e:
+        raise ValueError(f"cannot find {u.hostname}") from e
+    for info in infos:
+        if not ipaddress.ip_address(info[4][0].split("%")[0]).is_global:
+            raise ValueError("links to private or local addresses are not allowed")
+
+
+class _CheckedRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_public_url(newurl)  # every hop, not just the first link
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _download(url: str, dest: Path) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "ForgeAI/1.0"})
-    with urllib.request.urlopen(req, timeout=DOWNLOAD_TIMEOUT_S) as r:
+    fetch = urllib.request.urlopen
+    if hosted():
+        check_public_url(url)
+        fetch = urllib.request.build_opener(_CheckedRedirects).open
+    with fetch(req, timeout=DOWNLOAD_TIMEOUT_S) as r:
         ctype = (r.headers.get_content_type() or "").lower()
         name = Path(urllib.parse.unquote(urllib.parse.urlparse(r.geturl()).path)).name
         name = re.sub(r"[^A-Za-z0-9._-]+", "_", name) or "download"
